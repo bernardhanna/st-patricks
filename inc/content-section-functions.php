@@ -5,6 +5,11 @@ function matrix_flexi_heading_section_id(string $heading, string $fallback_prefi
     $heading = trim($heading);
     $slug = '';
 
+    // Legacy SMS / live anchors that must survive go-live redirects.
+    if (strcasecmp($heading, 'Physical Health Monitoring service') === 0) {
+        return 'Physical_Health_Monitoring';
+    }
+
     if ($heading !== '') {
         $slug = function_exists('sanitize_title')
             ? (string) sanitize_title($heading)

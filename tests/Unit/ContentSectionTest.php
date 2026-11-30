@@ -117,6 +117,7 @@ test('content wrapper padding supports none, medium, and custom breakpoint rem r
 
 test('flexi heading section ids slug the heading and fall back when empty', function () {
     expect(matrix_flexi_heading_section_id('Role of the REC'))->toBe('role-of-the-rec')
+        ->and(matrix_flexi_heading_section_id('Physical Health Monitoring service'))->toBe('Physical_Health_Monitoring')
         ->and(matrix_flexi_heading_section_id(''))->toStartWith('section-');
 });
 

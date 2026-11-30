@@ -92,6 +92,8 @@ $urls = [
     'https://www.stpatricks.ie/media/3976/04.png',
     'https://www.stpatricks.ie/media/4194/05.png',
     'https://www.stpatricks.ie/media/4195/06.png',
+    // SMS data-protection leaflet (Frankie Website Requirements #3)
+    'https://www.stpatricks.ie/media/1777/data-protection-information-leaflet-spmhs-prompt-assessment-of-needs-service.pdf',
 ];
 
 $ok = $skip = $fail = $perms = 0;
