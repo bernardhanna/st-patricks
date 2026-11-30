@@ -56,3 +56,34 @@ test('inpatient bed vacancies defaults include expected design tokens', function
         'underline_color' => '#6FC9C0',
     ]);
 });
+
+test('inpatient bed vacancy status foreground is white on beds.html full and vacant colours', function () {
+    expect(matrix_inpatient_bed_vacancy_status_foreground_color('#ff504b'))->toBe('#FFFFFF')
+        ->and(matrix_inpatient_bed_vacancy_status_foreground_color('#71c167'))->toBe('#FFFFFF')
+        ->and(matrix_inpatient_bed_vacancy_status_foreground_color('#C3DBAE'))->toBe('');
+});
+
+test('beds.html example helper builds adult and adolescent vacancy rows', function () {
+    if (! function_exists('esc_url')) {
+        function esc_url($url)
+        {
+            return (string) $url;
+        }
+    }
+    if (! function_exists('home_url')) {
+        function home_url($path = '/')
+        {
+            return 'https://example.test' . $path;
+        }
+    }
+
+    $block = matrix_inpatient_bed_vacancies_from_beds_html_example();
+
+    expect($block['acf_fc_layout'])->toBe('inpatient_bed_vacancies')
+        ->and($block['vacancy_items'])->toHaveCount(2)
+        ->and($block['vacancy_items'][0]['bed_count'])->toBe(34)
+        ->and($block['vacancy_items'][0]['status_background_color'])->toBe('#71c167')
+        ->and($block['vacancy_items'][1]['bed_count'])->toBe(0)
+        ->and($block['vacancy_items'][1]['status_background_color'])->toBe('#ff504b')
+        ->and($block['notes'])->toContain('Notes on our bed vacancies');
+});

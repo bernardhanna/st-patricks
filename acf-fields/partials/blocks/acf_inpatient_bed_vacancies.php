@@ -65,6 +65,13 @@ $inpatient_bed_vacancies
                 'default_value' => '#C3DBAE',
             ])
         ->endRepeater()
+        ->addWysiwyg('notes', [
+            'label' => 'Notes',
+            'instructions' => 'Optional notes shown under the vacancy table (from the beds.html feed).',
+            'tabs' => 'all',
+            'toolbar' => 'full',
+            'media_upload' => 0,
+        ])
 
     ->addTab('Design', ['label' => 'Design'])
         ->addColorPicker('section_background_color', [

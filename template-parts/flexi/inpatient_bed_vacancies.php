@@ -11,6 +11,8 @@ $vacancy_items = matrix_normalize_inpatient_bed_vacancy_items(
         'status_background_color' => (string) $defaults['status_background_color'],
     ]
 );
+$notes = get_sub_field('notes');
+$notes_html = is_string($notes) ? trim($notes) : '';
 $section_background_color = (string) get_sub_field('section_background_color');
 $card_background_color = (string) get_sub_field('card_background_color');
 $heading_color = (string) get_sub_field('heading_color');
@@ -125,6 +127,9 @@ $wrapper_classes = array_merge(
                 <?php
                 $location_label = matrix_format_inpatient_bed_vacancy_location_label($item);
                 $is_last_item = $index === count($vacancy_items) - 1;
+                $status_fg = matrix_inpatient_bed_vacancy_status_foreground_color($item['status_background_color']);
+                $item_count_color = $status_fg !== '' ? $status_fg : $count_color;
+                $item_beds_label_color = $status_fg !== '' ? $status_fg : $beds_label_color;
                 ?>
 
                 <article class="flex w-full flex-col gap-6 px-6 py-6 lg:flex-row lg:items-center lg:gap-8 lg:px-8 lg:py-8<?php echo $is_last_item ? '' : ' border-b border-[rgba(30,36,75,0.12)]'; ?>">
@@ -135,13 +140,13 @@ $wrapper_classes = array_merge(
                     >
                         <p
                             class="font-primary text-[36px] font-semibold leading-[40px] tracking-[-0.36px]"
-                            style="color: <?php echo esc_attr($count_color); ?>;"
+                            style="color: <?php echo esc_attr($item_count_color); ?>;"
                         >
                             <?php echo esc_html((string) $item['bed_count']); ?>
                         </p>
                         <p
                             class="font-primary text-[14px] font-normal leading-[20px] lowercase"
-                            style="color: <?php echo esc_attr($beds_label_color); ?>;"
+                            style="color: <?php echo esc_attr($item_beds_label_color); ?>;"
                         >
                             beds
                         </p>
@@ -167,5 +172,15 @@ $wrapper_classes = array_merge(
                 </article>
             <?php } ?>
         </div>
+
+        <?php if ($notes_html !== '') { ?>
+            <div class="wp_editor w-full font-primary text-[16px] font-normal leading-[28px] text-[#1E244B] lg:text-[18px] lg:leading-[32px]">
+                <?php
+                echo function_exists('matrix_kses_post_with_embeds')
+                    ? matrix_kses_post_with_embeds($notes_html)
+                    : wp_kses_post($notes_html);
+                ?>
+            </div>
+        <?php } ?>
     </div>
 </section>
