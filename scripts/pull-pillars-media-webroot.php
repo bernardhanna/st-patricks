@@ -27,6 +27,7 @@ if (! defined('ABSPATH')) {
 @set_time_limit(0);
 
 $dry = isset($_GET['dry']);
+$fixperms = isset($_GET['fixperms']);
 $urls = [
     'https://www.stpatricks.ie/media/3926/01.png',
     'https://www.stpatricks.ie/media/4179/02.png',
@@ -93,11 +94,16 @@ $urls = [
     'https://www.stpatricks.ie/media/4195/06.png',
 ];
 
-$ok = $skip = $fail = 0;
+$ok = $skip = $fail = $perms = 0;
 $base = trailingslashit(ABSPATH) . 'media';
 
-echo $dry ? "DRY RUN\n" : "PULL\n";
+echo $dry ? "DRY RUN\n" : ($fixperms ? "FIXPERMS\n" : "PULL\n");
 echo 'dest=' . $base . "\n";
+if (is_dir($base)) {
+    echo 'base_perms=' . substr(sprintf('%o', fileperms($base)), -4)
+        . ' owner=' . (function_exists('posix_getpwuid') ? (posix_getpwuid(fileowner($base))['name'] ?? fileowner($base)) : fileowner($base))
+        . "\n";
+}
 
 foreach ($urls as $url) {
     $path = (string) parse_url($url, PHP_URL_PATH);
@@ -106,7 +112,31 @@ foreach ($urls as $url) {
         $fail++;
         continue;
     }
-    $dest = $base . '/' . $m[1] . '/' . $m[2];
+    $dir = $base . '/' . $m[1];
+    $dest = $dir . '/' . $m[2];
+
+    if ($fixperms) {
+        if (! is_file($dest)) {
+            echo "missing {$m[1]}/{$m[2]}\n";
+            $fail++;
+            continue;
+        }
+        if (! is_dir($dir)) {
+            echo "FAIL no dir {$m[1]}\n";
+            $fail++;
+            continue;
+        }
+        @chmod($base, 0755);
+        @chmod($dir, 0755);
+        @chmod($dest, 0644);
+        echo 'perm ' . $m[1] . '/' . $m[2]
+            . ' dir=' . substr(sprintf('%o', fileperms($dir)), -4)
+            . ' file=' . substr(sprintf('%o', fileperms($dest)), -4)
+            . "\n";
+        $perms++;
+        continue;
+    }
+
     if (is_file($dest) && filesize($dest) > 0) {
         echo "skip {$m[1]}/{$m[2]}\n";
         $skip++;
@@ -117,11 +147,13 @@ foreach ($urls as $url) {
         $ok++;
         continue;
     }
-    if (! is_dir(dirname($dest)) && ! wp_mkdir_p(dirname($dest))) {
+    if (! is_dir($dir) && ! wp_mkdir_p($dir)) {
         echo "FAIL mkdir {$m[1]}\n";
         $fail++;
         continue;
     }
+    @chmod($base, 0755);
+    @chmod($dir, 0755);
     $response = wp_remote_get($url, [
         'timeout' => 60,
         'redirection' => 5,
@@ -144,8 +176,9 @@ foreach ($urls as $url) {
         $fail++;
         continue;
     }
+    @chmod($dest, 0644);
     echo 'ok ' . $m[1] . '/' . $m[2] . ' (' . strlen($body) . ")\n";
     $ok++;
 }
 
-echo "DONE ok=$ok skip=$skip fail=$fail\n";
+echo "DONE ok=$ok skip=$skip fail=$fail perms=$perms\n";
