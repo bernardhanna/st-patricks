@@ -171,6 +171,8 @@ test('matrix_get_theme_path_redirect_map includes deleted page redirects', funct
         ->and($map['outpatient-clinics/about-the-dean-clinics'])->toBe('/what-we-offer/outpatient-care-dean-clinics/')
         ->and($map)->toHaveKey('care-treatment/outpatient-clinics/about-the-dean-clinics')
         ->and($map['care-treatment/outpatient-clinics/about-the-dean-clinics'])->toBe('/what-we-offer/outpatient-care-dean-clinics/')
+        ->and($map)->toHaveKey('care-treatment/outpatient-clinics/about-the-dean-clinic')
+        ->and($map['care-treatment/outpatient-clinics/about-the-dean-clinic'])->toBe('/what-we-offer/outpatient-care-dean-clinics/')
         ->and($map)->toHaveKey('care-treatment/our-services/homecare-service')
         ->and($map['care-treatment/our-services/homecare-service'])->toBe('/what-we-offer/st-patricks-at-home/')
         ->and($map)->toHaveKey('careers/clinical-nurse-manager-2')
