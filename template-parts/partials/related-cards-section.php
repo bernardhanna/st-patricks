@@ -106,8 +106,12 @@ if ($wrapper_classes === '') {
                         <div class="flex flex-1 items-center bg-[#F1F8F9] p-6">
                             <div class="flex min-w-0 flex-col gap-2">
                                 <p class="font-primary text-[20px] font-semibold leading-6 tracking-[-0.12px] text-[#1E244B] transition-colors group-hover:text-[#024B79]">
-                                    <span><?php echo esc_html($title); ?></span>
-                                    <span aria-hidden="true"> &rarr;</span>
+                                    <?php echo esc_html($title); ?>
+                                    <span class="ml-1 inline-flex whitespace-nowrap align-middle" aria-hidden="true">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                            <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
                                 </p>
 
                                 <?php if ($description !== '') { ?>

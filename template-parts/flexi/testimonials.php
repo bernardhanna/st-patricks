@@ -158,7 +158,7 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
             </div>
         <?php } ?>
 
-        <div class="grid relative gap-16 w-full">
+        <div class="grid relative gap-16 w-full max-md:gap-8">
             <div class="grid w-full max-w-[312px]">
                 <<?php echo esc_attr($heading_tag); ?>
                     class="font-primary text-[30px] not-italic font-semibold leading-[36px] tracking-[-0.225px]"

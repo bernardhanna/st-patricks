@@ -79,6 +79,10 @@ summary:focus {
   outline-offset: 2px;
 }
 
+.align-middle {
+  vertical-align: middle;
+}
+
 /* Enlarge common icon-only controls toward 44x44 (WCAG 2.5.5 / 2.5.8).
    Pagination dots stay visually small — do not match "Go to slide". */
 button.w-8.h-8,
@@ -1543,6 +1547,22 @@ body.home .spmhs-newsletter-title {
 
 .spmhs-breadcrumb-chevron--mobile {
   display: none;
+}
+
+@media (min-width: 1100px) {
+  .spmhs-breadcrumb-bar {
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 479px) {
+  .max-xs\:h-auto {
+    height: auto;
+  }
+
+  .max-xs\:w-full {
+    width: 100%;
+  }
 }
 
 @media (max-width: 767px) {

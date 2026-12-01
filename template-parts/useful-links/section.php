@@ -37,7 +37,7 @@ if ($wrapper_classes === '') {
 }
 
 $link_classes = $variant === 'search'
-    ? 'group inline-flex min-h-11 items-center no-underline text-[20px] font-semibold leading-[32px] tracking-[-0.12px] transition-colors duration-200 hover:!text-[#024B79] hover:underline hover:underline-offset-2 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#024B79]'
+    ? 'group inline-flex min-h-11 items-center gap-2 no-underline text-[20px] font-semibold leading-[32px] tracking-[-0.12px] transition-colors duration-200 hover:!text-[#024B79] hover:underline hover:underline-offset-2 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#024B79]'
     : 'group flex min-h-11 w-full items-center gap-2 border-b border-[rgba(30,36,75,0.15)] pb-4 font-primary text-[20px] font-semibold leading-[32px] tracking-[-0.12px] no-underline transition-colors duration-200 hover:!text-[#024B79] hover:border-[#024B79] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#024B79]';
 
 $grid_classes = $variant === 'search'
@@ -83,7 +83,7 @@ $grid_classes = $variant === 'search'
                             <?php echo function_exists('matrix_get_content_pdf_icon_svg') ? matrix_get_content_pdf_icon_svg() : ''; ?>
                         </span>
                     <?php } else { ?>
-                        <span class="shrink-0 transition-transform duration-200 group-hover:translate-x-1" style="padding-left: 5px" aria-hidden="true">
+                        <span class="shrink-0 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>

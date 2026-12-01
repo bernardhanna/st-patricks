@@ -72,7 +72,7 @@ if ($vertical_padding === 'custom') {
 <section id="<?php echo esc_attr($section_id); ?>"
     data-matrix-block="<?php echo esc_attr(str_replace('_', '-', get_row_layout()) . '-' . get_row_index()); ?>"
     data-about-links-grid-layout="<?php echo esc_attr($layout_style); ?>"
-    class="flex overflow-hidden relative"
+    class="flex relative overflow-visible"
     style="background-color: <?php echo esc_attr($bg_color); ?>;">
 
     <div class="mx-auto flex w-full max-w-[1018px] flex-col gap-8 px-4 lg:gap-8 xl:px-0 <?php echo esc_attr(trim($wrapper_padding . ' ' . implode(' ', $padding_classes))); ?>">

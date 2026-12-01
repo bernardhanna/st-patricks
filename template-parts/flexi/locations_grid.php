@@ -81,6 +81,7 @@ if ($heading !== 'Find us') {
                     }
                     ?>
 
+                    <div class="h-full min-w-0 overflow-visible p-2">
                     <<?php echo esc_attr($card_tag); ?>
                         class="<?php echo esc_attr($card_classes); ?>"
                         <?php if ($card['is_linked']) { ?>
@@ -118,6 +119,7 @@ if ($heading !== 'Find us') {
                             </h3>
                         </div>
                     </<?php echo esc_attr($card_tag); ?>>
+                    </div>
                 <?php } ?>
             </div>
 

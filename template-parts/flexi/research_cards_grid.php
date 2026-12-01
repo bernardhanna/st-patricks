@@ -104,6 +104,7 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
                     }
                     ?>
 
+                    <div class="h-full min-w-0 overflow-visible p-2">
                     <<?php echo esc_attr($card_tag); ?>
                         class="<?php echo esc_attr($card_classes); ?>"
                         <?php if ($is_linked) { ?>
@@ -136,22 +137,19 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
                         <?php } ?>
 
                         <div class="flex flex-col flex-1">
-                            <div class="flex gap-3 justify-between items-center">
-                                <<?php echo esc_attr($card_title_tag); ?>
-                                    class="font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px]"
-                                    style="color: <?php echo esc_attr($card_title_color); ?>;"
-                                >
-                                    <?php echo esc_html($card['title']); ?>
-                                </<?php echo esc_attr($card_title_tag); ?>>
-
+                            <<?php echo esc_attr($card_title_tag); ?>
+                                class="font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px]"
+                                style="color: <?php echo esc_attr($card_title_color); ?>;"
+                            >
+                                <?php echo esc_html($card['title']); ?>
                                 <?php if ($is_linked) { ?>
-                                    <span class="shrink-0 text-[#1E244B]" aria-hidden="true">
+                                    <span class="ml-1 inline-flex whitespace-nowrap align-middle text-[#1E244B]" aria-hidden="true">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                             <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                         </svg>
                                     </span>
                                 <?php } ?>
-                            </div>
+                            </<?php echo esc_attr($card_title_tag); ?>>
 
                             <?php if (trim(strip_tags($card['summary'])) !== '') { ?>
                                 <div
@@ -163,6 +161,7 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
                             <?php } ?>
                         </div>
                     </<?php echo esc_attr($card_tag); ?>>
+                    </div>
                 <?php } ?>
             </div>
 

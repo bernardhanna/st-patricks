@@ -169,7 +169,7 @@ $open_item_background_style = matrix_get_faq_background_style($open_item_backgro
                                 @click="toggleItem(<?php echo esc_attr((string) $index); ?>)"
                             >
                                 <span
-                                    class="font-primary text-[16px] font-semibold leading-[24px] tracking-[-0.1px] lg:text-[18px] lg:leading-[28px]"
+                                    class="font-primary text-[18px] font-semibold leading-[28px] tracking-[-0.1px]"
                                     :class="activeIndex === <?php echo esc_attr((string) $index); ?> ? 'text-[#08284B]' : ''"
                                     style="color: <?php echo esc_attr($question_color); ?>;"
                                 >

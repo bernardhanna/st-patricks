@@ -165,6 +165,7 @@ if ($layout_style === 'spokespeople_grid') {
                 }
                 ?>
 
+                <div class="h-full min-w-0 overflow-visible p-2">
                 <<?php echo esc_attr($card_tag); ?>
                     class="<?php echo esc_attr($card_classes); ?>"
                     style="--team-card-bg: <?php echo esc_attr($card_surface_color); ?>;"
@@ -210,6 +211,7 @@ if ($layout_style === 'spokespeople_grid') {
                         <?php } ?>
                     </div>
                 </<?php echo esc_attr($card_tag); ?>>
+                </div>
             <?php } ?>
         </div>
     </div>
