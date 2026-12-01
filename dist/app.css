@@ -9703,6 +9703,11 @@ input:where([type='file']):focus {
     padding: 1.25rem;
   }
 
+  .max-md\:px-3 {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
   .max-md\:px-5 {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
@@ -9711,6 +9716,11 @@ input:where([type='file']):focus {
   .max-md\:py-0 {
     padding-top: 0px;
     padding-bottom: 0px;
+  }
+
+  .max-md\:py-\[6px\] {
+    padding-top: 6px;
+    padding-bottom: 6px;
   }
 
   .max-md\:pb-16 {
@@ -22955,6 +22965,18 @@ input:where([type='file']):focus {
     display: flex;
   }
 
+  .md\:w-auto {
+    width: auto;
+  }
+
+  .md\:w-\[213px\] {
+    width: 213px;
+  }
+
+  .md\:flex-none {
+    flex: none;
+  }
+
   .md\:h-24 {
     height: 6rem;
   }
@@ -27739,6 +27761,10 @@ input:where([type='file']):focus {
 
   .lg\:flex-1 {
     flex: 1 1 0%;
+  }
+
+  .lg\:flex-none {
+    flex: none;
   }
 
   .lg\:flex-shrink-0 {
@@ -47369,6 +47395,18 @@ body.home .spmhs-newsletter-title {
 @media (max-width: 767px) {
   .max-md\:order-4 {
     order: 4;
+  }
+
+  .max-md\:h-9 {
+    height: 2.25rem;
+  }
+
+  .max-md\:h-10 {
+    height: 2.5rem;
+  }
+
+  .max-md\:w-24 {
+    width: 6rem;
   }
 }
 

@@ -73,12 +73,12 @@ function matrix_get_webinars_archive_card_grid_class_names()
 
 function matrix_get_webinars_archive_search_row_class_names()
 {
-    return 'flex w-full max-w-[384px] flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center';
+    return 'flex w-full max-w-[384px] flex-row items-center gap-2';
 }
 
 function matrix_get_webinars_archive_search_button_class_names()
 {
-    return 'btn inline-flex h-[40px] w-full items-center justify-center gap-2 rounded-[6px] bg-[#08284B] px-4 text-[14px] font-medium leading-[24px] text-white min-[420px]:w-auto';
+    return 'btn inline-flex h-[40px] w-auto shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[6px] bg-[#08284B] px-4 text-[14px] font-medium leading-[24px] text-white max-md:h-9 max-md:w-24 max-md:px-3';
 }
 
 function matrix_resolve_webinars_archive_base_url($preferred_base_url = '')

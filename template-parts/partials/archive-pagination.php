@@ -44,22 +44,23 @@ $render_link_attributes = static function (int $page) use ($link_attributes_call
     return $markup;
 };
 
-$render_nav_button = static function (string $url, string $label, bool $is_previous, int $page) use ($variant, $colors, $render_link_attributes): void {
+$circle_size = 'inline-flex h-11 w-11 max-md:h-8 max-md:w-8 shrink-0 items-center justify-center rounded-full font-primary text-[14px] font-semibold';
+$circle_idle = $circle_size . ' border border-[#C6ECF4] bg-white text-[#08284B]';
+$circle_current = $circle_size . ' bg-[#024B79] text-white';
+
+$render_nav_button = static function (string $url, string $label, bool $is_previous, int $page) use ($circle_idle, $render_link_attributes): void {
     ?>
     <a
         href="<?php echo esc_url($url); ?>"
-        class="<?php echo esc_attr($variant === 'pill' ? 'btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#C6ECF4] bg-white text-[#08284B]' : 'btn inline-flex h-11 w-11 max-md:h-8 max-md:w-8 shrink-0 items-center justify-center rounded-full border'); ?>"
-        <?php if ($variant !== 'pill') { ?>
-            style="border-color: <?php echo esc_attr($colors['chip_border'] ?? '#08284B'); ?>; color: <?php echo esc_attr($colors['chip_text'] ?? '#08284B'); ?>;"
-        <?php } ?>
+        class="<?php echo esc_attr('btn ' . $circle_idle); ?>"
         aria-label="<?php echo esc_attr($label); ?>"
         <?php echo $render_link_attributes($page); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
     >
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <?php if ($is_previous) { ?>
-                <path d="M8.75 3.5L5.25 7L8.75 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10.6665 2.66659L5.33317 7.99992L10.6665 13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             <?php } else { ?>
-                <path d="M5.25 3.5L8.75 7L5.25 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5.3335 2.66659L10.6668 7.99992L5.3335 13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             <?php } ?>
         </svg>
     </a>
@@ -74,10 +75,7 @@ $render_nav_button = static function (string $url, string $label, bool $is_previ
     <?php foreach ($pagination_items as $pagination_item) { ?>
         <?php if (($pagination_item['type'] ?? '') === 'ellipsis') { ?>
             <span
-                class="<?php echo esc_attr($variant === 'pill' ? 'inline-flex h-8 w-8 shrink-0 items-center justify-center font-primary text-[14px] font-semibold text-[#08284B]' : 'inline-flex h-11 w-11 max-md:h-8 max-md:w-8 shrink-0 items-center justify-center font-primary text-[14px] font-semibold'); ?>"
-                <?php if ($variant !== 'pill') { ?>
-                    style="color: <?php echo esc_attr($colors['chip_text'] ?? '#08284B'); ?>;"
-                <?php } ?>
+                class="<?php echo esc_attr($circle_size . ' text-[#08284B]'); ?>"
                 aria-hidden="true"
             >
                 …
@@ -89,10 +87,7 @@ $render_nav_button = static function (string $url, string $label, bool $is_previ
             ?>
             <?php if ($is_current_page) { ?>
                 <span
-                    class="<?php echo esc_attr($variant === 'pill' ? 'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#024B79] text-[15px] font-semibold leading-[16px] tracking-[-0.09px] text-white' : 'inline-flex h-11 w-11 max-md:h-8 max-md:w-8 shrink-0 items-center justify-center rounded-full border font-primary text-[14px] font-semibold'); ?>"
-                    <?php if ($variant !== 'pill') { ?>
-                        style="<?php echo esc_attr(matrix_build_filter_archive_pagination_active_inline_style($colors)); ?>"
-                    <?php } ?>
+                    class="<?php echo esc_attr($circle_current); ?>"
                     aria-current="page"
                 >
                     <?php echo esc_html((string) $page); ?>
@@ -100,10 +95,7 @@ $render_nav_button = static function (string $url, string $label, bool $is_previ
             <?php } else { ?>
                 <a
                     href="<?php echo esc_url((string) $build_page_url($page)); ?>"
-                    class="<?php echo esc_attr($variant === 'pill' ? 'btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#C6ECF4] bg-white text-[15px] font-semibold leading-[16px] tracking-[-0.09px] text-[#08284B]' : 'btn inline-flex h-11 w-11 max-md:h-8 max-md:w-8 shrink-0 items-center justify-center rounded-full border font-primary text-[14px] font-semibold'); ?>"
-                    <?php if ($variant !== 'pill') { ?>
-                        style="border-color: <?php echo esc_attr($colors['chip_border'] ?? '#08284B'); ?>; color: <?php echo esc_attr($colors['chip_text'] ?? '#08284B'); ?>;"
-                    <?php } ?>
+                    class="<?php echo esc_attr('btn ' . $circle_idle); ?>"
                     aria-label="<?php echo esc_attr(sprintf('Go to page %d', $page)); ?>"
                     <?php echo $render_link_attributes($page); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                 >

@@ -108,6 +108,7 @@ $wrapper_classes = matrix_get_content_wrapper_class_names(
 
 $accent_markup = '<div class="h-[4px] w-10 bg-[#6FC9C0]" aria-hidden="true"></div>';
 $is_responsible_reporting = strcasecmp($heading, 'Responsible Reporting') === 0;
+$stack_image_last = $is_responsible_reporting || (function_exists('is_page') && is_page('research'));
 ?>
 
 <section
@@ -221,7 +222,7 @@ $is_responsible_reporting = strcasecmp($heading, 'Responsible Reporting') === 0;
             </article>
 
             <?php if ($image) { ?>
-                <div class="spmhs-content-media <?php echo esc_attr(matrix_get_content_image_wrapper_class_names($image_column_class, $image_height_mode, $column_layout) . ($is_responsible_reporting ? ' max-md:order-4' : '')); ?>">
+                <div class="spmhs-content-media <?php echo esc_attr(matrix_get_content_image_wrapper_class_names($image_column_class, $image_height_mode, $column_layout) . ($stack_image_last ? ' max-md:order-4' : '')); ?>">
                     <figure class="<?php echo esc_attr(matrix_get_content_image_figure_class_names($image_height_mode, $column_layout)); ?>">
                         <?php
                         echo wp_get_attachment_image($image, 'full', false, [

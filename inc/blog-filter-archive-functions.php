@@ -171,7 +171,7 @@ function matrix_get_blog_filter_archive_horizontal_scroll_class_names()
 
 function matrix_get_blog_filter_archive_horizontal_scroll_inner_class_names()
 {
-    return 'flex w-max min-w-full flex-nowrap gap-3';
+    return 'flex w-max min-w-full flex-nowrap gap-3 p-2';
 }
 
 function matrix_get_blog_filter_archive_pagination_class_names()
