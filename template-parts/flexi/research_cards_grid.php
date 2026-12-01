@@ -136,7 +136,7 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
                         <?php } ?>
 
                         <div class="flex flex-col flex-1">
-                            <div class="flex gap-3 justify-between items-start">
+                            <div class="flex gap-3 justify-between items-center">
                                 <<?php echo esc_attr($card_title_tag); ?>
                                     class="font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px]"
                                     style="color: <?php echo esc_attr($card_title_color); ?>;"
@@ -145,8 +145,10 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
                                 </<?php echo esc_attr($card_title_tag); ?>>
 
                                 <?php if ($is_linked) { ?>
-                                    <span class="shrink-0" style="color: <?php echo esc_attr($card_title_color); ?>;" aria-hidden="true">
-                                       <span class="ml-1 text-[#1E244B] font-primary text-xl font-semibold leading-8 tracking-[-0.0075rem]" aria-hidden="true">→</span>
+                                    <span class="shrink-0 text-[#1E244B]" aria-hidden="true">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                            <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
                                     </span>
                                 <?php } ?>
                             </div>
@@ -177,7 +179,7 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
                     <a
                         href="<?php echo esc_url($footer_button_link['url']); ?>"
                         target="<?php echo esc_attr($button_target); ?>"
-                        class="btn inline-flex w-fit whitespace-nowrap items-center justify-center rounded-md border border-[var(--research-cards-grid-button-border)] px-4 py-2 text-[14px] font-medium leading-[24px] text-[var(--research-cards-grid-button-text)] transition-colors duration-200 hover:bg-[var(--research-cards-grid-button-border)] hover:text-white focus-visible:bg-[var(--research-cards-grid-button-border)] focus-visible:text-white"
+                        class="btn inline-flex w-fit whitespace-nowrap items-center justify-center rounded-md border border-[var(--research-cards-grid-button-border)] px-4 py-2 max-md:px-3 max-md:py-[6px] text-[14px] font-medium leading-[24px] text-[var(--research-cards-grid-button-text)] transition-colors duration-200 hover:bg-[var(--research-cards-grid-button-border)] hover:text-white focus-visible:bg-[var(--research-cards-grid-button-border)] focus-visible:text-white"
                         style="--research-cards-grid-button-border: <?php echo esc_attr($button_border_color); ?>; --research-cards-grid-button-text: <?php echo esc_attr($button_text_color); ?>;"
                         <?php if ($button_target === '_blank') { ?>
                             rel="noopener noreferrer"

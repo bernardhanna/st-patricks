@@ -697,19 +697,21 @@ function matrix_build_breakpoint_padding_classes($rows): array
 
         $padding_top = $row['padding_top'] ?? null;
         $padding_bottom = $row['padding_bottom'] ?? null;
+        // Mobile is the base size. The mob: prefix only starts at 575px, so phones below that never received it.
+        $prefix = $screen_size === 'mob' ? '' : $screen_size . ':';
 
         if ($padding_top !== '' && $padding_top !== null && is_numeric($padding_top)) {
             $top = (float) $padding_top;
             $classes[] = $top == 0.0
-                ? "{$screen_size}:pt-0"
-                : "{$screen_size}:pt-[{$padding_top}rem]";
+                ? "{$prefix}pt-0"
+                : "{$prefix}pt-[{$padding_top}rem]";
         }
 
         if ($padding_bottom !== '' && $padding_bottom !== null && is_numeric($padding_bottom)) {
             $bottom = (float) $padding_bottom;
             $classes[] = $bottom == 0.0
-                ? "{$screen_size}:pb-0"
-                : "{$screen_size}:pb-[{$padding_bottom}rem]";
+                ? "{$prefix}pb-0"
+                : "{$prefix}pb-[{$padding_bottom}rem]";
         }
     }
 

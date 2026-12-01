@@ -60,15 +60,20 @@ $total_pages = max(1, (int) ($pagination['total'] ?? 1));
                 <input type="hidden" name="paged" value="1" data-matrix-search-results-paged />
 
                 <?php if ($has_results) { ?>
-                    <div class="flex w-full min-w-0 flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-                        <div class="flex w-full min-w-0 flex-col gap-2 lg:flex-row lg:items-center lg:gap-4">
-                            <label for="search-results-sort" class="shrink-0 font-primary text-[16px] font-medium leading-[28px] text-[#08284B]">
+                    <?php
+                    $select_chevron_style = "background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6L8 10L12 6' stroke='%2308284B' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\");";
+                    $select_classes = 'h-10 w-full min-w-0 flex-1 appearance-none rounded-[6px] border border-[#E2E8F0] bg-white bg-[length:16px_16px] bg-[right_12px_center] bg-no-repeat px-3 pr-10 font-primary text-[16px] leading-[24px] text-[#08284B] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#024B79] md:w-[213px] md:flex-none';
+                    ?>
+                    <div class="grid w-full items-center gap-x-2 gap-y-4 md:flex md:flex-row md:justify-between md:gap-8" style="grid-template-columns: max-content minmax(0, 1fr)">
+                        <div class="contents items-center gap-3 md:flex md:w-auto">
+                            <label for="search-results-sort" class="shrink-0 whitespace-nowrap font-primary text-[16px] font-semibold leading-[24px] text-[#08284B]">
                                 Sort by:
                             </label>
                             <select
                                 id="search-results-sort"
                                 name="search_sort"
-                                class="min-h-[40px] w-full min-w-0 max-w-full rounded-[6px] border border-[#E2E8F0] bg-white px-3 py-2 font-primary text-[16px] leading-[24px] text-[#08284B] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#024B79] lg:w-[213px] lg:max-w-none"
+                                class="<?php echo esc_attr($select_classes); ?>"
+                                style="<?php echo esc_attr($select_chevron_style); ?>"
                                 data-matrix-search-results-filter
                             >
                                 <?php foreach ($sort_options as $option) { ?>
@@ -79,14 +84,15 @@ $total_pages = max(1, (int) ($pagination['total'] ?? 1));
                             </select>
                         </div>
 
-                        <div class="flex w-full min-w-0 flex-col gap-2 lg:flex-row lg:items-center lg:gap-4 lg:justify-end">
-                            <label for="search-results-filter" class="shrink-0 font-primary text-[16px] font-medium leading-[28px] text-[#08284B]">
+                        <div class="contents items-center gap-3 md:flex md:w-auto">
+                            <label for="search-results-filter" class="shrink-0 whitespace-nowrap font-primary text-[16px] font-semibold leading-[24px] text-[#08284B]">
                                 Filter by:
                             </label>
                             <select
                                 id="search-results-filter"
                                 name="search_type"
-                                class="min-h-[40px] w-full min-w-0 max-w-full rounded-[6px] border border-[#E2E8F0] bg-white px-3 py-2 font-primary text-[16px] leading-[24px] text-[#08284B] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#024B79] lg:w-[213px] lg:max-w-none"
+                                class="<?php echo esc_attr($select_classes); ?>"
+                                style="<?php echo esc_attr($select_chevron_style); ?>"
                                 data-matrix-search-results-filter
                             >
                                 <?php foreach ($type_options as $option) { ?>

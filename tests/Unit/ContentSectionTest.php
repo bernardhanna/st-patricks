@@ -111,6 +111,13 @@ test('content wrapper padding supports none, medium, and custom breakpoint rem r
         ]))->toContain('lg:pt-[2rem]')
         ->and(matrix_get_content_wrapper_class_names('custom', [
             ['screen_size' => 'lg', 'padding_top' => 2, 'padding_bottom' => 4],
+            ['screen_size' => 'mob', 'padding_top' => 1, 'padding_bottom' => 1],
+        ]))->toContain('pt-[1rem]')
+        ->and(matrix_get_content_wrapper_class_names('custom', [
+            ['screen_size' => 'mob', 'padding_top' => 1, 'padding_bottom' => 1],
+        ]))->not->toContain('mob:pt-[1rem]')
+        ->and(matrix_get_content_wrapper_class_names('custom', [
+            ['screen_size' => 'lg', 'padding_top' => 2, 'padding_bottom' => 4],
         ]))->toContain('lg:pb-[4rem]')
         ->and(matrix_get_content_wrapper_class_names('custom', []))->toContain('lg:py-[100px]');
 });

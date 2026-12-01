@@ -78,14 +78,12 @@ $grid_classes = $variant === 'search'
                     <?php if ($link['target'] === '_blank') { ?>
                         <span class="sr-only"> (opens in a new tab)</span>
                     <?php } ?>
-                    <?php if ($variant === 'search') { ?>
-                        <span class="ml-1 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
-                    <?php } elseif (function_exists('matrix_is_pdf_url') && matrix_is_pdf_url((string) $link['url'])) { ?>
+                    <?php if (function_exists('matrix_is_pdf_url') && matrix_is_pdf_url((string) $link['url'])) { ?>
                         <span class="shrink-0" aria-hidden="true">
                             <?php echo function_exists('matrix_get_content_pdf_icon_svg') ? matrix_get_content_pdf_icon_svg() : ''; ?>
                         </span>
                     <?php } else { ?>
-                        <span class="shrink-0 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
+                        <span class="shrink-0 transition-transform duration-200 group-hover:translate-x-1" style="padding-left: 5px" aria-hidden="true">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>

@@ -415,7 +415,7 @@ function matrix_get_search_results_card_class_names()
 
 function matrix_get_search_results_card_image_class_names()
 {
-    return 'block h-[186px] w-full overflow-hidden rounded-[6px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79] lg:h-[186px] lg:w-[280px] lg:shrink-0';
+    return 'block h-[186px] w-full overflow-hidden rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79] lg:h-[186px] lg:w-[280px] lg:shrink-0';
 }
 
 function matrix_get_search_results_base_url()
