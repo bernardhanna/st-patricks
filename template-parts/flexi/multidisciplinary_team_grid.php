@@ -92,6 +92,7 @@ if (matrix_is_willow_grove_branded_page()) {
                 ?>
 
                 <?php if ($card['is_linked']) { ?>
+                    <div class="h-full min-w-0 overflow-visible p-2">
                     <a
                         href="<?php echo esc_url($card['link']['url']); ?>"
                         target="<?php echo esc_attr($card['link']['target']); ?>"
@@ -119,6 +120,7 @@ if (matrix_is_willow_grove_branded_page()) {
                             </svg>
                         </span>
                     </a>
+                    </div>
                 <?php } else { ?>
                     <article
                         class="<?php echo esc_attr($card_classes); ?>"

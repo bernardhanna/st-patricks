@@ -31,6 +31,10 @@ if ($items === []) {
 
 $heading_id = $section_id . '-heading';
 $allowed_item_tags = ['h2', 'h3', 'h4', 'h5', 'h6', 'span', 'p'];
+// Centre the mobile dot on the year: card offset (pt-8) + card padding (p-6) + half the year line, minus half the dot.
+$mobile_dot_top = 'calc(2rem + 1.5rem + (3.5rem - 1.25rem) / 2)';
+// Desktop year starts at the top of the row. Centre the 1.25rem dot on the 3.5rem year line.
+$desktop_dot_top = 'calc((3.5rem - 1.25rem) / 2)';
 
 $padding_settings = get_sub_field('padding_settings');
 $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classes')
@@ -188,27 +192,27 @@ $render_timeline_date = static function (array $item, string $classes = '') {
                     <div class="grid w-full grid-cols-[31px_minmax(0,1fr)] lg:hidden">
                         <div class="flex relative flex-col items-center self-stretch">
                             <span
-                                class="absolute top-0 left-1/2 h-[50px] w-[2px] -translate-x-1/2"
-                                style="background-color: <?php echo esc_attr($timeline_accent_color); ?>;"
+                                class="absolute top-0 left-1/2 w-[2px] -translate-x-1/2"
+                                style="height: <?php echo esc_attr($mobile_dot_top); ?>; background-color: <?php echo esc_attr($timeline_accent_color); ?>;"
                                 aria-hidden="true"
                             ></span>
 
                             <span
-                                class="relative z-[2] mt-[50px] inline-block h-5 w-5 shrink-0 rounded-full border-[3px] border-white shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
-                                style="background-color: <?php echo esc_attr($timeline_accent_color); ?>;"
+                                class="relative z-[2] inline-block h-5 w-5 shrink-0 rounded-full border-[3px] border-white shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
+                                style="margin-top: <?php echo esc_attr($mobile_dot_top); ?>; background-color: <?php echo esc_attr($timeline_accent_color); ?>;"
                                 aria-hidden="true"
                             ></span>
 
                             <?php if (! $is_last) { ?>
                                 <span
-                                    class="absolute top-[4.375rem] bottom-0 left-1/2 w-[2px] -translate-x-1/2"
-                                    style="background-color: <?php echo esc_attr($timeline_accent_color); ?>;"
+                                    class="absolute bottom-0 left-1/2 w-[2px] -translate-x-1/2"
+                                    style="top: calc(<?php echo esc_attr($mobile_dot_top); ?> + 1.25rem); background-color: <?php echo esc_attr($timeline_accent_color); ?>;"
                                     aria-hidden="true"
                                 ></span>
                             <?php } elseif ($has_footer_cta) { ?>
                                 <span
-                                    class="absolute top-[4.375rem] -bottom-16 left-1/2 w-[2px] -translate-x-1/2"
-                                    style="background-color: <?php echo esc_attr($timeline_accent_color); ?>;"
+                                    class="absolute -bottom-16 left-1/2 w-[2px] -translate-x-1/2"
+                                    style="top: calc(<?php echo esc_attr($mobile_dot_top); ?> + 1.25rem); background-color: <?php echo esc_attr($timeline_accent_color); ?>;"
                                     aria-hidden="true"
                                 ></span>
                             <?php } ?>
@@ -234,28 +238,28 @@ $render_timeline_date = static function (array $item, string $classes = '') {
                         <div class="flex relative flex-col items-center self-stretch lg:col-start-2">
                             <?php if ($is_first) { ?>
                                 <span
-                                    class="absolute top-0 left-1/2 h-5 w-[2px] -translate-x-1/2"
-                                    style="background-color: <?php echo esc_attr($timeline_accent_color); ?>;"
+                                    class="absolute top-0 left-1/2 w-[2px] -translate-x-1/2"
+                                    style="height: <?php echo esc_attr($desktop_dot_top); ?>; background-color: <?php echo esc_attr($timeline_accent_color); ?>;"
                                     aria-hidden="true"
                                 ></span>
                             <?php } ?>
 
                             <span
-                                class="relative z-[2] inline-block h-5 w-5 shrink-0 rounded-full border-[3px] border-white shadow-[0px_1px_1px_rgba(0,0,0,0.05)] <?php echo esc_attr($is_first ? 'mt-5' : ''); ?>"
-                                style="background-color: <?php echo esc_attr($timeline_accent_color); ?>;"
+                                class="relative z-[2] inline-block h-5 w-5 shrink-0 rounded-full border-[3px] border-white shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
+                                style="margin-top: <?php echo esc_attr($desktop_dot_top); ?>; background-color: <?php echo esc_attr($timeline_accent_color); ?>;"
                                 aria-hidden="true"
                             ></span>
 
                             <?php if (! $is_last) { ?>
                                 <span
-                                    class="absolute left-1/2 w-[2px] -translate-x-1/2 <?php echo esc_attr($is_first ? 'top-10' : 'top-5'); ?> h-[calc(100%+4rem)]"
-                                    style="background-color: <?php echo esc_attr($timeline_accent_color); ?>;"
+                                    class="absolute left-1/2 w-[2px] -translate-x-1/2 h-[calc(100%+4rem)]"
+                                    style="top: calc(<?php echo esc_attr($desktop_dot_top); ?> + 1.25rem); background-color: <?php echo esc_attr($timeline_accent_color); ?>;"
                                     aria-hidden="true"
                                 ></span>
                             <?php } elseif ($has_footer_cta) { ?>
                                 <span
-                                    class="absolute -bottom-16 left-1/2 w-[2px] -translate-x-1/2 <?php echo esc_attr($is_first ? 'top-10' : 'top-5'); ?>"
-                                    style="background-color: <?php echo esc_attr($timeline_accent_color); ?>;"
+                                    class="absolute -bottom-16 left-1/2 w-[2px] -translate-x-1/2"
+                                    style="top: calc(<?php echo esc_attr($desktop_dot_top); ?> + 1.25rem); background-color: <?php echo esc_attr($timeline_accent_color); ?>;"
                                     aria-hidden="true"
                                 ></span>
                             <?php } ?>

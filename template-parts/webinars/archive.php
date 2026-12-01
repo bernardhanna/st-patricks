@@ -284,9 +284,9 @@ $format_time_label = static function ($raw_time) {
                                     </span>
                                 <?php } ?>
 
-                                <h3 class="flex items-center gap-1 font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] text-[#1E244B]">
-                                    <span><?php echo esc_html($title); ?></span>
-                                    <span class="inline-flex shrink-0 text-[#1E244B]" aria-hidden="true">
+                                <h3 class="font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] text-[#1E244B]">
+                                    <?php echo esc_html($title); ?>
+                                    <span class="ml-1 inline-flex whitespace-nowrap align-middle text-[#1E244B]" aria-hidden="true">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                             <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                         </svg>

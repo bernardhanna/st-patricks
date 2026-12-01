@@ -65,7 +65,7 @@ function matrix_get_content_accordion_layout_config(string $layout_style)
         'icon_tile_background_color' => '#FFFFFF',
         'item_classes' => 'overflow-hidden rounded-[8px] shadow-[0px_1px_1px_rgba(0,0,0,0.05)]',
         'button_classes' => 'flex w-full items-center justify-between gap-4 px-5 py-5 text-left lg:px-8 lg:py-6',
-        'title_classes' => 'font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] text-[#1E244B] lg:text-[24px] lg:leading-[28px] lg:tracking-[-0.18px]',
+            'title_classes' => 'font-primary text-[18px] font-semibold leading-[24px] tracking-[-0.12px] text-[#1E244B] lg:text-[24px] lg:leading-[28px] lg:tracking-[-0.18px]',
         'panel_body_classes' => 'px-5 pb-5 lg:px-8 lg:pb-8',
         'rows_wrapper_classes' => 'flex flex-col gap-4 border-t border-[rgba(30,36,75,0.12)] pt-5 lg:gap-5 lg:pt-6',
         'row_classes' => 'flex flex-col items-start gap-3 lg:flex-row lg:items-start lg:gap-4',

@@ -1721,6 +1721,9 @@ input:where([type='file']):focus {
 .flex {
   display: flex;
 }
+.align-middle {
+  vertical-align: middle;
+}
 .inline-flex {
   display: inline-flex;
 }
@@ -47376,6 +47379,22 @@ body.home .spmhs-newsletter-title {
 
 .spmhs-breadcrumb-chevron--mobile {
   display: none;
+}
+
+@media (min-width: 1100px) {
+  .spmhs-breadcrumb-bar {
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 479px) {
+  .max-xs\:h-auto {
+    height: auto;
+  }
+
+  .max-xs\:w-full {
+    width: 100%;
+  }
 }
 
 @media (max-width: 767px) {

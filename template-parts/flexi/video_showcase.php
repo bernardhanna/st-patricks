@@ -158,9 +158,9 @@ $show_slide_meta = $initial_caption !== '' || $slides_have_cta;
                     aria-label="Play video"
                     data-play-video
                 >
-                    <span class="flex h-16 w-16 items-center justify-center rounded-full border border-[#7ED0E0] bg-white/95 transition-colors hover:bg-[#F2F5F7]">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="20" viewBox="0 0 18 20" fill="none" aria-hidden="true">
-                            <path d="M3 4.07021C3 2.30927 4.9483 1.24593 6.42909 2.19777L15.6648 8.12756C17.0269 9.0023 17.0269 10.9977 15.6648 11.8724L6.42909 17.8022C4.9483 18.7541 3 17.6907 3 15.9298V4.07021Z" fill="#001F33"/>
+                    <span class="flex h-14 w-14 items-center justify-center rounded-full border border-[#7ED0E0] bg-white transition-colors hover:bg-[#F2F5F7]">
+                        <svg width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M2 3.66333C2 2.081 3.75049 1.12532 5.08152 1.98098L13.383 7.31765C14.6076 8.10492 14.6076 9.89509 13.383 10.6824L5.08152 16.019C3.75049 16.8747 2 15.919 2 14.3367V3.66333Z" fill="#001F33"/>
                         </svg>
                     </span>
                 </button>
@@ -194,19 +194,19 @@ $show_slide_meta = $initial_caption !== '' || $slides_have_cta;
             <?php } ?>
 
             <?php if ($show_slider_controls) { ?>
-                <div class="flex gap-6 items-center mt-8">
+                <div class="spmhs-story-nav mx-auto mt-8 flex w-full items-center justify-between lg:h-auto lg:w-auto lg:justify-center lg:gap-6">
                     <button
                         type="button"
-                        class="group flex h-8 w-8 items-center justify-center rounded-full border border-[#7ED0E0] bg-white transition-colors hover:bg-[#001F33] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#7ED0E0]"
+                        class="group flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#7ED0E0] bg-white transition-colors hover:border-[#7ED0E0] lg:hover:bg-[#001F33] active:border-[#7ED0E0] lg:active:bg-black focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#7ED0E0] focus:border-[#7ED0E0] lg:focus:bg-[#001F33]"
                         aria-label="Previous video"
                         data-prev
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" width="7" height="13" viewBox="0 0 7 13" fill="none" aria-hidden="true">
-                            <path d="M6.08301 0.750081L0.749674 6.08342L6.08301 11.4167" class="stroke-[#020617] transition-colors group-hover:stroke-white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6.08301 0.750081L0.749674 6.08342L6.08301 11.4167" class="stroke-[#020617] transition-colors lg:group-hover:stroke-white lg:group-active:stroke-white lg:group-focus:stroke-white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </button>
 
-                    <div class="flex gap-4 items-center" data-dots>
+                    <div class="flex items-center gap-4 max-lg:gap-3" data-dots>
                         <?php for ($i = 0; $i < $slide_count; $i++) { ?>
                             <button
                                 type="button"
@@ -219,12 +219,12 @@ $show_slide_meta = $initial_caption !== '' || $slides_have_cta;
 
                     <button
                         type="button"
-                        class="group flex h-8 w-8 items-center justify-center rounded-full border border-[#7ED0E0] bg-white transition-colors hover:bg-[#001F33] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#7ED0E0]"
+                        class="group flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#7ED0E0] bg-white transition-colors hover:border-[#7ED0E0] lg:hover:bg-[#001F33] active:border-[#7ED0E0] lg:active:bg-black focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#7ED0E0] focus:border-[#7ED0E0] lg:focus:bg-[#001F33]"
                         aria-label="Next video"
                         data-next
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" width="7" height="13" viewBox="0 0 7 13" fill="none" aria-hidden="true">
-                            <path d="M0.916992 0.750081L6.25033 6.08342L0.916992 11.4167" class="stroke-[#020617] transition-colors group-hover:stroke-white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M0.916992 0.750081L6.25033 6.08342L0.916992 11.4167" class="stroke-[#020617] transition-colors lg:group-hover:stroke-white lg:group-active:stroke-white lg:group-focus:stroke-white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </button>
                 </div>

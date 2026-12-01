@@ -35,7 +35,7 @@ $card_attrs = $has_link
     : '';
 ?>
 
-<article class="h-full min-w-0 w-full">
+<article class="h-full min-w-0 w-full overflow-visible p-2">
     <<?php echo $card_tag; ?>
         <?php echo $card_attrs; ?>
         class="group flex h-full flex-col overflow-hidden rounded-lg shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-[filter] duration-200 hover:brightness-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]<?php echo $has_link ? '' : ' pointer-events-none'; ?>"
@@ -76,7 +76,14 @@ $card_attrs = $has_link
                     class="font-primary text-[20px] font-semibold leading-8 tracking-[-0.12px] transition-colors group-hover:text-[#024B79]"
                     style="color: <?php echo esc_attr($card_title_color); ?>;"
                 >
-                    <?php echo esc_html($title); ?><?php if ($has_link) { ?><span aria-hidden="true"> →</span><?php } ?>
+                    <?php echo esc_html($title); ?>
+                    <?php if ($has_link) { ?>
+                        <span class="ml-1 inline-flex whitespace-nowrap align-middle" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    <?php } ?>
                 </h3>
             </div>
         <?php } ?>

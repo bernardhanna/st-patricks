@@ -84,13 +84,13 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
                         <a
                             href="<?php echo esc_url($card['button']['url']); ?>"
                             target="<?php echo esc_attr($button_target); ?>"
-                            class="btn inline-flex h-[40px] w-fit items-center justify-center gap-2 rounded-[6px] bg-[#024B79] px-3 text-[14px] font-medium leading-[24px] text-white transition-colors duration-200 hover:bg-[#08284B] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#024B79]"
+                            class="btn inline-flex h-[40px] w-fit items-center justify-center gap-2 rounded-[6px] bg-[#024B79] px-3 py-2 text-[14px] font-medium leading-[24px] text-white transition-colors duration-200 hover:bg-[#08284B] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#024B79] max-xs:h-auto max-xs:w-full"
                             <?php if ($button_target === '_blank') { ?>
                                 rel="noopener noreferrer"
                             <?php } ?>
                         >
-                            <?php echo matrix_get_referral_action_card_icon_svg($card['action_icon']); ?>
-                            <span><?php echo esc_html($card['button']['title']); ?></span>
+                            <span class="shrink-0"><?php echo matrix_get_referral_action_card_icon_svg($card['action_icon']); ?></span>
+                            <span class="min-w-0 text-left" style="text-wrap: balance"><?php echo esc_html($card['button']['title']); ?></span>
                         </a>
                     </div>
                 <?php } ?>

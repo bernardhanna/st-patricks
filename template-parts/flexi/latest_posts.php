@@ -99,6 +99,7 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
         <?php if ($latest_post_cards !== []) { ?>
             <div class="grid grid-cols-1 <?php echo is_page('media-queries') ? 'min-[360px]:grid-cols-2' : 'xxs:grid-cols-2'; ?> gap-x-8 gap-y-12 mt-12 lg:mt-16 lg:grid-cols-3 lg:gap-y-16">
                 <?php foreach ($latest_post_cards as $card) { ?>
+                    <div class="h-full min-w-0 overflow-visible p-2">
                     <a
                         href="<?php echo esc_url($card['permalink']); ?>"
                         class="group flex h-full flex-col gap-4 rounded-lg  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
@@ -122,9 +123,14 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
                             style="color: <?php echo esc_attr($card_title_color); ?>;"
                         >
                             <?php echo esc_html($card['title']); ?>
-                            <span class="whitespace-nowrap" aria-hidden="true"> →</span>
+                            <span class="ml-1 inline-flex whitespace-nowrap align-middle" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
                         </h3>
                     </a>
+                    </div>
                 <?php } ?>
             </div>
         <?php } else { ?>

@@ -131,7 +131,7 @@ if (!empty($services) && is_array($services)) {
               <?php if ($service_rows !== []) : ?>
                   <div class="spmhs-offer-services grid flex-1 grid-cols-1 gap-x-10 gap-y-10 shrink basis-0 min-w-60 max-md:max-w-full md:grid-cols-2 tab:grid-cols-1">
                       <?php foreach ($service_rows as $service) : ?>
-                      <article class="w-full">
+                      <article class="w-full overflow-visible p-2">
                           <?php if ($service['has_link']) : ?>
                               <a
                                   href="<?php echo esc_url($service['link']['url']); ?>"
@@ -204,9 +204,9 @@ if (!empty($services) && is_array($services)) {
             <?php
             $intro_block_spacing = (function_exists('is_page') && is_page('what-we-offer'))
                 ? 'mt-8'
-                : 'mt-16 max-md:mt-10';
+                : '';
             ?>
-            <div class="<?php echo esc_attr($intro_block_spacing); ?> w-full max-w-[1018px]">
+            <div class="<?php echo esc_attr(trim($intro_block_spacing . ' w-full max-w-[1018px]')); ?>">
                 <?php if ($intro_text !== '') : ?>
                     <div class="<?php echo esc_attr(matrix_get_content_rich_text_wrapper_class_names('medium')); ?>">
                         <?php echo wpautop(esc_html($intro_text)); ?>
@@ -216,7 +216,7 @@ if (!empty($services) && is_array($services)) {
                 <?php if ($service_rows !== []) : ?>
                     <div class="mt-8 grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-2">
                         <?php foreach ($service_rows as $service) : ?>
-                            <article class="w-full">
+                            <article class="w-full overflow-visible p-2">
                                 <?php if ($service['has_link']) : ?>
                                     <a
                                         href="<?php echo esc_url($service['link']['url']); ?>"
