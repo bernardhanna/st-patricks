@@ -22,9 +22,9 @@ test('what we offer accent color uses explicit value first', function () {
 
 test('what we offer accent color rotates through fallback palette', function () {
     expect(matrix_get_what_we_offer_accent_color([], 0))->toBe('#6FC9C0')
-        ->and(matrix_get_what_we_offer_accent_color([], 1))->toBe('#F8DD6B')
-        ->and(matrix_get_what_we_offer_accent_color([], 2))->toBe('#9AB6AF')
-        ->and(matrix_get_what_we_offer_accent_color([], 3))->toBe('#F4978E')
+        ->and(matrix_get_what_we_offer_accent_color([], 1))->toBe('#FDFD96')
+        ->and(matrix_get_what_we_offer_accent_color([], 2))->toBe('#9DC183')
+        ->and(matrix_get_what_we_offer_accent_color([], 3))->toBe('#F4C2C2')
         ->and(matrix_get_what_we_offer_accent_color([], 4))->toBe('#6FC9C0');
 });
 

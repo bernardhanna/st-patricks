@@ -2,44 +2,105 @@
 /**
  * Homepage CMS snags from Rachel Hegarty (02 Dec 2026).
  *
+ * Scoped brand swatches (not sitewide defaults):
+ * - Homepage What we offer service accents
+ * - Make a referral card backgrounds
+ *
+ * Also:
  * - Partners banner: comma after "quality care"
- * - Make a referral card tones mapped to brand services
  * - DBT blog title: capital S in St Patrick's
  * - Hero heading: ensure space between profit / mental (if jammed)
  *
  * Usage: wp eval-file wp-content/themes/matrix-starter/scripts/fix-homepage-rachel-snags-2026-12-02.php
+ * Browser: /wp-content/themes/matrix-starter/scripts/fix-homepage-rachel-snags-2026-12-02.php?key=rachel-homepage-2026-12-02
  */
 
 if (! defined('ABSPATH')) {
+    $host = $_SERVER['HTTP_HOST'] ?? '';
+    $remote = $_SERVER['REMOTE_ADDR'] ?? '';
+    $allowed = str_contains($host, 'localhost')
+        || str_contains($host, 'matrix-test.com')
+        || in_array($remote, ['127.0.0.1', '::1'], true);
+    if (! $allowed || ($_GET['key'] ?? '') !== 'rachel-homepage-2026-12-02') {
+        http_response_code(403);
+        exit;
+    }
     require dirname(__DIR__, 4) . '/wp-load.php';
+    header('Content-Type: text/plain; charset=utf-8');
 }
 
 $report = [];
 
-// 1) Partners heading comma
+// Rachel brand service swatches — apply only on named sections below.
+$brand = [
+    'teal' => '#6FC9C0', // RGB 111 201 192 — Inpatient / refer an adult
+    'lemon' => '#F8DD6B', // RGB 248 221 107 — St Patrick's at Home
+    'sage' => '#9AB6AF', // RGB 154 182 175 — Outpatient
+    'day' => '#F4978E', // RGB 244 151 142 — Day programmes
+];
+
+// 1) Homepage — partners comma + What we offer accents + hero heading
 $home_id = (int) get_option('page_on_front');
 if ($home_id > 0) {
     $flexi = get_field('flexible_content_blocks', $home_id);
     if (is_array($flexi)) {
         $changed = false;
         foreach ($flexi as $i => $row) {
-            if (($row['acf_fc_layout'] ?? '') !== 'partners') {
+            if (($row['acf_fc_layout'] ?? '') === 'partners') {
+                $heading = (string) ($row['heading_text'] ?? '');
+                $fixed = preg_replace(
+                    '/Committed to quality care(?!,)(\s+human rights)/i',
+                    'Committed to quality care,$1',
+                    $heading
+                );
+                if (is_string($fixed) && $fixed !== $heading) {
+                    $flexi[$i]['heading_text'] = $fixed;
+                    $changed = true;
+                    $report[] = "partners heading: [$heading] → [$fixed]";
+                }
+            }
+
+            if (($row['acf_fc_layout'] ?? '') !== 'what_we_offer') {
                 continue;
             }
-            $heading = (string) ($row['heading_text'] ?? '');
-            $fixed = preg_replace(
-                '/Committed to quality care(?!,)(\s+human rights)/i',
-                'Committed to quality care,$1',
-                $heading
-            );
-            if (is_string($fixed) && $fixed !== $heading) {
-                $flexi[$i]['heading_text'] = $fixed;
-                $changed = true;
-                $report[] = "partners heading: [$heading] → [$fixed]";
+
+            $service_map = [
+                'inpatient' => $brand['teal'],
+                'at home' => $brand['lemon'],
+                'homecare' => $brand['lemon'],
+                'outpatient' => $brand['sage'],
+                'dean' => $brand['sage'],
+                'day programme' => $brand['day'],
+                'day programmes' => $brand['day'],
+            ];
+
+            foreach (($row['services'] ?? []) as $si => $service) {
+                $label = (string) ($service['service_title'] ?? $service['title'] ?? $service['heading'] ?? '');
+                $title = strtolower($label);
+                $target = '';
+                foreach ($service_map as $needle => $hex) {
+                    if (str_contains($title, $needle)) {
+                        $target = $hex;
+                        break;
+                    }
+                }
+                // Fallback by index if title matching fails: teal, lemon, sage, day.
+                if ($target === '') {
+                    $by_index = [$brand['teal'], $brand['lemon'], $brand['sage'], $brand['day']];
+                    $target = $by_index[$si % 4] ?? $brand['teal'];
+                }
+                $current = strtoupper(ltrim(trim((string) ($service['accent_color'] ?? '')), '#'));
+                $wanted = strtoupper(ltrim($target, '#'));
+                if ($current !== $wanted) {
+                    $flexi[$i]['services'][$si]['accent_color'] = $target;
+                    $changed = true;
+                    $report[] = "homepage what_we_offer [{$label}] accent → {$target}";
+                }
             }
         }
         if ($changed) {
             update_field('flexible_content_blocks', $flexi, $home_id);
+            clean_post_cache($home_id);
         }
     }
 
@@ -59,7 +120,6 @@ if ($home_id > 0) {
                 $fixed = preg_replace('/profit\s*\n\s*mental/i', "profit\nmental", $heading);
                 $fixed = preg_replace('/profitmental/i', 'profit mental', (string) $fixed);
                 $fixed = preg_replace('/not-for-profit\s*\n\s*mental/i', "not-for-profit\nmental", (string) $fixed);
-                // Prefer a clear space on one line if still jammed visually
                 if (preg_match('/not-for-profit\s*\n\s*mental/i', (string) $fixed)) {
                     $fixed = preg_replace('/not-for-profit\s*\n\s*mental/i', 'not-for-profit mental', (string) $fixed);
                 }
@@ -72,11 +132,12 @@ if ($home_id > 0) {
         }
         if ($hero_changed) {
             update_field('hero_content_blocks', $hero, $home_id);
+            clean_post_cache($home_id);
         }
     }
 }
 
-// 2) Make a referral — map card tones to brand services
+// 2) Make a referral — per-card brand swatches via card_bg_color (scoped, not global tones)
 $referral_id = 0;
 foreach (['make-a-referral', 'healthcare-professionals/make-a-referral'] as $path) {
     $page = get_page_by_path($path);
@@ -100,16 +161,17 @@ if ($referral_id === 0) {
 if ($referral_id > 0) {
     $flexi = get_field('flexible_content_blocks', $referral_id);
     if (is_array($flexi)) {
-        $tone_map = [
-            'refer an adult' => 'bg1', // Teal inpatient
-            'inpatient' => 'bg1',
-            'st patrick' => 'bg2', // Lemon at home
-            'at home' => 'bg2',
-            'dean' => 'bg3', // Sage outpatient
-            'outpatient' => 'bg3',
-            'day service' => 'bg4',
-            'day programme' => 'bg4',
-            'adolescent' => 'bg4',
+        $color_map = [
+            'refer an adult' => $brand['teal'],
+            'inpatient' => $brand['teal'],
+            'st patrick' => $brand['lemon'],
+            'at home' => $brand['lemon'],
+            'homecare' => $brand['lemon'],
+            'dean' => $brand['sage'],
+            'outpatient' => $brand['sage'],
+            'day service' => $brand['day'],
+            'day programme' => $brand['day'],
+            'adolescent' => $brand['day'],
         ];
         $changed = false;
         foreach ($flexi as $i => $row) {
@@ -118,20 +180,24 @@ if ($referral_id > 0) {
             }
             foreach (($row['links'] ?? []) as $li => $link) {
                 $title = strtolower((string) ($link['title'] ?? ''));
-                foreach ($tone_map as $needle => $tone) {
-                    if (str_contains($title, $needle)) {
-                        if (($link['card_tone'] ?? '') !== $tone) {
-                            $flexi[$i]['links'][$li]['card_tone'] = $tone;
-                            $changed = true;
-                            $report[] = "referral #{$referral_id} [{$link['title']}] → {$tone}";
-                        }
-                        break;
+                foreach ($color_map as $needle => $hex) {
+                    if (! str_contains($title, $needle)) {
+                        continue;
                     }
+                    $current = strtoupper(ltrim(trim((string) ($link['card_bg_color'] ?? '')), '#'));
+                    $wanted = strtoupper(ltrim($hex, '#'));
+                    if ($current !== $wanted) {
+                        $flexi[$i]['links'][$li]['card_bg_color'] = $hex;
+                        $changed = true;
+                        $report[] = "referral #{$referral_id} [{$link['title']}] card_bg_color → {$hex}";
+                    }
+                    break;
                 }
             }
         }
         if ($changed) {
             update_field('flexible_content_blocks', $flexi, $referral_id);
+            clean_post_cache($referral_id);
         }
     }
 }
@@ -147,7 +213,6 @@ foreach ($posts as $post) {
     $title = $post->post_title;
     $fixed = preg_replace("/\bst\s+patrick('s|’s)/i", "St Patrick$1", $title);
     $fixed = preg_replace("/\bst\s+patrick’s/i", "St Patrick’s", (string) $fixed);
-    // Normalise "st Patrick’s" specifically
     $fixed = str_ireplace(['st patrick’s', 'st patrick\'s'], ["St Patrick’s", "St Patrick's"], (string) $fixed);
     if (is_string($fixed) && $fixed !== $title && stripos($fixed, 'St Patrick') !== false) {
         wp_update_post([

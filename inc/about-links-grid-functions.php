@@ -5,12 +5,13 @@
  */
 function matrix_get_about_links_grid_tone_backgrounds(): array
 {
-    // SPMHS brand identity swatches (Rachel Hegarty 02 Dec 2026).
+    // Soft default tones for About Links Grid sitewide (Figma 2780:3450).
+    // Brand service swatches for Make a referral are set per-card via card_bg_color.
     return [
-        'bg1' => '#6FC9C0', // Teal — Inpatient / refer an adult — RGB 111 201 192
-        'bg2' => '#F8DD6B', // Lemon — St Patrick's at Home — RGB 248 221 107
-        'bg3' => '#9AB6AF', // Sage — Outpatient — RGB 154 182 175
-        'bg4' => '#F4978E', // Day programmes — RGB 244 151 142
+        'bg1' => '#D9F0F4',
+        'bg2' => '#E2EBCF',
+        'bg3' => '#E5E1F3',
+        'bg4' => '#F3DDE8',
     ];
 }
 
@@ -80,13 +81,18 @@ function matrix_get_about_links_grid_grid_class_names(string $layout_style, stri
  */
 function matrix_get_about_links_grid_card_background(string $layout_style, string $card_tone, string $card_bg_color): string
 {
-    if (matrix_resolve_about_links_grid_layout_style($layout_style) === 'flush_image') {
-        $card_bg_color = trim($card_bg_color);
+    $card_bg_color = trim($card_bg_color);
 
-        return $card_bg_color !== '' ? $card_bg_color : '#F1F8F9';
+    // Explicit per-card colour wins (used for Make a referral brand swatches).
+    if ($card_bg_color !== '') {
+        return $card_bg_color;
     }
 
-    return matrix_get_about_links_grid_card_footer_background($card_tone, $card_bg_color);
+    if (matrix_resolve_about_links_grid_layout_style($layout_style) === 'flush_image') {
+        return '#F1F8F9';
+    }
+
+    return matrix_get_about_links_grid_card_footer_background($card_tone, '#F1F8F9');
 }
 
 /**

@@ -19,12 +19,13 @@ function matrix_get_what_we_offer_accent_color($service_row, $index = 0)
         return $accent_color;
     }
 
-    // SPMHS brand identity swatches (Rachel Hegarty 02 Dec 2026).
+    // Default fallback palette only. Homepage brand swatches are set in CMS
+    // (see scripts/fix-homepage-rachel-snags-2026-12-02.php).
     $palette = [
-        '#6FC9C0', // Teal — Inpatient care — RGB 111 201 192
-        '#F8DD6B', // Lemon — St Patrick's at Home — RGB 248 221 107
-        '#9AB6AF', // Sage — Outpatient care — RGB 154 182 175
-        '#F4978E', // Day programmes — RGB 244 151 142
+        '#6FC9C0', // Teal
+        '#FDFD96', // Lemon
+        '#9DC183', // Sage
+        '#F4C2C2', // Blush
     ];
 
     return $palette[max(0, (int) $index) % count($palette)];
