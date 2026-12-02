@@ -19,11 +19,12 @@ function matrix_get_what_we_offer_accent_color($service_row, $index = 0)
         return $accent_color;
     }
 
+    // SPMHS brand identity swatches (Rachel Hegarty 02 Dec 2026).
     $palette = [
-        '#6FC9C0', // Teal
-        '#FDFD96', // Lemon
-        '#9DC183', // Sage
-        '#F4C2C2', // Blush
+        '#6FC9C0', // Teal — Inpatient care — RGB 111 201 192
+        '#F8DD6B', // Lemon — St Patrick's at Home — RGB 248 221 107
+        '#9AB6AF', // Sage — Outpatient care — RGB 154 182 175
+        '#F4978E', // Day programmes — RGB 244 151 142
     ];
 
     return $palette[max(0, (int) $index) % count($palette)];
@@ -38,9 +39,16 @@ function matrix_get_what_we_offer_intro_two_column_icon_background(string $accen
 
     $secondary_colors = [
         '6FC9C0' => '#6FC9C0',
+        'F8DD6B' => '#F8DD6B',
+        '9AB6AF' => '#9AB6AF',
+        'F4978E' => '#F4978E',
+        // Legacy accents still map to themselves if set in CMS.
         'FDFD96' => '#FDFD96',
         '9DC183' => '#9DC183',
         'F4C2C2' => '#F4C2C2',
+        'C3DBAE' => '#C3DBAE',
+        'B4A8CE' => '#B4A8CE',
+        'E4B8D6' => '#E4B8D6',
     ];
 
     if (isset($secondary_colors[$normalized_accent])) {

@@ -22,9 +22,9 @@ test('what we offer accent color uses explicit value first', function () {
 
 test('what we offer accent color rotates through fallback palette', function () {
     expect(matrix_get_what_we_offer_accent_color([], 0))->toBe('#6FC9C0')
-        ->and(matrix_get_what_we_offer_accent_color([], 1))->toBe('#C3DBAE')
-        ->and(matrix_get_what_we_offer_accent_color([], 2))->toBe('#B4A8CE')
-        ->and(matrix_get_what_we_offer_accent_color([], 3))->toBe('#E4B8D6')
+        ->and(matrix_get_what_we_offer_accent_color([], 1))->toBe('#F8DD6B')
+        ->and(matrix_get_what_we_offer_accent_color([], 2))->toBe('#9AB6AF')
+        ->and(matrix_get_what_we_offer_accent_color([], 3))->toBe('#F4978E')
         ->and(matrix_get_what_we_offer_accent_color([], 4))->toBe('#6FC9C0');
 });
 
@@ -57,9 +57,9 @@ test('what we offer intro two column icon background maps accent to brand second
     expect(function_exists('matrix_get_what_we_offer_intro_two_column_icon_background'))->toBeTrue();
 
     expect(matrix_get_what_we_offer_intro_two_column_icon_background('#6FC9C0'))->toBe('#6FC9C0')
-        ->and(matrix_get_what_we_offer_intro_two_column_icon_background('#C3DBAE'))->toBe('#C3DBAE')
-        ->and(matrix_get_what_we_offer_intro_two_column_icon_background('#B4A8CE'))->toBe('#B4A8CE')
-        ->and(matrix_get_what_we_offer_intro_two_column_icon_background('#E4B8D6'))->toBe('#E4B8D6');
+        ->and(matrix_get_what_we_offer_intro_two_column_icon_background('#F8DD6B'))->toBe('#F8DD6B')
+        ->and(matrix_get_what_we_offer_intro_two_column_icon_background('#9AB6AF'))->toBe('#9AB6AF')
+        ->and(matrix_get_what_we_offer_intro_two_column_icon_background('#F4978E'))->toBe('#F4978E');
 });
 
 test('what we offer vertical padding supports standard and bottom only modes', function () {

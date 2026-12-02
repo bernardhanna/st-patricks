@@ -337,7 +337,7 @@ document.addEventListener('alpine:init', () => {
   x-init="window.addEventListener('resize', () => { if (window.innerWidth < 1280) { closeSearch() } if (window.innerWidth >= 1280) { $store.nav.open = false } })"
   x-effect="matrixSyncMobileNavChrome($store.nav.open)"
   class="overflow-visible bg-white"
-  @matrix-nav-scroll-dismiss.window="searchOpen && closeSearch()"
+  @matrix-nav-scroll-dismiss.window="searchOpen && closeSearch(); if ($store.nav.open) { $store.nav.open = false }"
   @open-navbar-search="openSearch()"
   @mouseenter="$store.navMega.cancelClose()"
   @mouseleave="$store.navMega.scheduleCloseFromEvent($event)"

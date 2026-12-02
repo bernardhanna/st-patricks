@@ -116,6 +116,7 @@
     display: block;
 }
 #<?php echo esc_attr($section_id); ?> .spmhs-hero__rosette {
+    display: none; /* Rachel Hegarty 02 Dec 2026: blue leaf overlay not needed on carousel */
     position: absolute;
     z-index: 3;
     left: 52%;

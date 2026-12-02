@@ -2,13 +2,13 @@
 
 require_once dirname(__DIR__, 2) . '/inc/about-links-grid-functions.php';
 
-test('about links grid tone backgrounds match figma palette', function () {
+test('about links grid tone backgrounds match SPMHS brand swatches', function () {
     $backgrounds = matrix_get_about_links_grid_tone_backgrounds();
 
-    expect($backgrounds['bg1'])->toBe('#D9F0F4')
-        ->and($backgrounds['bg2'])->toBe('#E2EBCF')
-        ->and($backgrounds['bg3'])->toBe('#E5E1F3')
-        ->and($backgrounds['bg4'])->toBe('#F3DDE8');
+    expect($backgrounds['bg1'])->toBe('#6FC9C0')
+        ->and($backgrounds['bg2'])->toBe('#F8DD6B')
+        ->and($backgrounds['bg3'])->toBe('#9AB6AF')
+        ->and($backgrounds['bg4'])->toBe('#F4978E');
 });
 
 test('about links grid column count resolves stored values and labels', function () {
@@ -40,10 +40,10 @@ test('about links grid layout helpers resolve card partial and backgrounds', fun
         ->and(matrix_get_about_links_grid_card_background('flush_image', 'bg3', '#F1F8F9'))
         ->toBe('#F1F8F9')
         ->and(matrix_get_about_links_grid_card_background('image_feature', 'bg3', '#F1F8F9'))
-        ->toBe('#E5E1F3');
+        ->toBe('#9AB6AF');
 });
 
 test('about links grid card footer resolves tone with fallback', function () {
-    expect(matrix_get_about_links_grid_card_footer_background('bg3'))->toBe('#E5E1F3')
+    expect(matrix_get_about_links_grid_card_footer_background('bg3'))->toBe('#9AB6AF')
         ->and(matrix_get_about_links_grid_card_footer_background('unknown', '#F1F8F9'))->toBe('#F1F8F9');
 });

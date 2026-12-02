@@ -340,10 +340,43 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
         color: #024b79;
     }
 
-    @media (max-width: 1099px) {
+    @media (max-width: 1084px) {
+        /* Flatten left/right card columns so cards join one CSS grid (aligned rows). */
+        #<?php echo esc_attr($section_id); ?> .about-us-cards-col {
+            display: contents;
+        }
+
+        /* Keep left/right pairing: Addiction|Depression, Anxiety|Eating, Bipolar|Psychosis */
+        #<?php echo esc_attr($section_id); ?> .about-us-cards-col:first-of-type .mental-health-card:nth-child(1) { order: 1; }
+        #<?php echo esc_attr($section_id); ?> .about-us-cards-col:last-of-type .mental-health-card:nth-child(1) { order: 2; }
+        #<?php echo esc_attr($section_id); ?> .about-us-cards-col:first-of-type .mental-health-card:nth-child(2) { order: 3; }
+        #<?php echo esc_attr($section_id); ?> .about-us-cards-col:last-of-type .mental-health-card:nth-child(2) { order: 4; }
+        #<?php echo esc_attr($section_id); ?> .about-us-cards-col:first-of-type .mental-health-card:nth-child(3) { order: 5; }
+        #<?php echo esc_attr($section_id); ?> .about-us-cards-col:last-of-type .mental-health-card:nth-child(3) { order: 6; }
+
+        #<?php echo esc_attr($section_id); ?> .mental-health-card {
+            height: 100%;
+            min-height: 0;
+            hyphens: none;
+            -webkit-hyphens: none;
+        }
+
+        #<?php echo esc_attr($section_id); ?> .mental-health-card > a,
+        #<?php echo esc_attr($section_id); ?> .mental-health-card > div {
+            height: 100%;
+        }
+
+        #<?php echo esc_attr($section_id); ?> .mental-health-card__title,
+        #<?php echo esc_attr($section_id); ?> .mental-health-card p {
+            overflow-wrap: break-word;
+            word-break: normal;
+            hyphens: none;
+            -webkit-hyphens: none;
+        }
+
         #<?php echo esc_attr($section_id); ?> .about-us-media {
             display: block;
-            order: 3;
+            order: 10;
             grid-column: 1 / -1;
             height: auto;
         }
@@ -352,6 +385,16 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
             height: auto;
             aspect-ratio: 16 / 10;
             object-fit: cover;
+        }
+    }
+
+    @media (max-width: 639px) {
+        #<?php echo esc_attr($section_id); ?> .about-us-columns {
+            grid-template-columns: 1fr;
+        }
+
+        #<?php echo esc_attr($section_id); ?> .mental-health-card {
+            order: 0;
         }
     }
 

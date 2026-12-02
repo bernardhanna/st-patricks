@@ -28,6 +28,13 @@ $img = $imagesMap[$item_id] ?? null;
 $img_url   = is_array($img) && !empty($img['url'])   ? $img['url']   : '';
 $img_alt   = is_array($img) && !empty($img['alt'])   ? $img['alt']   : ($item->label . ' image');
 $img_title = is_array($img) && !empty($img['title']) ? $img['title'] : $img_alt;
+
+$nav_label = static function ($label): string {
+    $label = (string) $label;
+    return function_exists('matrix_format_sentence_case')
+        ? matrix_format_sentence_case($label)
+        : $label;
+};
 ?>
 
 <div
@@ -82,14 +89,14 @@ $img_title = is_array($img) && !empty($img['title']) ? $img['title'] : $img_alt;
                                                     href="<?php echo esc_url($child->url); ?>"
                                                     class="flex justify-between items-center w-full text-left text-[16px] font-medium leading-6 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#024B79]"
                                                     :class="activeTier3Index === <?php echo $child_index; ?> ? 'text-[#024B79] underline underline-offset-2' : 'text-[#0F2419] hover:text-[#024B79]'"
-                                                    aria-label="<?php echo esc_attr($child->label); ?>"
+                                                    aria-label="<?php echo esc_attr($nav_label($child->label)); ?>"
                                                     :aria-expanded="activeTier3Index === <?php echo $child_index; ?>"
                                                     aria-controls="tier3-<?php echo $index; ?>-<?php echo $child_index; ?>"
                                                     @mouseenter="activeTier3Index = <?php echo $child_index; ?>"
                                                     @focus="activeTier3Index = <?php echo $child_index; ?>"
                                                     <?php echo function_exists('matrix_html_target_attrs') ? matrix_html_target_attrs((string) ($child->target ?? '')) : ''; ?>
                                                 >
-                                                    <span><?php echo esc_html($child->label); ?></span>
+                                                    <span><?php echo esc_html($nav_label($child->label)); ?></span>
                                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                                         <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                                     </svg>
@@ -101,7 +108,7 @@ $img_title = is_array($img) && !empty($img['title']) ? $img['title'] : $img_alt;
                                                     <?php echo function_exists('matrix_html_target_attrs') ? matrix_html_target_attrs((string) ($child->target ?? '')) : ''; ?>
                                                     @mouseenter="activeTier3Index = null"
                                                 >
-                                                    <?php echo esc_html($child->label); ?>
+                                                    <?php echo esc_html($nav_label($child->label)); ?>
                                                     <?php echo matrix_new_tab_announcement_html((string) ($child->target ?? '')); ?>
                                                 </a>
                                             <?php endif; ?>
@@ -123,7 +130,7 @@ $img_title = is_array($img) && !empty($img['title']) ? $img['title'] : $img_alt;
                                         x-show="activeTier3Index === <?php echo $child_index; ?>"
                                         x-transition.opacity.duration.150ms
                                         class="px-8 py-10"
-                                        aria-label="<?php echo esc_attr($child->label); ?> submenu"
+                                        aria-label="<?php echo esc_attr($nav_label($child->label)); ?> submenu"
                                     >
                                         <p class="pb-6 text-[20px] font-semibold leading-[28px] tracking-[-0.1px] text-[#1E244B]">
                                             <a
@@ -131,7 +138,7 @@ $img_title = is_array($img) && !empty($img['title']) ? $img['title'] : $img_alt;
                                                 class="inline-flex text-[#1E244B] transition-colors hover:text-[#024B79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#024B79]"
                                                 <?php echo function_exists('matrix_html_target_attrs') ? matrix_html_target_attrs((string) ($child->target ?? '')) : ''; ?>
                                             >
-                                                <?php echo esc_html($child->label); ?>
+                                                <?php echo esc_html($nav_label($child->label)); ?>
                                             </a>
                                         </p>
                                         <ul class="space-y-3" role="list">
@@ -142,7 +149,7 @@ $img_title = is_array($img) && !empty($img['title']) ? $img['title'] : $img_alt;
                                                         class="inline-flex items-center text-[16px] font-medium leading-6 text-[#0F2419] transition-colors hover:text-[#024B79]"
                                                         <?php echo function_exists('matrix_html_target_attrs') ? matrix_html_target_attrs((string) ($grandchild->target ?? '')) : ''; ?>
                                                     >
-                                                        <?php echo esc_html($grandchild->label); ?>
+                                                        <?php echo esc_html($nav_label($grandchild->label)); ?>
                                                         <?php echo matrix_new_tab_announcement_html((string) ($grandchild->target ?? '')); ?>
                                                     </a>
                                                 </li>

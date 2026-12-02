@@ -5,11 +5,12 @@
  */
 function matrix_get_about_links_grid_tone_backgrounds(): array
 {
+    // SPMHS brand identity swatches (Rachel Hegarty 02 Dec 2026).
     return [
-        'bg1' => '#D9F0F4',
-        'bg2' => '#E2EBCF',
-        'bg3' => '#E5E1F3',
-        'bg4' => '#F3DDE8',
+        'bg1' => '#6FC9C0', // Teal — Inpatient / refer an adult — RGB 111 201 192
+        'bg2' => '#F8DD6B', // Lemon — St Patrick's at Home — RGB 248 221 107
+        'bg3' => '#9AB6AF', // Sage — Outpatient — RGB 154 182 175
+        'bg4' => '#F4978E', // Day programmes — RGB 244 151 142
     ];
 }
 

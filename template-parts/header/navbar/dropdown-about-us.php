@@ -35,6 +35,13 @@ foreach ($item_children as $child_index => $child) {
 
 $application_form_url = home_url('/about-us/application-form/');
 $section_id = 'about-us-mega-menu-' . $index;
+
+$nav_label = static function ($label): string {
+    $label = (string) $label;
+    return function_exists('matrix_format_sentence_case')
+        ? matrix_format_sentence_case($label)
+        : $label;
+};
 ?>
 
 <div
@@ -83,7 +90,7 @@ $section_id = 'about-us-mega-menu-' . $index;
                                     @mouseenter="activePanelIndex = <?php echo $child_index; ?>"
                                     @focus="activePanelIndex = <?php echo $child_index; ?>"
                                 >
-                                    <span><?php echo esc_html($child->label); ?></span>
+                                    <span><?php echo esc_html($nav_label($child->label)); ?></span>
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
                                         <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
@@ -95,7 +102,7 @@ $section_id = 'about-us-mega-menu-' . $index;
                                     <?php echo function_exists('matrix_html_target_attrs') ? matrix_html_target_attrs((string) ($child->target ?? '')) : ''; ?>
                                     @mouseenter="activePanelIndex = -1"
                                 >
-                                    <?php echo esc_html($child->label); ?>
+                                    <?php echo esc_html($nav_label($child->label)); ?>
                                     <?php echo matrix_new_tab_announcement_html((string) ($child->target ?? '')); ?>
                                 </a>
                             <?php endif; ?>
@@ -124,7 +131,7 @@ $section_id = 'about-us-mega-menu-' . $index;
                             x-show="activePanelIndex === <?php echo $child_index; ?>"
                             x-transition.opacity.duration.150ms
                             class="flex absolute inset-0 flex-col gap-4 px-16 py-16 max-xl:px-10"
-                            aria-label="<?php echo esc_attr($child->label); ?> submenu"
+                            aria-label="<?php echo esc_attr($nav_label($child->label)); ?> submenu"
                         >
                             <div class="flex gap-2.5 items-end pb-8">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0 rotate-90 text-[#001F33]">
@@ -136,7 +143,7 @@ $section_id = 'about-us-mega-menu-' . $index;
                                         class="inline-flex text-[#1E244B] transition-colors hover:text-[#024B79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#024B79]"
                                         <?php echo function_exists('matrix_html_target_attrs') ? matrix_html_target_attrs((string) ($child->target ?? '')) : ''; ?>
                                     >
-                                        <?php echo esc_html($child->label); ?>
+                                        <?php echo esc_html($nav_label($child->label)); ?>
                                     </a>
                                 </p>
                             </div>
@@ -149,7 +156,7 @@ $section_id = 'about-us-mega-menu-' . $index;
                                             class="<?php echo esc_attr(matrix_get_nav_mega_menu_link_class_names(false)); ?>"
                                             <?php echo function_exists('matrix_html_target_attrs') ? matrix_html_target_attrs((string) ($grandchild->target ?? '')) : ''; ?>
                                         >
-                                            <?php echo esc_html($grandchild->label); ?>
+                                            <?php echo esc_html($nav_label($grandchild->label)); ?>
                                             <?php echo matrix_new_tab_announcement_html((string) ($grandchild->target ?? '')); ?>
                                         </a>
                                     </li>
