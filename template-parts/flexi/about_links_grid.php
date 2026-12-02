@@ -105,9 +105,12 @@ if ($vertical_padding === 'custom') {
                     $description = trim((string) ($item['description'] ?? ''));
                     $link = $item['link'] ?? null;
                     $card_tone = trim((string) ($item['card_tone'] ?? ''));
+                    // Per-card override (Make a referral brand swatches) wins over section default.
+                    $item_card_bg = trim((string) ($item['card_bg_color'] ?? ''));
+                    $resolved_card_bg = $item_card_bg !== '' ? $item_card_bg : $card_bg_color;
                     $footer_background = function_exists('matrix_get_about_links_grid_card_background')
-                        ? matrix_get_about_links_grid_card_background($layout_style, $card_tone, $card_bg_color)
-                        : matrix_get_about_links_grid_card_footer_background($card_tone, $card_bg_color);
+                        ? matrix_get_about_links_grid_card_background($layout_style, $card_tone, $resolved_card_bg)
+                        : matrix_get_about_links_grid_card_footer_background($card_tone, $resolved_card_bg);
 
                     if ($is_useful_links_heading && $title !== '' && function_exists('matrix_format_useful_link_title')) {
                         $title = matrix_format_useful_link_title($title);

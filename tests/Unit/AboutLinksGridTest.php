@@ -42,7 +42,10 @@ test('about links grid layout helpers resolve card partial and backgrounds', fun
         ->and(matrix_get_about_links_grid_card_background('image_feature', 'bg3', ''))
         ->toBe('#E5E1F3')
         ->and(matrix_get_about_links_grid_card_background('image_feature', 'bg3', '#F4978E'))
-        ->toBe('#F4978E');
+        ->toBe('#F4978E')
+        // Explicit per-card brand swatch wins over soft tone (Rachel Make a referral scope).
+        ->and(matrix_get_about_links_grid_card_background('image_feature', 'bg1', '#6FC9C0'))
+        ->toBe('#6FC9C0');
 });
 
 test('about links grid card footer resolves tone with fallback', function () {

@@ -74,6 +74,11 @@ $about_links_grid
                 ],
                 'default_value' => 'bg1',
             ])
+            ->addColorPicker('card_bg_color', [
+                'label' => 'Card Background Override',
+                'instructions' => 'Optional. When set, overrides the section Card Background Color for this card only (e.g. Make a referral brand swatches). Leave empty to use the section default.',
+                'default_value' => '',
+            ])
         ->endRepeater()
 
     ->addTab('design_tab', ['label' => 'Design'])
