@@ -137,68 +137,76 @@ if ($home_id > 0) {
     }
 }
 
-// 2) Make a referral — per-card brand swatches via card_bg_color (scoped, not global tones)
-$referral_id = 0;
-foreach (['make-a-referral', 'healthcare-professionals/make-a-referral'] as $path) {
+// 2) Make a referral boxes — apply on the live HCP landing (make-a-referral redirects there)
+//    and on any dedicated make-a-referral page if present.
+$referral_page_ids = [];
+foreach ([
+    'healthcare-professionals',
+    'make-a-referral',
+    'healthcare-professionals/make-a-referral',
+] as $path) {
     $page = get_page_by_path($path);
     if ($page) {
-        $referral_id = (int) $page->ID;
-        break;
+        $referral_page_ids[(int) $page->ID] = $path;
     }
 }
-if ($referral_id === 0) {
-    $q = new WP_Query([
-        'post_type' => 'page',
-        'title' => 'Make a referral',
-        'posts_per_page' => 1,
-        'post_status' => 'publish',
-    ]);
-    if ($q->have_posts()) {
-        $referral_id = (int) $q->posts[0]->ID;
-    }
+$q = new WP_Query([
+    'post_type' => 'page',
+    'title' => 'Make a referral',
+    'posts_per_page' => 1,
+    'post_status' => 'publish',
+]);
+if ($q->have_posts()) {
+    $referral_page_ids[(int) $q->posts[0]->ID] = 'title:Make a referral';
 }
 
-if ($referral_id > 0) {
+$color_map = [
+    'refer an adult' => $brand['teal'],
+    'inpatient' => $brand['teal'],
+    'st patrick' => $brand['lemon'],
+    'at home' => $brand['lemon'],
+    'homecare' => $brand['lemon'],
+    'dean' => $brand['sage'],
+    'outpatient' => $brand['sage'],
+    'day service' => $brand['day'],
+    'day programme' => $brand['day'],
+    'adolescent' => $brand['day'],
+];
+
+foreach ($referral_page_ids as $referral_id => $path_label) {
     $flexi = get_field('flexible_content_blocks', $referral_id);
-    if (is_array($flexi)) {
-        $color_map = [
-            'refer an adult' => $brand['teal'],
-            'inpatient' => $brand['teal'],
-            'st patrick' => $brand['lemon'],
-            'at home' => $brand['lemon'],
-            'homecare' => $brand['lemon'],
-            'dean' => $brand['sage'],
-            'outpatient' => $brand['sage'],
-            'day service' => $brand['day'],
-            'day programme' => $brand['day'],
-            'adolescent' => $brand['day'],
-        ];
-        $changed = false;
-        foreach ($flexi as $i => $row) {
-            if (($row['acf_fc_layout'] ?? '') !== 'about_links_grid') {
+    if (! is_array($flexi)) {
+        continue;
+    }
+    $changed = false;
+    foreach ($flexi as $i => $row) {
+        if (($row['acf_fc_layout'] ?? '') !== 'about_links_grid') {
+            continue;
+        }
+        foreach (($row['links'] ?? []) as $li => $link) {
+            $title = strtolower((string) ($link['title'] ?? ''));
+            // Only colour the referral pathway cards Rachel called out — skip FAQs / insights etc.
+            if (! preg_match('/refer|inpatient|outpatient|dean|day programme|day service|at home|homecare|adolescent/i', $title)) {
                 continue;
             }
-            foreach (($row['links'] ?? []) as $li => $link) {
-                $title = strtolower((string) ($link['title'] ?? ''));
-                foreach ($color_map as $needle => $hex) {
-                    if (! str_contains($title, $needle)) {
-                        continue;
-                    }
-                    $current = strtoupper(ltrim(trim((string) ($link['card_bg_color'] ?? '')), '#'));
-                    $wanted = strtoupper(ltrim($hex, '#'));
-                    if ($current !== $wanted) {
-                        $flexi[$i]['links'][$li]['card_bg_color'] = $hex;
-                        $changed = true;
-                        $report[] = "referral #{$referral_id} [{$link['title']}] card_bg_color → {$hex}";
-                    }
-                    break;
+            foreach ($color_map as $needle => $hex) {
+                if (! str_contains($title, $needle)) {
+                    continue;
                 }
+                $current = strtoupper(ltrim(trim((string) ($link['card_bg_color'] ?? '')), '#'));
+                $wanted = strtoupper(ltrim($hex, '#'));
+                if ($current !== $wanted) {
+                    $flexi[$i]['links'][$li]['card_bg_color'] = $hex;
+                    $changed = true;
+                    $report[] = "referral #{$referral_id} ({$path_label}) [{$link['title']}] card_bg_color → {$hex}";
+                }
+                break;
             }
         }
-        if ($changed) {
-            update_field('flexible_content_blocks', $flexi, $referral_id);
-            clean_post_cache($referral_id);
-        }
+    }
+    if ($changed) {
+        update_field('flexible_content_blocks', $flexi, $referral_id);
+        clean_post_cache($referral_id);
     }
 }
 
