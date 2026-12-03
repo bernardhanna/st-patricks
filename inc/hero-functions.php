@@ -353,11 +353,10 @@ function matrix_get_hero_with_breadcrumbs_title_accent_wrapper_class_names($vert
 function matrix_get_hero_with_breadcrumbs_register_intro_wrapper_class_names($vertical_padding = 'default', $padding_settings = [])
 {
   $classes = [
+    'register-intro-hero',
     'w-full',
-    'max-w-[1018px]',
     'px-4',
-    'max-xl:mx-auto',
-    'lg:px-0',
+    'lg:px-5',
     'lg:min-h-[320px]',
   ];
   $padding = function_exists('matrix_flexi_resolve_vertical_padding_classes')

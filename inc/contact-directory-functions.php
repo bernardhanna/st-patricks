@@ -340,7 +340,7 @@ function matrix_get_contact_directory_intro_column_class_names(): string
 
 function matrix_get_contact_directory_heading_class_names(): string
 {
-    return 'font-primary text-[24px] font-semibold leading-[28px] tracking-[-0.18px] text-[#1E244B] lg:text-[30px] lg:leading-[36px] lg:tracking-[-0.225px]';
+    return 'font-primary text-[28px] font-semibold leading-[32px] tracking-[-0.18px] text-[#1E244B] lg:text-[30px] lg:leading-[36px] lg:tracking-[-0.225px]';
 }
 
 function matrix_get_contact_directory_intro_body_class_names(): string

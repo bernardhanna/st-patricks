@@ -82,8 +82,10 @@ test('breadcrumbs only view model hides hero body content', function () {
 });
 
 test('register intro hero helpers expose figma spacing and typography', function () {
-    expect(matrix_get_hero_with_breadcrumbs_register_intro_wrapper_class_names())->toContain('max-w-[1018px]')
+    expect(matrix_get_hero_with_breadcrumbs_register_intro_wrapper_class_names())->toContain('w-full')
         ->and(matrix_get_hero_with_breadcrumbs_register_intro_wrapper_class_names())->toContain('px-4')
+        ->and(matrix_get_hero_with_breadcrumbs_register_intro_wrapper_class_names())->toContain('lg:px-5')
+        ->and(matrix_get_hero_with_breadcrumbs_register_intro_wrapper_class_names())->not->toContain('max-w-[1018px]')
         ->and(matrix_get_hero_with_breadcrumbs_register_intro_wrapper_class_names())->toContain('lg:min-h-[320px]')
         ->and(matrix_get_hero_with_breadcrumbs_register_intro_wrapper_class_names())->toContain('lg:py-[100px]')
         ->and(matrix_get_hero_with_breadcrumbs_register_intro_layout_class_names())->toContain('gap-8')

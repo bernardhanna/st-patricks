@@ -25,13 +25,13 @@ $has_posts = $query instanceof WP_Query && $query->have_posts();
 ?>
 
 <?php if ($has_posts) { ?>
-    <div class="flex flex-col gap-8">
+    <div class="flex flex-col gap-4 lg:gap-8">
         <?php while ($query->have_posts()) { ?>
             <?php
             $query->the_post();
             $card = matrix_map_programmes_therapies_post_card(get_the_ID());
             ?>
-            <article class="rounded-[8px] bg-[#FBFAF7] p-6 shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+            <article class="rounded-[8px] bg-[#FBFAF7] p-3 shadow-[0px_1px_1px_rgba(0,0,0,0.05)] lg:p-6">
                 <?php if ($card['tags'] !== []) { ?>
                     <ul class="flex flex-wrap gap-4 mb-4" role="list">
                         <?php foreach ($card['tags'] as $tag) { ?>

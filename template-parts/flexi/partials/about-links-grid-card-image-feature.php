@@ -77,7 +77,7 @@ if ($description === '' && ! $allow_title_wrap) {
             </div>
         <?php } ?>
 
-        <div class="mt-4 flex min-w-0 flex-1 flex-col gap-2">
+        <div class="flex min-w-0 flex-1 flex-col gap-2">
             <?php if ($title !== '') { ?>
                 <div class="flex w-full items-center justify-between gap-4">
                     <h3
