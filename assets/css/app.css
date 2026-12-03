@@ -101,11 +101,37 @@ button[aria-label="Next stories"] {
   min-height: 2.75rem;
 }
 
-footer a.footer-social.h-8.w-8 {
+footer a.footer-social.h-8.w-8,
+a.blog-share-icon.h-8.w-8,
+button.blog-share-icon.h-8.w-8 {
   width: 2rem;
   height: 2rem;
   min-width: 2rem;
   min-height: 2rem;
+}
+
+a.article-nav-link.btn:hover {
+  background: transparent !important;
+  color: #024B79 !important;
+  border-color: transparent !important;
+}
+
+a.article-nav-link .article-nav-icon {
+  color: #020617;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+a.article-nav-link:hover .article-nav-icon,
+a.article-nav-link:focus-visible .article-nav-icon {
+  background: #024B79;
+  border-color: #024B79;
+  color: #fff;
+}
+
+a.article-nav-link:hover .article-nav-label,
+a.article-nav-link:focus-visible .article-nav-label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Footer text links: underline on hover/focus only (not at rest). */

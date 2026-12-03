@@ -11,7 +11,7 @@ $show_cta_box = $has_cta_summary || $has_external_url;
 ?>
 
 <section class="bg-white">
-    <div class="mx-auto flex w-full max-w-[1018px] flex-col gap-12 px-5 py-12 lg:flex-row lg:items-start lg:gap-[60px] lg:px-0 lg:py-[100px]">
+    <div class="mx-auto flex w-full max-w-[1018px] flex-col gap-8 px-5 py-12 lg:flex-row lg:items-start lg:gap-[60px] lg:px-0 lg:py-[100px]">
         <div class="min-w-0 flex-1">
             <?php if ($show_cta_box) { ?>
                 <div class="mb-8 flex flex-col gap-6 rounded-[8px] bg-[#F1F8F9] p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:p-8">
