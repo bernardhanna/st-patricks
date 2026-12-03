@@ -104,7 +104,7 @@ if ($home_id > 0) {
         }
     }
 
-    // Hero heading: unjam "profitmental" / newline join without space
+    // Hero heading: unjam "profitmental" / "independentnot-for-profit" (field is heading_text)
     $hero = get_field('hero_content_blocks', $home_id);
     if (is_array($hero)) {
         $hero_changed = false;
@@ -113,25 +113,57 @@ if ($home_id > 0) {
                 continue;
             }
             foreach (($hrow['slides'] ?? []) as $si => $slide) {
-                $heading = (string) ($slide['heading'] ?? '');
+                $heading = (string) ($slide['heading_text'] ?? $slide['heading'] ?? '');
                 if ($heading === '') {
                     continue;
                 }
-                $fixed = preg_replace('/profit\s*\n\s*mental/i', "profit\nmental", $heading);
+                $fixed = preg_replace('/independent\s*\n\s*not-for-profit/i', 'independent not-for-profit', $heading);
+                $fixed = preg_replace('/independentnot-for-profit/i', 'independent not-for-profit', (string) $fixed);
+                $fixed = preg_replace('/profit\s*\n\s*mental/i', 'profit mental', (string) $fixed);
                 $fixed = preg_replace('/profitmental/i', 'profit mental', (string) $fixed);
-                $fixed = preg_replace('/not-for-profit\s*\n\s*mental/i', "not-for-profit\nmental", (string) $fixed);
-                if (preg_match('/not-for-profit\s*\n\s*mental/i', (string) $fixed)) {
-                    $fixed = preg_replace('/not-for-profit\s*\n\s*mental/i', 'not-for-profit mental', (string) $fixed);
-                }
+                $fixed = preg_replace('/not-for-profit\s*\n\s*mental/i', 'not-for-profit mental', (string) $fixed);
                 if (is_string($fixed) && $fixed !== $heading) {
-                    $hero[$hi]['slides'][$si]['heading'] = $fixed;
+                    $hero[$hi]['slides'][$si]['heading_text'] = $fixed;
                     $hero_changed = true;
-                    $report[] = "hero slide $si heading updated";
+                    $report[] = "hero slide $si heading_text: [$heading] → [$fixed]";
                 }
             }
         }
         if ($hero_changed) {
             update_field('hero_content_blocks', $hero, $home_id);
+            clean_post_cache($home_id);
+        }
+    }
+
+    // Recovery stories: move StillJustMe / psychosis campaign off first slide
+    $flexi = get_field('flexible_content_blocks', $home_id);
+    if (is_array($flexi)) {
+        $stories_changed = false;
+        foreach ($flexi as $i => $row) {
+            if (($row['acf_fc_layout'] ?? '') !== 'story_slider') {
+                continue;
+            }
+            $slides = $row['slides'] ?? [];
+            if (! is_array($slides) || count($slides) < 2) {
+                continue;
+            }
+            $first = $slides[0] ?? [];
+            $blob = strtolower(wp_json_encode($first) ?: '');
+            $is_campaign = str_contains($blob, '1dptsigxhtm')
+                || str_contains($blob, 'stilljustme')
+                || str_contains($blob, 'still-just-me')
+                || (str_contains($blob, 'psychosis') && str_contains($blob, 'still'));
+            if (! $is_campaign) {
+                continue;
+            }
+            $first_slide = array_shift($slides);
+            $slides[] = $first_slide;
+            $flexi[$i]['slides'] = array_values($slides);
+            $stories_changed = true;
+            $report[] = 'recovery stories: moved StillJustMe/psychosis slide off first position';
+        }
+        if ($stories_changed) {
+            update_field('flexible_content_blocks', $flexi, $home_id);
             clean_post_cache($home_id);
         }
     }

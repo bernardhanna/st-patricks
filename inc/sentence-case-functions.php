@@ -68,9 +68,16 @@ function matrix_format_sentence_case(string $title, array $options = []): string
         return mb_strlen($b, 'UTF-8') <=> mb_strlen($a, 'UTF-8');
     });
 
+    // Treat curly/smart apostrophes as equivalent so "st Patrick’s" stays protected.
+    $normalize_apostrophes = static function (string $value): string {
+        return str_replace(["\u{2019}", "\u{2018}", '`'], "'", $value);
+    };
+    $title = $normalize_apostrophes($title);
+
     $placeholders = [];
     foreach ($protected as $phrase) {
-        $pattern = '/' . preg_quote($phrase, '/') . '/iu';
+        $phrase_normalized = $normalize_apostrophes($phrase);
+        $pattern = '/' . preg_quote($phrase_normalized, '/') . '/iu';
         $title = preg_replace_callback($pattern, static function () use (&$placeholders, $phrase): string {
             $key = '%%MTRX' . count($placeholders) . '%%';
             $placeholders[$key] = $phrase;

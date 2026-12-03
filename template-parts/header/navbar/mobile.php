@@ -70,6 +70,10 @@ function matrix_mobile_nav_normalize_items($items): array
             $target = matrix_normalize_link_target($url, $target);
         }
 
+        if ($label !== '' && function_exists('matrix_format_sentence_case')) {
+            $label = matrix_format_sentence_case((string) $label);
+        }
+
         $normalized[] = [
             'label' => (string) $label,
             'url' => $url,
