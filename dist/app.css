@@ -1038,6 +1038,20 @@ input:where([type='file']):focus {
   letter-spacing: -0.225px;
   padding-top: 12px;
 }
+@media (max-width: 479px) {
+  .single-post h1 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .is-not-woo .wp_editor.editor-body-content h2,
+  .is-not-woo .wp_editor.blog-single-content h2,
+  .editor-body-content h2,
+  .blog-single-content h2 {
+    font-size: 24px;
+    line-height: 28px;
+  }
+}
 .single-post .is-not-woo .wp_editor.editor-body-content h2,
   .single-post .is-not-woo .wp_editor.blog-single-content h2,
   .single-post .editor-body-content h2,
