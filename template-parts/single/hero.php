@@ -22,7 +22,7 @@ $intro = matrix_get_blog_post_intro();
         </a>
 
         <div class="mt-4 flex max-w-[800px] flex-col gap-4">
-            <h1 class="font-primary text-[36px] font-bold leading-[48px] tracking-[-0.576px] text-[#08284B] lg:text-[48px]">
+            <h1 class="font-primary text-[36px] font-bold leading-[48px] tracking-[-0.576px] text-[#08284B] lg:text-[48px] lg:leading-[48px]">
                 <?php the_title(); ?>
             </h1>
 

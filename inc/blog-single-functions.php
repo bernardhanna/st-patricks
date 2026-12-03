@@ -6,7 +6,7 @@ function matrix_get_blog_single_defaults()
         'back_label' => 'Back to blog',
         'date_label' => 'Date posted:',
         'published_by_label' => 'Published by',
-        'author_fallback' => "St Patrick's Mental Health Services",
+        'author_fallback' => "St Patrick's Hospital Team",
         'share_label' => 'Share on:',
         'related_heading' => 'Related links',
         'previous_label' => 'Previous article',
@@ -254,15 +254,7 @@ function matrix_get_blog_post_author_name($post_id = null)
         return $custom_author;
     }
 
-    $author_id = (int) get_post_field('post_author', $post_id);
-    if ($author_id > 0) {
-        $display_name = trim((string) get_the_author_meta('display_name', $author_id));
-        if ($display_name !== '') {
-            return $display_name;
-        }
-    }
-
-    return (string) ($defaults['author_fallback'] ?? "St Patrick's Mental Health Services");
+    return (string) ($defaults['author_fallback'] ?? "St Patrick's Hospital Team");
 }
 
 function matrix_get_blog_post_share_links($post_id = null)

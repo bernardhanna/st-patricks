@@ -21,9 +21,9 @@ $copy_link_id = 'blog-share-copy-' . get_the_ID();
 
 <div class="flex w-full flex-col gap-8 pt-12">
     <div class="flex flex-col gap-4 border-y border-[#80CCD9] py-4 lg:flex-row lg:items-center lg:justify-between">
-        <p class="font-primary text-[16px] leading-[28px] text-[#08284B] lg:shrink-0 lg:whitespace-nowrap">
-            <span class="font-medium"><?php echo esc_html((string) ($defaults['published_by_label'] ?? 'Published by')); ?></span>
-            <span class="font-bold"><?php echo esc_html($author_name); ?></span>
+        <p class="min-w-0 font-primary text-[16px] leading-[28px] text-[#08284B]">
+            <span class="block font-medium"><?php echo esc_html((string) ($defaults['published_by_label'] ?? 'Published by')); ?></span>
+            <span class="block font-bold"><?php echo esc_html($author_name); ?></span>
         </p>
 
         <div class="flex shrink-0 items-center gap-2">
@@ -78,16 +78,16 @@ $copy_link_id = 'blog-share-copy-' . get_the_ID();
     </div>
 
     <?php if (is_array($previous_post) || is_array($next_post)) { ?>
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-row items-center justify-between gap-3">
             <?php if (is_array($previous_post)) { ?>
                 <a
                     href="<?php echo esc_url($previous_post['permalink']); ?>"
-                    class="btn inline-flex items-center gap-3 font-primary text-[16px] font-medium leading-[28px] text-[#08284B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
+                    class="btn inline-flex shrink-0 items-center gap-2 font-primary text-[16px] font-medium leading-[28px] text-[#08284B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79] sm:gap-3"
                 >
                     <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#C6ECF4] bg-white" aria-hidden="true">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M8.75 3.5L5.25 7L8.75 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </span>
-                    <span><?php echo esc_html($previous_label); ?></span>
+                    <span class="whitespace-nowrap"><?php echo esc_html($previous_label); ?></span>
                 </a>
             <?php } else { ?>
                 <span></span>
@@ -96,9 +96,9 @@ $copy_link_id = 'blog-share-copy-' . get_the_ID();
             <?php if (is_array($next_post)) { ?>
                 <a
                     href="<?php echo esc_url($next_post['permalink']); ?>"
-                    class="btn inline-flex items-center gap-3 font-primary text-[16px] font-medium leading-[28px] text-[#08284B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
+                    class="btn inline-flex shrink-0 items-center gap-2 font-primary text-[16px] font-medium leading-[28px] text-[#08284B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79] sm:gap-3"
                 >
-                    <span><?php echo esc_html($next_label); ?></span>
+                    <span class="whitespace-nowrap"><?php echo esc_html($next_label); ?></span>
                     <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#C6ECF4] bg-white" aria-hidden="true">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5.25 3.5L8.75 7L5.25 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </span>

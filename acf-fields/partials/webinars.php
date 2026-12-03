@@ -11,7 +11,7 @@ if (function_exists('acf_add_local_field_group')) {
         ->setLocation('post_type', '==', 'webinars')
         ->addText('post_author_name', [
             'label' => 'Author Display Name',
-            'instructions' => 'Optional override for the published-by label on single webinar pages.',
+            'instructions' => "Optional. Leave blank to show St Patrick's Hospital Team.",
         ])
         ->addDatePicker('webinar_date', [
             'label' => 'Webinar Date',
