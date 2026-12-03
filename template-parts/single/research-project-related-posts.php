@@ -15,10 +15,10 @@ if (! $related_query->have_posts()) {
 $heading = (string) ($defaults['related_heading'] ?? 'Related links');
 ?>
 
-<aside class="w-full lg:w-[328px] lg:shrink-0" aria-label="<?php echo esc_attr($heading); ?>">
+<aside class="w-full pt-12 lg:w-[328px] lg:shrink-0 lg:pt-0" aria-label="<?php echo esc_attr($heading); ?>">
     <div class="flex flex-col gap-8">
         <header class="flex flex-col gap-8">
-            <h2 class="font-primary text-[24px] font-semibold leading-[28px] tracking-[-0.18px] text-[#1E244B] lg:text-[30px] lg:leading-[36px] lg:tracking-[-0.225px]">
+            <h2 class="font-primary text-[30px] font-semibold leading-[36px] tracking-[-0.225px] text-[#1E244B]">
                 <?php echo esc_html($heading); ?>
             </h2>
             <div class="h-[4px] w-10 bg-[#6FC9C0]"></div>

@@ -17,7 +17,7 @@ if ($is_classic_blog_post) {
                 <?php get_template_part('template-parts/single/event-body'); ?>
             <?php } else { ?>
             <section class="bg-white">
-                <div class="mx-auto flex w-full max-w-[1018px] flex-col gap-12 px-5 py-12 lg:flex-row lg:items-start lg:gap-[60px] lg:px-0 lg:py-[100px]">
+                <div class="mx-auto flex w-full max-w-[1018px] flex-col gap-8 px-5 py-12 lg:flex-row lg:items-start lg:gap-[60px] lg:px-0 lg:py-[100px]">
                     <div class="min-w-0 flex-1">
                         <?php if (has_post_thumbnail()) { ?>
                             <div class="mb-8 overflow-hidden rounded-[6px]">

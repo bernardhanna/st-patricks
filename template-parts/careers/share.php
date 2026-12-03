@@ -36,7 +36,7 @@ $copy_link_id = 'careers-share-copy-' . $post_id;
                                 class="btn inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-[#C6ECF4] text-[#024B79] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
                                 data-copy-url="<?php echo esc_attr((string) ($share_link['url'] ?? '')); ?>"
                                 aria-describedby="<?php echo esc_attr($copy_link_id); ?>"
-                                onclick="navigator.clipboard && navigator.clipboard.writeText(this.dataset.copyUrl)"
+                                onclick="matrixCopyShareUrl(this)"
                             >
                                 <span class="sr-only"><?php echo esc_html($label); ?></span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -69,3 +69,4 @@ $copy_link_id = 'careers-share-copy-' . $post_id;
         </div>
     </div>
 </section>
+<?php get_template_part('template-parts/partials/copy-share-url-script'); ?>

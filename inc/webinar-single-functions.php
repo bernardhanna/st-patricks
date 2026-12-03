@@ -333,3 +333,40 @@ function matrix_get_event_style_adjacent_post_link($direction = 'next', $post_id
 
     return matrix_get_blog_adjacent_post_link($direction, $post_id);
 }
+
+function matrix_repair_legacy_webinar_content(string $content): string
+{
+    if ($content === '' || ! function_exists('is_singular') || ! is_singular('webinars')) {
+        return $content;
+    }
+
+    $content = (string) preg_replace('/<\/div>\s*(?=<div class="rte-styles">)/i', '', $content);
+
+    $opens = preg_match_all('/<div\b/i', $content);
+    $closes = preg_match_all('/<\/div>/i', $content);
+    $extra = max(0, (int) $closes - (int) $opens);
+
+    while ($extra > 0 && preg_match('/<\/div>\s*$/i', $content) === 1) {
+        $content = (string) preg_replace('/<\/div>\s*$/i', '', $content, 1);
+        $extra--;
+    }
+
+    $content = (string) preg_replace_callback(
+        '/<div id="map" data-lat="([^"]*)" data-lng="([^"]*)" data-title="([^"]*)"><\/div>/i',
+        static function (array $matches): string {
+            $lat = trim($matches[1]);
+            $lng = trim($matches[2]);
+            $title = html_entity_decode($matches[3], ENT_QUOTES | ENT_HTML5);
+            $src = 'https://maps.google.com/maps?q=' . rawurlencode($lat . ',' . $lng) . '&z=15&output=embed';
+
+            return '<div class="mt-4 overflow-hidden rounded-[8px]"><iframe title="' . esc_attr($title) . '" src="' . esc_url($src) . '" class="h-[280px] w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>';
+        },
+        $content
+    );
+
+    return $content;
+}
+
+if (function_exists('add_filter')) {
+    add_filter('the_content', 'matrix_repair_legacy_webinar_content', 8);
+}
