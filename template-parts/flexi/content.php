@@ -185,7 +185,11 @@ $stack_image_last = $is_responsible_reporting || (function_exists('is_page') && 
                     >
                         <?php echo matrix_get_content_pdf_icon_svg(); ?>
                         <span><?php echo esc_html($document_link['title']); ?></span>
-                        <span aria-hidden="true">→</span>
+                        <span class="inline-flex shrink-0 align-middle" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
                     </a>
                 <?php } ?>
 

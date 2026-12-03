@@ -17,9 +17,9 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
     ? matrix_flexi_resolve_vertical_padding_classes(
         get_sub_field('vertical_padding'),
         is_array($padding_settings) ? $padding_settings : [],
-        'pt-5 pb-5'
+        'pt-5 pb-12'
     )
-    : 'pt-5 pb-5';
+    : 'pt-5 pb-12';
 $wrapper_classes = array_merge(
     ['flex', 'w-full', 'max-w-[1018px]', 'flex-col', 'items-center', 'mx-auto', 'max-xl:px-5'],
     preg_split('/\s+/', $padding_classes, -1, PREG_SPLIT_NO_EMPTY) ?: []

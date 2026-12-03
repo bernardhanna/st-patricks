@@ -33,6 +33,7 @@ test('contact form action url targets admin post handler', function () {
 
 test('contact form section wrapper matches portal figma width and padding', function () {
     expect(matrix_get_contact_form_section_wrapper_class_names())->toContain('max-w-[578px]')
+        ->and(matrix_get_contact_form_section_wrapper_class_names())->toContain('portal-register-form')
         ->and(matrix_get_contact_form_section_wrapper_class_names())->toContain('px-3')
         ->and(matrix_get_contact_form_section_wrapper_class_names())->toContain('pt-8')
         ->and(matrix_get_contact_form_section_wrapper_class_names())->toContain('pb-6')

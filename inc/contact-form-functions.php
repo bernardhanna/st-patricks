@@ -300,12 +300,14 @@ function matrix_get_contact_form_section_wrapper_class_names(
 ) {
     $style = matrix_resolve_contact_form_style($form_style);
     $horizontal_padding = $style === 'mailing_list' ? 'px-4' : 'px-3';
+    $wide_on_desktop = $style === 'your_portal' ? 'portal-register-form' : '';
 
     return implode(' ', array_filter([
         'mx-auto',
         'flex',
         'w-full',
         'max-w-[578px]',
+        $wide_on_desktop,
         'flex-col',
         'items-center',
         'gap-8',

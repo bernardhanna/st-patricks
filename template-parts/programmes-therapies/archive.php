@@ -32,6 +32,10 @@ $state = array_merge([
 
 $type_options = is_array($filters['type_options'] ?? null) ? $filters['type_options'] : [];
 $care_groups = is_array($filters['care_groups'] ?? null) ? $filters['care_groups'] : [];
+$default_open_care = matrix_programmes_therapies_archive_sanitize_slug((string) ($care_groups[0]['slug'] ?? ''));
+$initial_open_care = (string) $state['care'] !== 'all' && (string) $state['care'] !== ''
+    ? matrix_programmes_therapies_archive_sanitize_slug((string) $state['care'])
+    : $default_open_care;
 $current_page = max(1, (int) ($pagination['current'] ?? $state['paged']));
 $total_pages = max(1, (int) ($pagination['total'] ?? (($query instanceof WP_Query) ? $query->max_num_pages : 1)));
 $form_id = 'programmes-therapies-archive-' . (function_exists('wp_rand') ? wp_rand(1000, 999999) : mt_rand(1000, 999999));
@@ -61,6 +65,8 @@ $posts_per_page = max(1, (int) ($state['posts_per_page'] ?? 6));
                 type: '<?php echo esc_js((string) $state['type']); ?>',
                 care: '<?php echo esc_js((string) $state['care']); ?>',
                 delivery: '<?php echo esc_js((string) $state['delivery']); ?>',
+                openCare: '<?php echo esc_js($initial_open_care); ?>',
+                defaultOpenCare: '<?php echo esc_js($default_open_care); ?>',
                 page: <?php echo (int) $current_page; ?>,
                 loading: false,
                 error: '',
@@ -160,12 +166,21 @@ $posts_per_page = max(1, (int) ($state['posts_per_page'] ?? 6));
                     this.type = slug;
                     this.care = 'all';
                     this.delivery = 'all';
+                    this.openCare = this.defaultOpenCare;
                     this.applyFilters(1);
                 },
                 selectCareDelivery(careSlug, deliverySlug) {
                     this.care = careSlug;
                     this.delivery = deliverySlug;
+                    this.openCare = careSlug;
                     this.applyFilters(1);
+                },
+                toggleCare(slug) {
+                    if (window.matchMedia('(min-width: 1100px)').matches) {
+                        return;
+                    }
+
+                    this.openCare = this.openCare === slug ? '' : slug;
                 },
                 isTypeSelected(slug) {
                     return this.type === slug;
@@ -194,7 +209,7 @@ $posts_per_page = max(1, (int) ($state['posts_per_page'] ?? 6));
                 }
             }"
             x-init="init()"
-            class="mt-10 flex w-full flex-col gap-10 lg:mt-[40px] lg:flex-row lg:items-start lg:gap-[60px]"
+            class="mt-10 flex w-full flex-col gap-8 lg:mt-[40px] lg:flex-row lg:items-start lg:gap-[60px]"
         >
             <aside class="w-full shrink-0 lg:w-[367px]" aria-label="Filter programmes and therapies">
                 <form
@@ -202,7 +217,7 @@ $posts_per_page = max(1, (int) ($state['posts_per_page'] ?? 6));
                     id="<?php echo esc_attr($form_id); ?>"
                     method="get"
                     action="<?php echo esc_url($base_url); ?>"
-                    class="flex flex-col gap-3 rounded-[8px] bg-[#F1F8F9] p-6"
+                    class="flex flex-col gap-3 rounded-[8px] bg-[#F1F8F9] p-3 lg:p-6"
                     @submit.prevent="applyFilters(1)"
                 >
                     <input type="hidden" name="pt_type" x-ref="typeInput" :value="type" />
@@ -219,21 +234,20 @@ $posts_per_page = max(1, (int) ($state['posts_per_page'] ?? 6));
                             continue;
                         }
                         ?>
-                        <div class="rounded-[4px] bg-white py-3">
+                        <div class="rounded-[8px] bg-white">
                             <button
                                 type="button"
-                                class="flex w-full items-center gap-3 pl-3 text-left rounded-[4px] transition-colors duration-200 hover:bg-[#F1F8F9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
-                                :class="isTypeSelected('<?php echo esc_js($type_slug); ?>') ? 'bg-[#F1F8F9]' : ''"
+                                class="flex w-full items-center gap-3 rounded-[8px] px-4 py-4 text-left transition-colors duration-200 hover:bg-[#F1F8F9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
                                 @click="selectType('<?php echo esc_js($type_slug); ?>')"
                                 :aria-pressed="isTypeSelected('<?php echo esc_js($type_slug); ?>') ? 'true' : 'false'"
                             >
                                 <span
-                                    class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] border border-[#024B79]"
-                                    :class="isTypeSelected('<?php echo esc_js($type_slug); ?>') ? 'bg-[#024B79] text-white' : 'bg-white text-transparent'"
+                                    class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] border border-[#024B79] bg-white text-[#024B79]"
+                                    :class="isTypeSelected('<?php echo esc_js($type_slug); ?>') ? '' : 'text-transparent'"
                                     aria-hidden="true"
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                        <path d="M3.5 8.25L6.5 11.25L12.5 4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M3.5 8.25L6.5 11.25L12.5 4.75" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
                                 </span>
                                 <span class="font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] text-[#1E244B]">
@@ -253,15 +267,33 @@ $posts_per_page = max(1, (int) ($state['posts_per_page'] ?? 6));
                             continue;
                         }
                         ?>
-                        <div class="rounded-[4px] bg-white p-3">
-                            <div class="flex flex-col gap-3">
-                                <p class="font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] text-[#1E244B]">
+                        <div class="rounded-[8px] bg-white px-4 py-4">
+                            <?php $care_panel_id = 'pt-care-panel-' . $care_slug; ?>
+                            <button
+                                type="button"
+                                class="flex w-full items-center justify-between gap-3 text-left lg:hidden"
+                                @click="toggleCare('<?php echo esc_js($care_slug); ?>')"
+                                :aria-expanded="openCare === '<?php echo esc_js($care_slug); ?>' ? 'true' : 'false'"
+                                aria-controls="<?php echo esc_attr($care_panel_id); ?>"
+                            >
+                                <span class="font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] text-[#1E244B]">
                                     <?php echo esc_html($care_label); ?>
-                                </p>
-                                <div class="h-px w-full bg-[#C6ECF4]" aria-hidden="true"></div>
-                            </div>
+                                </span>
+                                <svg class="h-4 w-4 shrink-0 transition-transform duration-200" :class="openCare === '<?php echo esc_js($care_slug); ?>' ? 'rotate-180' : ''" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M4 6L8 10L12 6" stroke="#1E244B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <p class="hidden font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] text-[#1E244B] lg:block">
+                                <?php echo esc_html($care_label); ?>
+                            </p>
 
-                            <div class="flex flex-col mt-1">
+                            <div
+                                id="<?php echo esc_attr($care_panel_id); ?>"
+                                class="pt-care-panel<?php echo $initial_open_care === $care_slug ? ' is-open' : ''; ?>"
+                                :class="{ 'is-open': openCare === '<?php echo esc_js($care_slug); ?>' }"
+                            >
+                            <div class="mt-3 h-px w-full bg-[#C6ECF4]" aria-hidden="true"></div>
+                            <div class="mt-4 flex flex-col">
                                 <?php foreach ($delivery_options as $delivery_option) { ?>
                                     <?php
                                     $delivery_slug = matrix_programmes_therapies_archive_sanitize_slug((string) ($delivery_option['slug'] ?? ''));
@@ -273,18 +305,17 @@ $posts_per_page = max(1, (int) ($state['posts_per_page'] ?? 6));
                                     ?>
                                     <button
                                         type="button"
-                                        class="flex w-full items-center gap-3 rounded-[4px] px-4 py-[10px] text-left transition-colors duration-200 hover:bg-[#F1F8F9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
-                                        :class="isCareDeliverySelected('<?php echo esc_js($care_slug); ?>', '<?php echo esc_js($delivery_slug); ?>') ? 'bg-[#F1F8F9]' : ''"
+                                        class="flex w-full items-center gap-3 rounded-[4px] py-[10px] pl-4 text-left transition-colors duration-200 hover:bg-[#F1F8F9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
                                         @click="selectCareDelivery('<?php echo esc_js($care_slug); ?>', '<?php echo esc_js($delivery_slug); ?>')"
                                         :aria-pressed="isCareDeliverySelected('<?php echo esc_js($care_slug); ?>', '<?php echo esc_js($delivery_slug); ?>') ? 'true' : 'false'"
                                     >
                                         <span
-                                            class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] border border-[#024B79]"
-                                            :class="isCareDeliverySelected('<?php echo esc_js($care_slug); ?>', '<?php echo esc_js($delivery_slug); ?>') ? 'bg-[#024B79] text-white' : 'bg-white text-transparent'"
+                                            class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] border border-[#024B79] bg-white text-[#024B79]"
+                                            :class="isCareDeliverySelected('<?php echo esc_js($care_slug); ?>', '<?php echo esc_js($delivery_slug); ?>') ? '' : 'text-transparent'"
                                             aria-hidden="true"
                                         >
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path d="M3.5 8.25L6.5 11.25L12.5 4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16" fill="none">
+                                                <path d="M3.5 8.25L6.5 11.25L12.5 4.75" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
                                             </svg>
                                         </span>
                                         <span
@@ -295,6 +326,7 @@ $posts_per_page = max(1, (int) ($state['posts_per_page'] ?? 6));
                                         </span>
                                     </button>
                                 <?php } ?>
+                            </div>
                             </div>
                         </div>
                     <?php } ?>

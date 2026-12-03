@@ -92,7 +92,7 @@ if ($link_healthcare_signup && ! empty($subtext)) {
   } else {
     $subtext = preg_replace(
       '/\bclick here\b/i',
-      '<a href="' . esc_url($healthcare_newsletter_url) . '" class="text-[#C6ECF4] underline underline-offset-2">subscribe to our GP e-newsletter<span class="sr-only"> (healthcare professionals)</span></a>',
+      '<a href="' . esc_url($healthcare_newsletter_url) . '" class="text-[#C6ECF4] underline underline-offset-2 transition-colors">subscribe to our GP e-newsletter<span class="sr-only"> (healthcare professionals)</span></a>',
       $subtext,
       1
     ) ?? $subtext;
@@ -259,7 +259,7 @@ $nonce_brevo = wp_create_nonce('matrix_brevo_subscribe');
               <!-- GP e-newsletter (after the general sign-up fields, before the privacy checkbox) -->
               <p class="spmhs-newsletter-fineprint spmhs-newsletter-copy w-full text-xs md:text-sm font-medium leading-5 text-white">
                 <?php echo esc_html($gp_note_text); ?>
-                <a href="<?php echo esc_url($healthcare_newsletter_url); ?>" class="text-[#C6ECF4] underline underline-offset-2">here</a>.
+                <a href="<?php echo esc_url($healthcare_newsletter_url); ?>" class="text-[#C6ECF4] underline underline-offset-2 transition-colors">here</a>.
               </p>
             <?php endif; ?>
 
@@ -280,9 +280,9 @@ $nonce_brevo = wp_create_nonce('matrix_brevo_subscribe');
                   />
                   <label for="<?php echo esc_attr($section_id); ?>-terms" class="spmhs-newsletter-consent spmhs-newsletter-copy flex-1 text-xs font-medium leading-4 text-white cursor-pointer">
                     <?php echo esc_html($terms_prefix); ?>
-                    <a href="<?php echo $terms_href; ?>" class="text-[12px] font-medium leading-4 text-[#C6ECF4] underline underline-offset-2" target="<?php echo $terms_target; ?>"><?php echo $terms_title; ?></a>
+                    <a href="<?php echo $terms_href; ?>" class="text-[12px] font-medium leading-4 text-[#C6ECF4] underline underline-offset-2 transition-colors" target="<?php echo $terms_target; ?>"><?php echo $terms_title; ?></a>
                     &
-                    <a href="<?php echo $priv_href; ?>" class="text-[12px] font-medium leading-4 text-[#C6ECF4] underline underline-offset-2" target="<?php echo $priv_target; ?>"><?php echo $priv_title; ?></a>.
+                    <a href="<?php echo $priv_href; ?>" class="text-[12px] font-medium leading-4 text-[#C6ECF4] underline underline-offset-2 transition-colors" target="<?php echo $priv_target; ?>"><?php echo $priv_title; ?></a>.
                   </label>
                 </div>
               </div>

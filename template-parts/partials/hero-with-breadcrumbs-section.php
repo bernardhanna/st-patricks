@@ -202,13 +202,15 @@ extract($hero, EXTR_SKIP);
 <style>
 @media (min-width: 1100px) {
   nav.hero-breadcrumb-nav,
-  .hero-with-breadcrumbs-copy {
+  .hero-with-breadcrumbs-copy,
+  .register-intro-hero {
     padding-left: 66px;
   }
 }
 @media (min-width: 1800px) {
   nav.hero-breadcrumb-nav,
-  .hero-with-breadcrumbs-copy {
+  .hero-with-breadcrumbs-copy,
+  .register-intro-hero {
     padding-left: 0;
     padding-right: 0;
   }

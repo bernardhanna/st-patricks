@@ -823,6 +823,25 @@ footer a:not(.btn):not(.w-8):focus-visible {
   @apply w-full;
 }
 
+@media (max-width: 1099px) {
+  .portal-register-form {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .portal-register-form {
+    max-width: 800px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .portal-register-form {
+    max-width: 50vw;
+  }
+}
+
 .portal-contact-form__field {
   @apply flex flex-col gap-1.5 w-full;
 }
@@ -918,7 +937,20 @@ footer a:not(.btn):not(.w-8):focus-visible {
 }
 
 .portal-contact-form__checkbox {
-  @apply mt-0.5 h-4 w-4 shrink-0 rounded-[4px] border border-[#024B79] accent-[#024B79] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79];
+  @apply mt-0.5 h-4 w-4 shrink-0 rounded-[4px] border bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79];
+  color: #0F172A;
+  border-color: #0F172A;
+}
+
+.portal-contact-form__checkbox:checked,
+.portal-contact-form__checkbox:checked:hover,
+.portal-contact-form__checkbox:checked:focus {
+  border-color: #0F172A;
+  background-color: #0F172A;
+  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M13.3327 4L5.99935 11.3333L2.66602 8' stroke='%23F8FAFC' stroke-width='1.33' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .portal-contact-form__consent-title,
@@ -1464,6 +1496,12 @@ blockquote.right {
   }
 }
 
+.spmhs-newsletter-copy a:hover,
+.spmhs-newsletter-fineprint a:hover,
+.spmhs-newsletter-consent a:hover {
+  color: #7ED0E0 !important;
+}
+
 @media (max-width: 767px) {
   .spmhs-newsletter-title {
     font-size: 36px;
@@ -1700,9 +1738,20 @@ body.home .spmhs-newsletter-title {
 
   nav.hero-breadcrumb-nav,
   .hero-with-breadcrumbs-copy,
+  .register-intro-hero,
   .lg\:px-\[70px\] {
     padding-left: 0;
     padding-right: 0;
+  }
+}
+
+@media (max-width: 1099px) {
+  .pt-care-panel {
+    display: none;
+  }
+
+  .pt-care-panel.is-open {
+    display: block;
   }
 }
 
