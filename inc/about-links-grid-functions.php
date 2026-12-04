@@ -15,6 +15,24 @@ function matrix_get_about_links_grid_tone_backgrounds(): array
     ];
 }
 
+/**
+ * Light card fills taken from the homepage What we offer bars.
+ * Teal, lemon, sage, coral, one colour per row.
+ */
+function matrix_get_about_us_links_bar_background(int $index, int $columns): string
+{
+    $palette = [
+        '#D8F3EF', // #6FC9C0 teal
+        '#FDF4C8', // #F8DD6B lemon
+        '#E6EFED', // #9AB6AF sage
+        '#FDE8E5', // #F4978E coral
+    ];
+    $per_row = max(1, $columns);
+    $row = intdiv(max(0, $index), $per_row);
+
+    return $palette[$row % count($palette)];
+}
+
 function matrix_get_about_links_grid_card_footer_background(string $card_tone, string $fallback = '#F1F8F9'): string
 {
     $card_tone = trim($card_tone);

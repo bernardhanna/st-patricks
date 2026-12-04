@@ -137,7 +137,7 @@ $heading_classes = function_exists('matrix_get_content_accordion_heading_class_n
                     </span>
 
                     <span
-                        class="shrink-0 transition-transform duration-200"
+                        class="shrink-0 transition-transform duration-300"
                         :class="activeIndex === <?php echo esc_attr((string) $index); ?> ? 'rotate-180' : ''"
                         aria-hidden="true"
                     >
@@ -149,11 +149,15 @@ $heading_classes = function_exists('matrix_get_content_accordion_heading_class_n
 
                 <div
                     id="<?php echo esc_attr($panel_id); ?>"
-                    x-show="activeIndex === <?php echo esc_attr((string) $index); ?>"
-                    x-cloak
+                    class="faq-panel"
+                    :style="activeIndex === <?php echo esc_attr((string) $index); ?> ? 'grid-template-rows: 1fr' : 'grid-template-rows: 0fr'"
+                    <?php if ($index === $initial_open_index) { ?>
+                        style="grid-template-rows: 1fr"
+                    <?php } ?>
                     aria-labelledby="<?php echo esc_attr($button_id); ?>"
-                    class="<?php echo esc_attr($layout_config['panel_body_classes']); ?>"
                 >
+                    <div class="faq-panel__inner">
+                    <div class="<?php echo esc_attr($layout_config['panel_body_classes']); ?>">
                     <div class="<?php echo esc_attr($layout_config['rows_wrapper_classes']); ?>">
                         <?php foreach ($item['rows'] as $row) { ?>
                             <?php if ($layout_style === 'policies_page') { ?>
@@ -195,6 +199,8 @@ $heading_classes = function_exists('matrix_get_content_accordion_heading_class_n
                                 </div>
                             </div>
                         <?php } ?>
+                    </div>
+                    </div>
                     </div>
                 </div>
             </div>

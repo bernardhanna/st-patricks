@@ -26,6 +26,7 @@ $footer_background = (string) ($card['footer_background'] ?? '#F1F8F9');
 $card_title_color = (string) ($card['card_title_color'] ?? '#1E244B');
 $card_desc_color = (string) ($card['card_desc_color'] ?? '#08284B');
 $allow_title_wrap = ! empty($card['allow_title_wrap']);
+$title_offset = ! empty($card['title_offset']);
 
 $card_tag = $has_link ? 'a' : 'div';
 $card_attrs = $has_link
@@ -37,7 +38,7 @@ $card_attrs = $has_link
     )
     : '';
 
-$title_classes = 'min-w-0 break-words font-primary text-[20px] font-semibold leading-8 tracking-[-0.12px] transition-colors group-hover:text-[#024B79]';
+$title_classes = 'about-links-card-title min-w-0 break-words font-primary text-[20px] font-semibold leading-8 tracking-[-0.12px] transition-colors';
 
 if ($description === '' && ! $allow_title_wrap) {
     $title_classes .= ' lg:whitespace-nowrap';
@@ -77,19 +78,19 @@ if ($description === '' && ! $allow_title_wrap) {
             </div>
         <?php } ?>
 
-        <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <div class="<?php echo $title_offset ? 'mt-4 ' : ''; ?>flex min-w-0 flex-1 flex-col gap-2">
             <?php if ($title !== '') { ?>
                 <div class="flex w-full items-center justify-between gap-4">
                     <h3
                         class="<?php echo esc_attr($title_classes); ?>"
-                        style="color: <?php echo esc_attr($card_title_color); ?>;"
+                        style="--about-links-card-title: <?php echo esc_attr($card_title_color); ?>;"
                     >
                         <?php echo esc_html($title); ?>
                     </h3>
                     <?php if ($has_link) { ?>
-                        <span class="shrink-0 text-[#1E244B] transition-colors group-hover:text-[#024B79]" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
-                                <path d="M6 3L12 9L6 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center text-[#08284B] transition-colors group-hover:text-[#024B79]" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M8 4L16 12L8 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </span>
                     <?php } ?>

@@ -73,8 +73,8 @@ $card_attrs = $has_link
                 style="background-color: <?php echo esc_attr($footer_background); ?>;"
             >
                 <h3
-                    class="font-primary text-[20px] font-semibold leading-8 tracking-[-0.12px] transition-colors group-hover:text-[#024B79]"
-                    style="color: <?php echo esc_attr($card_title_color); ?>;"
+                    class="about-links-card-title font-primary text-[20px] font-semibold leading-8 tracking-[-0.12px] transition-colors"
+                    style="--about-links-card-title: <?php echo esc_attr($card_title_color); ?>;"
                 >
                     <?php echo esc_html($title); ?>
                     <?php if ($has_link) { ?>
