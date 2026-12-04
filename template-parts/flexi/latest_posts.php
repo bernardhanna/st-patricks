@@ -109,7 +109,7 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
                                 <img
                                     src="<?php echo esc_url($card['thumbnail_url']); ?>"
                                     alt="<?php echo esc_attr($card['thumbnail_alt']); ?>"
-                                    class="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+                                    class="h-full w-full object-cover"
                                 />
                             </div>
                         <?php } else { ?>
@@ -119,11 +119,11 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
                         <?php } ?>
 
                         <h3
-                            class="font-primary text-[18px] font-semibold leading-[28px] tracking-[-0.12px] transition-colors group-hover:text-[#024B79] mob:text-[20px] mob:leading-[32px]"
-                            style="color: <?php echo esc_attr($card_title_color); ?>;"
+                            class="about-links-card-title font-primary text-[18px] font-semibold leading-[28px] tracking-[-0.12px] transition-colors mob:text-[20px] mob:leading-[32px]"
+                            style="--about-links-card-title: <?php echo esc_attr($card_title_color); ?>;"
                         >
                             <?php echo esc_html($card['title']); ?>
-                            <span class="ml-1 inline-flex whitespace-nowrap align-middle" aria-hidden="true">
+                            <span class="ml-1 inline-flex whitespace-nowrap align-middle transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                     <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>

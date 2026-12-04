@@ -138,12 +138,12 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
 
                         <div class="flex flex-col flex-1">
                             <<?php echo esc_attr($card_title_tag); ?>
-                                class="font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px]"
-                                style="color: <?php echo esc_attr($card_title_color); ?>;"
+                                class="about-links-card-title font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] transition-colors"
+                                style="--about-links-card-title: <?php echo esc_attr($card_title_color); ?>;"
                             >
                                 <?php echo esc_html($card['title']); ?>
                                 <?php if ($is_linked) { ?>
-                                    <span class="ml-1 inline-flex whitespace-nowrap align-middle text-[#1E244B]" aria-hidden="true">
+                                    <span class="ml-1 inline-flex whitespace-nowrap align-middle transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                             <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                         </svg>

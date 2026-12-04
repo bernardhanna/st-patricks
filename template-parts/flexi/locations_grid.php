@@ -114,7 +114,7 @@ if ($heading !== 'Find us') {
                         <?php } ?>
 
                         <div class="bg-[#FBFAF7] flex-1 p-6">
-                            <h3 class="font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] text-[#1E244B]">
+                            <h3 class="font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] text-[#1E244B] transition-colors duration-200 group-hover:text-[#024B79]">
                                 <?php echo esc_html($card['title']); ?>
                             </h3>
                         </div>
