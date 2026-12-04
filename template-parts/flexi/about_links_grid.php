@@ -40,6 +40,9 @@ if (! in_array($heading_tag, $allowed_tags, true)) {
 $grid_classes = function_exists('matrix_get_about_links_grid_grid_class_names')
     ? matrix_get_about_links_grid_grid_class_names($layout_style, $columns)
     : 'grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-4';
+if (function_exists('is_page') && is_page('about-us')) {
+    $grid_classes .= ' about-us-links-grid';
+}
 
 $card_partial = function_exists('matrix_get_about_links_grid_card_partial')
     ? matrix_get_about_links_grid_card_partial($layout_style)

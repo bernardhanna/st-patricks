@@ -212,7 +212,7 @@ extract($hero, EXTR_SKIP);
   .hero-with-breadcrumbs-copy,
   .hero-with-breadcrumbs-title,
   .register-intro-hero {
-    padding-left: 0;
+    padding-left: 20px;
   }
 }
 </style>
