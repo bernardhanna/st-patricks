@@ -252,7 +252,7 @@ $render_yes_no = static function (string $name, string $label, array $options, s
                     <label class="portal-contact-form__consent-label" for="<?php echo esc_attr((string) $form['form_id']); ?>-terms">
                         <span><?php echo esc_html((string) $form['terms_text']); ?></span>
                         <?php if (($form['privacy_policy_url'] ?? '') !== '') { ?>
-                            <a class="portal-contact-form__link btn" href="<?php echo esc_url((string) $form['privacy_policy_url']); ?>" target="_blank" rel="noopener noreferrer">
+                            <a class="portal-contact-form__link" href="<?php echo esc_url((string) $form['privacy_policy_url']); ?>" target="_blank" rel="noopener noreferrer">
                                 <?php echo esc_html((string) $form['privacy_policy_label']); ?>
                             </a>
                         <?php } ?>

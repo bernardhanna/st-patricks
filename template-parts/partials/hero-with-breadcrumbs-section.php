@@ -210,9 +210,9 @@ extract($hero, EXTR_SKIP);
 @media (min-width: 1800px) {
   nav.hero-breadcrumb-nav,
   .hero-with-breadcrumbs-copy,
+  .hero-with-breadcrumbs-title,
   .register-intro-hero {
     padding-left: 0;
-    padding-right: 0;
   }
 }
 </style>

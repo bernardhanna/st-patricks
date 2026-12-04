@@ -74,7 +74,7 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
             $post_url   = get_permalink($p->ID);
             $img_url    = get_the_post_thumbnail_url($p->ID, 'medium_large') ?: '';
           ?>
-            <article class="flex w-[237px] shrink-0 snap-start flex-col overflow-hidden rounded-lg shadow-sm" style="background: var(--StPatricks_Aux_DarkBG2, #FBF8F3);">
+            <article class="spmhs-stories-card flex shrink-0 snap-start flex-col overflow-hidden rounded-lg shadow-sm" style="background: var(--StPatricks_Aux_DarkBG2, #FBF8F3);">
               <a href="<?php echo esc_url($post_url); ?>" class="group flex h-full flex-col" aria-label="<?php echo esc_attr(sprintf('Read more: %s', $post_title)); ?>">
                 <?php if ($img_url): ?>
                   <img src="<?php echo esc_url($img_url); ?>" alt="" class="h-[142px] w-full shrink-0 object-cover" />
@@ -132,7 +132,7 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
     </div>
 
     <!-- DESKTOP (≥ lg) — original slider with arrows & dots -->
-    <div class="hidden mx-auto w-full lg:block max-w-container_md">
+    <div class="mx-auto hidden w-full max-w-container_md lg:block">
       <div
         id="<?php echo esc_attr($section_id); ?>-desktop"
         class="w-full stories-slider-desktop cursor-grab touch-pan-y select-none"
@@ -161,7 +161,7 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
                   ? wp_trim_words($post_excerpt, 20)
                   : wp_trim_words(wp_strip_all_tags(get_post_field('post_content', $sp->ID)), 20);
               ?>
-                <article class="flex min-w-0 flex-[1_0_0] flex-col max-w-[280px]">
+                <article class="flex min-w-0 flex-1 flex-col">
                   <a
                     href="<?php echo esc_url($post_url); ?>"
                     class="group flex h-full w-full flex-col rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2"

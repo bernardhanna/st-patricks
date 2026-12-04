@@ -350,7 +350,7 @@ $placeholders = matrix_get_contact_form_field_placeholders();
                                 <span><?php echo esc_html((string) ($checkbox['title'] ?? '')); ?></span>
                                 <?php if ($form['privacy_policy_url'] !== '') { ?>
                                     <a
-                                        class="portal-contact-form__link btn"
+                                        class="portal-contact-form__link"
                                         href="<?php echo esc_url($form['privacy_policy_url']); ?>"
                                         target="_blank"
                                         rel="noopener noreferrer"

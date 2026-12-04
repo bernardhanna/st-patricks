@@ -27,6 +27,7 @@ $card_title_color = (string) ($card['card_title_color'] ?? '#1E244B');
 $card_desc_color = (string) ($card['card_desc_color'] ?? '#08284B');
 $allow_title_wrap = ! empty($card['allow_title_wrap']);
 $title_offset = ! empty($card['title_offset']);
+$article_classes = trim('h-full min-w-0 w-full overflow-visible p-2 ' . (string) ($card['article_classes'] ?? ''));
 
 $card_tag = $has_link ? 'a' : 'div';
 $card_attrs = $has_link
@@ -45,7 +46,7 @@ if ($description === '' && ! $allow_title_wrap) {
 }
 ?>
 
-<article class="h-full min-w-0 w-full overflow-visible p-2">
+<article class="<?php echo esc_attr($article_classes); ?>">
     <<?php echo $card_tag; ?>
         <?php echo $card_attrs; ?>
         class="group flex h-full flex-col rounded-lg p-6 shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-[filter] duration-200 hover:brightness-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]<?php echo $has_link ? '' : ' pointer-events-none'; ?>"

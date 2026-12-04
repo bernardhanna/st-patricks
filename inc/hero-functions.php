@@ -324,6 +324,7 @@ function matrix_get_hero_with_breadcrumbs_container_class_names()
 function matrix_get_hero_with_breadcrumbs_title_accent_wrapper_class_names($vertical_padding = 'default', $padding_settings = [])
 {
   $classes = [
+    'hero-with-breadcrumbs-title',
     'flex',
     'w-full',
     'flex-col',
