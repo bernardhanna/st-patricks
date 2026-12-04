@@ -180,8 +180,14 @@
 #<?php echo esc_attr($section_id); ?> .slider-pause.is-paused .icon-pause { display: none; }
 #<?php echo esc_attr($section_id); ?> .slider-pause.is-paused .icon-play { display: block; }
 @media (min-width: 1800px) {
+    #<?php echo esc_attr($section_id); ?> .hero-slide,
+    #<?php echo esc_attr($section_id); ?> .slick-slide {
+        box-sizing: border-box;
+        padding-left: max(0px, calc((100cqw - 1600px) / 2));
+        padding-right: max(0px, calc((100cqw - 1600px) / 2));
+    }
     #<?php echo esc_attr($section_id); ?> .spmhs-hero__panel {
-        padding-left: max(20px, calc((100cqw - 1600px) / 2 + 20px));
+        padding-left: 20px;
     }
 }
 @media (max-width: 1100px) {
