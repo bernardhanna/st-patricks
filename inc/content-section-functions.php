@@ -569,7 +569,7 @@ function matrix_get_content_document_link_class_names($color_scheme = 'default')
 {
     $theme_classes = matrix_get_content_theme_classes($color_scheme);
 
-    return 'btn inline-flex w-fit items-center gap-2 font-primary text-[16px] font-semibold leading-[24px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79] ' . $theme_classes['document_link'];
+    return 'group inline-flex w-fit items-center gap-2 font-primary text-[16px] font-semibold leading-[24px] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79] ' . $theme_classes['document_link'];
 }
 
 function matrix_get_content_pdf_icon_svg()

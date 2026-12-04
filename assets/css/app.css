@@ -830,18 +830,6 @@ footer a:not(.btn):not(.w-8):focus-visible {
   }
 }
 
-@media (min-width: 1100px) {
-  .portal-register-form {
-    max-width: 800px;
-  }
-}
-
-@media (min-width: 1800px) {
-  .portal-register-form {
-    max-width: 50vw;
-  }
-}
-
 .portal-contact-form__field {
   @apply flex flex-col gap-1.5 w-full;
 }
@@ -881,6 +869,21 @@ footer a:not(.btn):not(.w-8):focus-visible {
 .portal-contact-form__input,
 .portal-contact-form__select {
   @apply box-border h-10 min-h-[40px] w-full rounded-[6px] border border-[#024B79] bg-white px-3 py-2 font-primary text-[16px] leading-6 text-[#08284B] placeholder:text-[#08284B]/30 focus-visible:border-[#024B79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#024B79];
+}
+
+.portal-contact-form__error {
+  margin: 0.25rem 0 0;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1rem;
+  color: #b42318;
+}
+
+.portal-contact-form__field.is-invalid .portal-contact-form__input,
+.portal-contact-form__field.is-invalid .portal-contact-form__select,
+.portal-contact-form__consent.is-invalid .portal-contact-form__checkbox {
+  border-color: #b42318;
 }
 
 .portal-contact-form__date-field,
@@ -963,7 +966,7 @@ footer a:not(.btn):not(.w-8):focus-visible {
 }
 
 .portal-contact-form__link {
-  @apply font-primary text-[12px] font-medium leading-4 text-[#024B79] underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79];
+  @apply font-primary text-[12px] font-medium leading-4 text-[#024B79] underline transition-colors duration-200 hover:text-[#08284B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79];
 }
 
 .portal-contact-form__submit-wrap {
@@ -1512,6 +1515,18 @@ body.home .spmhs-newsletter-title {
   font-size: 36px;
 }
 
+@media (max-width: 1099px) {
+  .spmhs-stories-card {
+    width: 100%;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1099px) {
+  .spmhs-stories-card {
+    width: calc(50% - 6px);
+  }
+}
+
 @media (max-width: 767px) {
   .spmhs-news-events {
     padding-top: 3rem;
@@ -1699,13 +1714,9 @@ body.home .spmhs-newsletter-title {
   }
 }
 
-/* 1800px and up: one content width, with side space, so the sections line up. */
+/* Large screens keep the container width from the 67% zoom-out view (about 1600px)
+   and stop there, so sections stay centred instead of growing with the monitor. */
 @media (min-width: 1800px) {
-  :root {
-    --spmhs-gutter: clamp(144px, 8vw, 280px);
-    --spmhs-wide: calc(100vw - 2 * var(--spmhs-gutter));
-  }
-
   .max-w-container,
   .max-w-container_md,
   .max-w-\[1280px\],
@@ -1713,35 +1724,24 @@ body.home .spmhs-newsletter-title {
   .max-w-\[1300px\],
   .max-w-7xl,
   #site-nav .max-w-\[1440px\] {
-    max-width: var(--spmhs-wide);
+    max-width: 1600px;
   }
 
-  .w-\[1018px\] {
-    width: min(var(--spmhs-wide), 100%);
-  }
-
+  .w-\[1018px\],
   .spmhs-counters-pad,
   .spmhs-counters-pad .max-w-\[1200px\] {
-    width: min(var(--spmhs-wide), 100%);
-    max-width: var(--spmhs-wide);
+    width: min(1600px, 100%);
+    max-width: 1600px;
   }
+}
 
-  .spmhs-recovery-pad {
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  #site-nav .max-w-container {
-    padding-left: 0;
-    padding-right: 0;
-  }
-
+@media (min-width: 1800px) {
+  .spmhs-main-nav,
   nav.hero-breadcrumb-nav,
   .hero-with-breadcrumbs-copy,
-  .register-intro-hero,
-  .lg\:px-\[70px\] {
+  .hero-with-breadcrumbs-title,
+  .register-intro-hero {
     padding-left: 0;
-    padding-right: 0;
   }
 }
 

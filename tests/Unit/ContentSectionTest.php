@@ -198,7 +198,8 @@ test('content rich text visibility treats embed-only markup as visible', functio
 test('content pdf helpers expose icon and document link classes', function () {
     expect(matrix_get_content_pdf_icon_svg())->toContain('<svg')
         ->and(matrix_get_content_pdf_icon_svg())->toContain('aria-hidden="true"')
-        ->and(matrix_get_content_document_link_class_names())->toContain('btn');
+        ->and(matrix_get_content_document_link_class_names())->toContain('group')
+        ->and(matrix_get_content_document_link_class_names())->not->toContain('btn');
 });
 
 test('content rich text wrapper includes paragraph spacing classes', function () {

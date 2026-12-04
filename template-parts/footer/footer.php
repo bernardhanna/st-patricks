@@ -588,8 +588,8 @@ $footer_social_icons = [
                                 <a href="<?php echo esc_url($developer_credit_link['url']); ?>"
                                    target="<?php echo esc_attr($developer_credit_link['target'] ?: '_blank'); ?>"
                                    rel="noopener noreferrer"
-                                   class="flex gap-2.5 justify-center items-center self-stretch my-auto leading-6 whitespace-nowrap btn w-fit hover:text-hover focus:text-hover">
-                                    <span class="self-stretch my-auto text-indigo-950">
+                                   class="inline-flex justify-start items-center gap-2.5 self-stretch my-auto whitespace-nowrap w-fit font-primary text-[14px] not-italic font-normal leading-[24px] text-[#1E244B] no-underline underline-offset-2 transition-colors duration-200 hover:text-[#024B79] hover:underline hover:underline-offset-2 focus-visible:text-[#024B79] focus-visible:underline focus-visible:underline-offset-2">
+                                    <span class="self-stretch my-auto text-current">
                                         <?php echo esc_html($developer_credit_link['title'] ?: 'Matrix Internet'); ?>
                                         <?php if (($developer_credit_link['target'] ?: '_blank') === '_blank') : ?>
                                             <span class="sr-only"> (opens in a new tab)</span>

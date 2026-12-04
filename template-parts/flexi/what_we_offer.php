@@ -87,7 +87,7 @@ if (!empty($services) && is_array($services)) {
                 <a
                     href="<?php echo esc_url($heading_link['url']); ?>"
                     target="<?php echo esc_attr($heading_link['target'] ?? '_self'); ?>"
-                    class="inline-flex gap-2 items-center text-3xl font-semibold tracking-tight leading-tight transition-colors duration-200 text-indigo-950 hover:text-primary hover:underline btn max-sm:text-2xl w-fit"
+                    class="group inline-flex gap-2 items-center text-3xl font-semibold tracking-tight leading-tight transition-colors duration-200 text-indigo-950 hover:text-[#024B79] max-sm:text-2xl w-fit"
                     aria-label="<?php echo esc_attr($heading_link['title']); ?>"
                 >
                     <<?php echo esc_attr($heading_tag); ?> class="spmhs-offer-title text-inherit font-inherit leading-inherit tracking-inherit max-lg:font-primary max-lg:font-semibold max-lg:text-[24px] max-lg:leading-[28px] max-lg:tracking-[-0.0075em]">
@@ -98,7 +98,7 @@ if (!empty($services) && is_array($services)) {
                         <svg
                             width="24" height="24" viewBox="0 0 24 24"
                             fill="none" xmlns="http://www.w3.org/2000/svg"
-                            class="w-6 h-6 transition-colors duration-200"
+                            class="w-6 h-6 transition-transform duration-200 group-hover:translate-x-1"
                             aria-hidden="true"
                         >
                             <path

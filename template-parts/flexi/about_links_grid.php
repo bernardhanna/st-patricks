@@ -150,6 +150,7 @@ $wrapper_padding = function_exists('matrix_get_locations_grid_vertical_padding_c
                             'card_desc_color' => $card_desc_color,
                             'allow_title_wrap' => $allow_title_wrap || (function_exists('is_page') && is_page('about-us')),
                             'title_offset' => function_exists('is_page') && is_page('about-us') && $layout_style === 'image_feature',
+                            'article_classes' => (function_exists('is_page') && is_page('about-us')) ? 'max-md:py-0' : '',
                         ],
                     ]);
                 endforeach; ?>

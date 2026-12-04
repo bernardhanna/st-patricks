@@ -26,8 +26,13 @@
     const reSiteKey = (typeof window.themeFormsRecaptchaV3 === 'string' ? window.themeFormsRecaptchaV3.trim() : '');
 
     document.querySelectorAll('form[data-theme-form]').forEach(form => {
+      bindThemeFormFieldMessages(form);
+
       form.addEventListener('submit', ev => {
-        if (!form.checkValidity()) { ev.preventDefault(); form.reportValidity(); return; }
+        if (!validateThemeFormFields(form)) {
+          ev.preventDefault();
+          return;
+        }
         ev.preventDefault();
         if (form.dataset.submitting === '1') return; // prevent double submit
 
@@ -154,6 +159,156 @@
         send();
       });
     });
+
+    function themeFormControls(form) {
+      return [...form.querySelectorAll('input, select, textarea')].filter(control => {
+        if (control.disabled || control.type === 'hidden' || control.type === 'submit' || control.type === 'button') {
+          return false;
+        }
+        if (control.type === 'radio') {
+          return form.querySelector(`input[type="radio"][name="${CSS.escape(control.name)}"]`) === control;
+        }
+        return true;
+      });
+    }
+
+    function themeFormMessage(control) {
+      if (control.validity.customError && control.validationMessage) {
+        return control.validationMessage;
+      }
+      if (control.validity.valueMissing) {
+        if (control.type === 'checkbox') return 'Please tick this box to continue.';
+        if (control.type === 'radio') return 'Please select an answer.';
+        if (control.type === 'file') return 'Please upload a file.';
+        if (control.tagName === 'SELECT') return 'Please select an option.';
+        return 'Please fill in this field.';
+      }
+      if (control.validity.typeMismatch) {
+        if (control.type === 'email') return 'Enter a valid email address.';
+        if (control.type === 'url') return 'Enter a valid web address, including https://.';
+        return 'Enter a valid value.';
+      }
+      if (control.validity.patternMismatch) return 'Enter a valid value.';
+      return 'Please check this field.';
+    }
+
+    function syncEmailConfirm(form) {
+      if (form.getAttribute('data-confirm-email') !== '1') return;
+      const email = form.querySelector('[name="email"]');
+      const emailConfirm = form.querySelector('[name="email_confirm"]');
+      if (!(email instanceof HTMLInputElement) || !(emailConfirm instanceof HTMLInputElement)) return;
+
+      const confirmValue = emailConfirm.value.trim();
+      if (confirmValue !== '' && email.value.trim() !== confirmValue) {
+        emailConfirm.setCustomValidity('Email addresses do not match.');
+        return;
+      }
+      emailConfirm.setCustomValidity('');
+    }
+
+    function themeFormErrorHost(control) {
+      return control.closest('.portal-contact-form__field, .portal-contact-form__consent, fieldset') || control.parentElement;
+    }
+
+    function showThemeFormMessage(control, message) {
+      const host = themeFormErrorHost(control);
+      if (!host) return;
+
+      let error = host.querySelector(':scope > .portal-contact-form__error');
+      if (!error) {
+        error = document.createElement('p');
+        error.className = 'portal-contact-form__error';
+        host.appendChild(error);
+      }
+
+      const errorId = `${control.id || control.name}-error`;
+      error.id = errorId;
+      error.hidden = false;
+      error.textContent = message;
+      host.classList.add('is-invalid');
+      control.setAttribute('aria-invalid', 'true');
+      control.setAttribute('aria-describedby', errorId);
+    }
+
+    function clearThemeFormMessage(control) {
+      const host = themeFormErrorHost(control);
+      const error = host?.querySelector(':scope > .portal-contact-form__error');
+      if (error) {
+        error.hidden = true;
+        error.textContent = '';
+      }
+      host?.classList.remove('is-invalid');
+      control.removeAttribute('aria-invalid');
+      control.removeAttribute('aria-describedby');
+    }
+
+    function refreshThemeFormMessage(form, control) {
+      syncEmailConfirm(form);
+      const show = form.dataset.validated === '1' || control.dataset.touched === '1';
+      if (!show || control.checkValidity()) {
+        clearThemeFormMessage(control);
+        return true;
+      }
+      showThemeFormMessage(control, themeFormMessage(control));
+      return false;
+    }
+
+    function validateThemeFormFields(form) {
+      form.dataset.validated = '1';
+      syncEmailConfirm(form);
+      let firstInvalid = null;
+
+      themeFormControls(form).forEach(control => {
+        if (!refreshThemeFormMessage(form, control) && !firstInvalid) {
+          firstInvalid = control;
+        }
+      });
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return false;
+      }
+      return true;
+    }
+
+    function bindThemeFormFieldMessages(form) {
+      themeFormControls(form).forEach(control => {
+        const markTouched = () => {
+          control.dataset.touched = '1';
+          if (control.type === 'radio') {
+            form.querySelectorAll(`input[type="radio"][name="${CSS.escape(control.name)}"]`).forEach(radio => {
+              radio.dataset.touched = '1';
+            });
+          }
+          refreshThemeFormMessage(form, control);
+        };
+
+        control.addEventListener('blur', markTouched);
+        control.addEventListener('input', () => {
+          if (control.dataset.touched === '1' || form.dataset.validated === '1') {
+            refreshThemeFormMessage(form, control);
+          }
+          if (control.name === 'email' || control.name === 'email_confirm') {
+            const other = form.querySelector(`[name="${control.name === 'email' ? 'email_confirm' : 'email'}"]`);
+            if (other && (other.dataset.touched === '1' || form.dataset.validated === '1')) {
+              refreshThemeFormMessage(form, other);
+            }
+          }
+        });
+        const watchChange = (field) => {
+          field.addEventListener('change', () => {
+            control.dataset.touched = '1';
+            refreshThemeFormMessage(form, control);
+          });
+        };
+
+        if (control.type === 'radio') {
+          form.querySelectorAll(`input[type="radio"][name="${CSS.escape(control.name)}"]`).forEach(watchChange);
+        } else if (control.type === 'checkbox' || control.type === 'file' || control.tagName === 'SELECT') {
+          watchChange(control);
+        }
+      });
+    }
 
     function showBanner(form, text, ok) {
       form.parentElement.querySelectorAll('.theme-form-alert').forEach(el => el.remove());
