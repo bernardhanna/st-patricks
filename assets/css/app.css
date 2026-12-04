@@ -830,6 +830,14 @@ footer a:not(.btn):not(.w-8):focus-visible {
   }
 }
 
+@media (min-width: 1800px) {
+  .portal-register-form,
+  .application-form-wide {
+    width: 100%;
+    max-width: 1200px;
+  }
+}
+
 .portal-contact-form__field {
   @apply flex flex-col gap-1.5 w-full;
 }
@@ -1736,12 +1744,11 @@ body.home .spmhs-newsletter-title {
 }
 
 @media (min-width: 1800px) {
-  .spmhs-main-nav,
   nav.hero-breadcrumb-nav,
   .hero-with-breadcrumbs-copy,
   .hero-with-breadcrumbs-title,
   .register-intro-hero {
-    padding-left: 0;
+    padding-left: 20px;
   }
 }
 
@@ -1762,6 +1769,36 @@ body.home .spmhs-newsletter-title {
 
 .group:hover .about-links-card-title {
   color: #024B79;
+}
+
+@media (min-width: 1800px) {
+  .about-us-links-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-us-links-grid > article:nth-child(12n + 1),
+  .about-us-links-grid > article:nth-child(12n + 2),
+  .about-us-links-grid > article:nth-child(12n + 3) {
+    --about-us-card-bg: #D8F3EF;
+  }
+
+  .about-us-links-grid > article:nth-child(12n + 4),
+  .about-us-links-grid > article:nth-child(12n + 5),
+  .about-us-links-grid > article:nth-child(12n + 6) {
+    --about-us-card-bg: #FDF4C8;
+  }
+
+  .about-us-links-grid > article:nth-child(12n + 7),
+  .about-us-links-grid > article:nth-child(12n + 8),
+  .about-us-links-grid > article:nth-child(12n + 9) {
+    --about-us-card-bg: #E6EFED;
+  }
+
+  .about-us-links-grid > article:nth-child(12n + 10),
+  .about-us-links-grid > article:nth-child(12n + 11),
+  .about-us-links-grid > article:nth-child(12n + 12) {
+    --about-us-card-bg: #FDE8E5;
+  }
 }
 
 @media (max-width: 1099px) {

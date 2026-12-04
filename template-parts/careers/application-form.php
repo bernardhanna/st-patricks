@@ -46,7 +46,7 @@ $render_yes_no = static function (string $name, string $label, array $options, s
     class="flex overflow-hidden relative w-full bg-[#FBF8F3]"
     aria-labelledby="<?php echo esc_attr((string) $form['form_id']); ?>-heading"
 >
-    <div class="mx-auto flex w-full max-w-[578px] flex-col items-center px-5 py-12 lg:px-0 lg:py-[100px]">
+    <div class="mx-auto flex w-full max-w-[578px] flex-col items-center px-5 py-12 lg:px-0 lg:py-[100px]<?php echo $standalone ? ' application-form-wide' : ''; ?>">
         <h2
             id="<?php echo esc_attr((string) $form['form_id']); ?>-heading"
             class="mb-6 w-full font-primary text-[24px] font-semibold leading-[28px] tracking-[-0.18px] text-[#1E244B] lg:text-[30px] lg:leading-[36px]"
