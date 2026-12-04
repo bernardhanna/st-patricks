@@ -52,7 +52,7 @@ $heading = (string) ($defaults['related_heading'] ?? 'Related links');
                         <h3 class="font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] text-[#1E244B]">
                             <a
                                 href="<?php echo esc_url($card['permalink']); ?>"
-                                class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
+                                class="transition-colors duration-200 hover:text-[#024B79] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
                             >
                                 <?php echo esc_html($card['title']); ?>
                             </a>

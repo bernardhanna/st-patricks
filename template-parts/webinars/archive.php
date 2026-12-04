@@ -272,7 +272,7 @@ $format_time_label = static function ($raw_time) {
                                     target="_blank"
                                     rel="<?php echo esc_attr($card_link['rel']); ?>"
                                 <?php } ?>
-                                class="flex h-full flex-col gap-4 rounded-[8px] p-6 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
+                                class="group flex h-full flex-col gap-4 rounded-[8px] p-6 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
                                 style="background-color: <?php echo esc_attr($theme['card_background']); ?>;"
                             >
                                 <?php if ($display_term instanceof WP_Term) { ?>
@@ -284,9 +284,9 @@ $format_time_label = static function ($raw_time) {
                                     </span>
                                 <?php } ?>
 
-                                <h3 class="font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] text-[#1E244B]">
+                                <h3 class="font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] text-[#1E244B] transition-colors duration-200 group-hover:text-[#024B79]">
                                     <?php echo esc_html($title); ?>
-                                    <span class="ml-1 inline-flex whitespace-nowrap align-middle text-[#1E244B]" aria-hidden="true">
+                                    <span class="ml-1 inline-flex whitespace-nowrap align-middle transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                             <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                         </svg>

@@ -78,7 +78,7 @@ $card_attrs = $has_link
                 >
                     <?php echo esc_html($title); ?>
                     <?php if ($has_link) { ?>
-                        <span class="ml-1 inline-flex whitespace-nowrap align-middle" aria-hidden="true">
+                        <span class="ml-1 inline-flex whitespace-nowrap align-middle transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>

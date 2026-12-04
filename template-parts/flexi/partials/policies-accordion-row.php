@@ -99,16 +99,16 @@ if ($row_type === 'external_links') {
             <a
                 href="<?php echo esc_url($link['url']); ?>"
                 target="<?php echo esc_attr($link_target); ?>"
-                class="flex items-center gap-3 rounded-[8px] bg-white p-6 shadow-[0px_1px_1px_rgba(0,0,0,0.05)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
+                class="group flex items-center gap-3 rounded-[8px] bg-white p-6 shadow-[0px_1px_1px_rgba(0,0,0,0.05)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
                 <?php if ($link_target === '_blank') { ?>
                     rel="noopener noreferrer"
                 <?php } ?>
             >
                 <?php echo matrix_get_policies_pdf_icon_svg(); ?>
-                <span class="font-primary text-[20px] font-semibold leading-8 tracking-[-0.12px] text-[#1E244B] lg:text-[24px]">
+                <span class="font-primary text-[20px] font-semibold leading-8 tracking-[-0.12px] text-[#1E244B] transition-colors duration-200 group-hover:text-[#024B79] lg:text-[24px]">
                     <?php echo esc_html((string) ($external_link['title'] ?? '')); ?>
                 </span>
-                <span class="ml-auto inline-flex shrink-0 text-[#1E244B]" aria-hidden="true">
+                <span class="ml-auto inline-flex shrink-0 text-[#1E244B] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#024B79]" aria-hidden="true">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                         <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>

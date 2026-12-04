@@ -47,10 +47,10 @@ $has_posts = $query instanceof WP_Query && $query->have_posts();
                 <h3 class="font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] text-[#1E244B]">
                     <a
                         href="<?php echo esc_url($card['permalink']); ?>"
-                        class="text-[#1E244B] transition-colors duration-200 hover:text-[#024B79] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
+                        class="group text-[#1E244B] transition-colors duration-200 hover:text-[#024B79] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
                     >
                         <?php echo esc_html($card['title']); ?>
-                        <span class="ml-1 inline-flex whitespace-nowrap align-middle" aria-hidden="true">
+                        <span class="ml-1 inline-flex whitespace-nowrap align-middle transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>

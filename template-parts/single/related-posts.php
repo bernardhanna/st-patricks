@@ -73,7 +73,7 @@ $heading = (string) ($defaults['related_heading'] ?? 'Related links');
                                     target="_blank"
                                     rel="<?php echo esc_attr($related_rel !== '' ? $related_rel : 'noopener noreferrer'); ?>"
                                 <?php } ?>
-                                class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
+                                class="transition-colors duration-200 hover:text-[#024B79] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
                             >
                                 <?php echo esc_html($card['title']); ?>
                                 <?php if ($related_target === '_blank') { ?>
