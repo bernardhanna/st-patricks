@@ -1745,6 +1745,25 @@ body.home .spmhs-newsletter-title {
   }
 }
 
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms ease;
+}
+
+.faq-panel__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.about-links-card-title {
+  color: var(--about-links-card-title, #1E244B);
+}
+
+.group:hover .about-links-card-title {
+  color: #024B79;
+}
+
 @media (max-width: 1099px) {
   .pt-care-panel {
     display: none;

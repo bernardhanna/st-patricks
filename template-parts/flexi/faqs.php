@@ -177,7 +177,7 @@ $open_item_background_style = matrix_get_faq_background_style($open_item_backgro
                                 </span>
 
                                 <span
-                                    class="shrink-0 text-[#1E244B] transition-transform duration-200"
+                                    class="shrink-0 text-[#1E244B] transition-transform duration-300"
                                     :class="activeIndex === <?php echo esc_attr((string) $index); ?> ? 'rotate-180' : ''"
                                     aria-hidden="true"
                                 >
@@ -189,16 +189,20 @@ $open_item_background_style = matrix_get_faq_background_style($open_item_backgro
 
                             <div
                                 id="<?php echo esc_attr($panel_id); ?>"
-                                x-show="activeIndex === <?php echo esc_attr((string) $index); ?>"
-                                x-cloak
+                                class="faq-panel"
+                                :style="activeIndex === <?php echo esc_attr((string) $index); ?> ? 'grid-template-rows: 1fr' : 'grid-template-rows: 0fr'"
+                                <?php if ($index === $initial_open_index) { ?>
+                                    style="grid-template-rows: 1fr"
+                                <?php } ?>
                                 aria-labelledby="<?php echo esc_attr($button_id); ?>"
-                                class="px-6 pb-4"
                             >
-                                <div
-                                    class="wp_editor border-t border-[rgba(30,36,75,0.12)] pt-4 font-primary text-[15px] font-medium leading-[28px] [&_a]:underline [&_p]:mb-0 [&_ul]:mb-4 [&_ul]:list-none [&_ul]:pl-6 [&_ol]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mb-2 [&_li]:font-normal [&_strong]:font-semibold [&_em]:italic lg:text-[16px]"
-                                    style="color: <?php echo esc_attr($answer_color); ?>;"
-                                >
-                                    <?php echo matrix_kses_rich_text($faq_item['answer']); ?>
+                                <div class="faq-panel__inner">
+                                    <div
+                                        class="wp_editor border-t border-[rgba(30,36,75,0.12)] px-6 pb-4 pt-4 font-primary text-[15px] font-medium leading-[28px] [&_a]:underline [&_p]:mb-0 [&_ul]:mb-4 [&_ul]:list-none [&_ul]:pl-6 [&_ol]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mb-2 [&_li]:font-normal [&_strong]:font-semibold [&_em]:italic lg:text-[16px]"
+                                        style="color: <?php echo esc_attr($answer_color); ?>;"
+                                    >
+                                        <?php echo matrix_kses_rich_text($faq_item['answer']); ?>
+                                    </div>
                                 </div>
                             </div>
                         </div>

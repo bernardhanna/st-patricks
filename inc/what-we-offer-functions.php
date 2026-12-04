@@ -71,10 +71,6 @@ function matrix_get_what_we_offer_intro_two_column_icon_urls($base_url = '')
 
 function matrix_get_what_we_offer_icon_color($index = 0, $is_front_page = false)
 {
-    if ($is_front_page && (int) $index === 1) {
-        return '#E4E4E4';
-    }
-
     return '';
 }
 

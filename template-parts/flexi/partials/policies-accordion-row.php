@@ -108,7 +108,11 @@ if ($row_type === 'external_links') {
                 <span class="font-primary text-[20px] font-semibold leading-8 tracking-[-0.12px] text-[#1E244B] lg:text-[24px]">
                     <?php echo esc_html((string) ($external_link['title'] ?? '')); ?>
                 </span>
-                <span class="ml-auto" aria-hidden="true">→</span>
+                <span class="ml-auto inline-flex shrink-0 text-[#1E244B]" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
             </a>
         <?php } ?>
     </div>

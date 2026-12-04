@@ -91,7 +91,7 @@ $wrapper_padding = function_exists('matrix_get_locations_grid_vertical_padding_c
 
         <?php if (! empty($links)) : ?>
             <div class="<?php echo esc_attr($grid_classes); ?>">
-                <?php foreach ($links as $item) :
+                <?php foreach (array_values($links) as $index => $item) :
                     $icon = $item['icon'] ?? null;
                     $image_url = trim((string) ($item['image_url'] ?? ''));
                     $title = trim((string) ($item['title'] ?? ''));
@@ -104,6 +104,14 @@ $wrapper_padding = function_exists('matrix_get_locations_grid_vertical_padding_c
                     $footer_background = function_exists('matrix_get_about_links_grid_card_background')
                         ? matrix_get_about_links_grid_card_background($layout_style, $card_tone, $resolved_card_bg)
                         : matrix_get_about_links_grid_card_footer_background($card_tone, $resolved_card_bg);
+                    if (
+                        function_exists('is_page')
+                        && is_page('about-us')
+                        && $layout_style === 'image_feature'
+                        && function_exists('matrix_get_about_us_links_bar_background')
+                    ) {
+                        $footer_background = matrix_get_about_us_links_bar_background((int) $index, (int) $columns);
+                    }
 
                     if ($is_useful_links_heading && $title !== '' && function_exists('matrix_format_useful_link_title')) {
                         $title = matrix_format_useful_link_title($title);
@@ -140,7 +148,8 @@ $wrapper_padding = function_exists('matrix_get_locations_grid_vertical_padding_c
                             'footer_background' => $footer_background,
                             'card_title_color' => $card_title_color,
                             'card_desc_color' => $card_desc_color,
-                            'allow_title_wrap' => $allow_title_wrap,
+                            'allow_title_wrap' => $allow_title_wrap || (function_exists('is_page') && is_page('about-us')),
+                            'title_offset' => function_exists('is_page') && is_page('about-us') && $layout_style === 'image_feature',
                         ],
                     ]);
                 endforeach; ?>
