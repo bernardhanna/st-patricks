@@ -9,6 +9,11 @@ $phone = trim((string) ($marker['phone'] ?? ''));
 $email = trim((string) ($marker['email'] ?? ''));
 $address = trim((string) ($marker['address'] ?? ''));
 $opening_hours = is_array($marker['opening_hours'] ?? null) ? $marker['opening_hours'] : [];
+$directions_url = trim((string) ($marker['directions_url'] ?? ''));
+
+if ($directions_url === '' && function_exists('matrix_location_marker_directions_url')) {
+    $directions_url = matrix_location_marker_directions_url($marker);
+}
 
 $contact_row_class_names = matrix_get_locations_map_panel_contact_row_class_names();
 $contact_text_class_names = matrix_get_locations_map_panel_contact_text_class_names();
@@ -51,6 +56,22 @@ $contact_text_class_names = matrix_get_locations_map_panel_contact_text_class_na
             <p class="<?php echo esc_attr($contact_text_class_names); ?>">
                 <?php echo esc_html($address); ?>
             </p>
+        </div>
+    <?php } ?>
+
+    <?php if ($directions_url !== '') { ?>
+        <div class="<?php echo esc_attr($contact_row_class_names); ?>">
+            <span class="<?php echo esc_attr(matrix_get_locations_map_panel_icon_wrapper_class_names()); ?>" aria-hidden="true">
+                <?php echo matrix_get_locations_map_address_icon_svg(); ?>
+            </span>
+            <a
+                href="<?php echo esc_url($directions_url); ?>"
+                class="<?php echo esc_attr($contact_text_class_names); ?> underline underline-offset-2"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <?php echo esc_html__('Get directions', 'matrix-starter'); ?>
+            </a>
         </div>
     <?php } ?>
 

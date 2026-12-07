@@ -491,6 +491,7 @@ function matrix_get_location_map_payload(int $post_id): ?array
         'address' => $address,
         'opening_hours' => matrix_normalize_location_opening_hours(get_field('opening_hours', $post_id)),
         'url' => (string) get_permalink($post_id),
+        'directions_url' => matrix_google_maps_directions_url($coords['lat'], $coords['lng']),
     ];
 }
 
@@ -551,4 +552,33 @@ function matrix_format_locations_map_phone_link(string $phone): string
     $tel = preg_replace('/\s+/', '', $phone);
 
     return is_string($tel) ? $tel : $phone;
+}
+
+/**
+ * Google Maps directions URL. Omitting origin lets Maps use the visitor's
+ * current location (mobile) or prompt for a start point (desktop).
+ */
+function matrix_google_maps_directions_url(float $lat, float $lng): string
+{
+    $destination = $lat . ',' . $lng;
+
+    return 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($destination)
+        . '&travelmode=driving';
+}
+
+/**
+ * Build a directions URL from a location marker/payload.
+ *
+ * @param array<string, mixed> $marker
+ */
+function matrix_location_marker_directions_url(array $marker): string
+{
+    $lat = $marker['lat'] ?? null;
+    $lng = $marker['lng'] ?? null;
+
+    if (! is_numeric($lat) || ! is_numeric($lng)) {
+        return '';
+    }
+
+    return matrix_google_maps_directions_url((float) $lat, (float) $lng);
 }

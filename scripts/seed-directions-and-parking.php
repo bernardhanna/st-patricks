@@ -39,8 +39,19 @@ if (! function_exists('matrix_seed_directions_map_link')) {
     }
 }
 
-$spuh_map = 'https://maps.app.goo.gl/VBsyyXzA1aD2YnoH8';
-$lucan_map = 'https://maps.app.goo.gl/pBRGjtom1tRSbfNV9';
+// Google Maps directions URLs omit origin so Maps uses the visitor's location.
+$spuh_map = function_exists('matrix_google_maps_directions_url')
+    ? matrix_google_maps_directions_url(53.3439, -6.2940)
+    : 'https://www.google.com/maps/dir/?api=1&destination=53.3439%2C-6.2940&travelmode=driving';
+$lucan_map = function_exists('matrix_google_maps_directions_url')
+    ? matrix_google_maps_directions_url(53.3579, -6.4489)
+    : 'https://www.google.com/maps/dir/?api=1&destination=53.3579%2C-6.4489&travelmode=driving';
+$cork_map = function_exists('matrix_google_maps_directions_url')
+    ? matrix_google_maps_directions_url(51.8970, -8.3980)
+    : 'https://www.google.com/maps/dir/?api=1&destination=51.8970%2C-8.3980&travelmode=driving';
+$galway_map = function_exists('matrix_google_maps_directions_url')
+    ? matrix_google_maps_directions_url(53.2761, -9.0554)
+    : 'https://www.google.com/maps/dir/?api=1&destination=53.2761%2C-9.0554&travelmode=driving';
 
 $spuh_bus = '<p><strong>Dublin Bus:</strong> Take the G1, G2, 13 or 123 to James\' Street or the C1, C2, C3, C4, G1, 26, 52, or 145 to Heuston Station. From either of these locations, our Dublin 8 campus is a five to 10 minute walk.</p>';
 
@@ -139,7 +150,9 @@ $accordion_items = [
         'content_rows' => [
             matrix_seed_directions_row(
                 'map_pin',
-                '<p><strong>Address:</strong> Dean Clinic Cork, Building 2000, City Gate, Mahon, County Cork, Ireland.</p>'
+                '<p><strong>Address:</strong> Dean Clinic Cork, Building 2000, City Gate, Mahon, County Cork, Ireland.'
+                . matrix_seed_directions_map_link('Get directions', $cork_map)
+                . '</p>'
             ),
             matrix_seed_directions_row(
                 'bus',
@@ -157,7 +170,9 @@ $accordion_items = [
         'content_rows' => [
             matrix_seed_directions_row(
                 'map_pin',
-                '<p><strong>Address:</strong> Dean Clinic Galway, Merchant\'s Square, Merchant\'s Road, Galway City, Ireland.</p>'
+                '<p><strong>Address:</strong> Dean Clinic Galway, Merchant\'s Square, Merchant\'s Road, Galway City, Ireland.'
+                . matrix_seed_directions_map_link('Get directions', $galway_map)
+                . '</p>'
             ),
             matrix_seed_directions_row(
                 'car',
@@ -212,6 +227,11 @@ foreach ($rows as &$row) {
 
     if ($layout === 'hero_with_breadcrumbs') {
         $row['content'] = '<p>' . esc_html($hero_intro) . '</p>';
+        $row['primary_button'] = [
+            'title' => 'Get directions',
+            'url' => $spuh_map,
+            'target' => '_blank',
+        ];
     }
 
     if ($layout === 'content_accordion' && ($row['layout_style'] ?? '') === 'directions_page') {

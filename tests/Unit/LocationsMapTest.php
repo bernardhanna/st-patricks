@@ -21,6 +21,24 @@ test('locations map formats phone links without spaces', function () {
         ->and(matrix_format_locations_map_phone_link(''))->toBe('');
 });
 
+test('google maps directions url omits origin so Maps can use visitor location', function () {
+    $url = matrix_google_maps_directions_url(53.3439, -6.2940);
+
+    expect($url)->toStartWith('https://www.google.com/maps/dir/?api=1&destination=')
+        ->and($url)->toContain('53.3439')
+        ->and($url)->toContain('-6.294')
+        ->and($url)->toContain('travelmode=driving')
+        ->and($url)->not->toContain('origin=');
+});
+
+test('location marker directions url requires coordinates', function () {
+    expect(matrix_location_marker_directions_url(['title' => 'No coords']))->toBe('')
+        ->and(matrix_location_marker_directions_url([
+            'lat' => 53.3439,
+            'lng' => -6.2940,
+        ]))->toBe(matrix_google_maps_directions_url(53.3439, -6.2940));
+});
+
 test('locations map drops invalid coordinates', function () {
     expect(matrix_get_location_coordinates(0))->toBeNull();
 });
