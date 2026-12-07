@@ -143,7 +143,9 @@ test('matrix_resolve_link_accessible_name prefers context over vague titles', fu
 test('matrix_get_theme_path_redirect_map includes deleted page redirects', function () {
     $map = matrix_get_theme_path_redirect_map();
 
-    expect($map)->toHaveKey('advocacy-services')
+    expect($map)->toHaveKey('about-us/our-present-and-future/training-centre')
+        ->and($map['about-us/our-present-and-future/training-centre'])->toBe('/about-us/our-present-and-future/national-centre/')
+        ->and($map)->toHaveKey('advocacy-services')
         ->and($map['advocacy-services'])->toBe('/about-us/advocacy/')
         ->and($map)->toHaveKey('advocacy-services/youth-advocacy')
         ->and($map['advocacy-services/youth-advocacy'])->toBe('/about-us/advocacy/')
