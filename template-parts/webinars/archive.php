@@ -134,11 +134,14 @@ $format_time_label = static function ($raw_time) {
 
                     const distance = event.clientX - this.startX;
 
-                    if (Math.abs(distance) > 3) {
+                    // Ignore tiny mouse jitter so chip clicks still submit filters.
+                    if (Math.abs(distance) > 12) {
                         this.moved = true;
                     }
 
-                    this.$refs.chipScroll.scrollLeft = this.scrollStart - distance;
+                    if (this.moved) {
+                        this.$refs.chipScroll.scrollLeft = this.scrollStart - distance;
+                    }
                 },
                 onChipScrollPointerUp(event) {
                     if (! this.isDragging) {
