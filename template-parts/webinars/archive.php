@@ -114,7 +114,20 @@ $format_time_label = static function ($raw_time) {
                     this.type = slug;
                     this.$refs.typeInput.value = slug;
                     this.$refs.pageInput.value = 1;
-                    this.$refs.form.submit();
+
+                    // Prefer location.assign so filter chips still navigate even if
+                    // native form.submit() is interfered with by pointer/drag handlers.
+                    const url = new URL(this.$refs.form.getAttribute('action') || window.location.href);
+                    url.searchParams.set('webinar_type', slug);
+                    url.searchParams.set('webinar_page', '1');
+                    const searchInput = this.$refs.form.querySelector('[name=\"webinar_search\"]');
+                    const search = searchInput ? String(searchInput.value || '').trim() : '';
+                    if (search !== '') {
+                        url.searchParams.set('webinar_search', search);
+                    } else {
+                        url.searchParams.delete('webinar_search');
+                    }
+                    window.location.assign(url.toString());
                 },
                 onChipScrollPointerDown(event) {
                     if (event.pointerType === 'mouse' && event.button !== 0) {
