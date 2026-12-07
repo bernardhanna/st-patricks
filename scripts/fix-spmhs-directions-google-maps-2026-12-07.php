@@ -39,7 +39,26 @@ $galway = $dir(53.2761, -9.0554);
 
 $out[] = 'SPUH dir: ' . $spuh;
 
-$post_id = (int) (get_page_by_path('directions-and-parking')?->ID ?? 0);
+$post_id = 0;
+foreach ([
+    'service-users-and-visitors/directions-and-parking',
+    'directions-and-parking',
+] as $path) {
+    $found = get_page_by_path($path);
+    if ($found instanceof WP_Post) {
+        $post_id = (int) $found->ID;
+        $out[] = 'Found page via path ' . $path . ' (ID ' . $post_id . ')';
+        break;
+    }
+}
+if ($post_id === 0) {
+    // Staging historically used page 233 for Directions and parking.
+    $maybe = get_post(233);
+    if ($maybe instanceof WP_Post && $maybe->post_type === 'page') {
+        $post_id = 233;
+        $out[] = 'Found page via fallback ID 233';
+    }
+}
 if ($post_id === 0) {
     $out[] = 'ERROR: directions-and-parking page not found';
     echo implode("\n", $out) . "\n";

@@ -10,7 +10,24 @@
 
 require_once __DIR__ . '/lib/page-seed-conventions.php';
 
-$post_id = (int) (get_page_by_path('directions-and-parking')?->ID ?? 0);
+$post_id = 0;
+foreach ([
+    'service-users-and-visitors/directions-and-parking',
+    'directions-and-parking',
+] as $path) {
+    $found = get_page_by_path($path);
+    if ($found instanceof WP_Post) {
+        $post_id = (int) $found->ID;
+        break;
+    }
+}
+
+if ($post_id === 0) {
+    $maybe = get_post(233);
+    if ($maybe instanceof WP_Post && $maybe->post_type === 'page') {
+        $post_id = 233;
+    }
+}
 
 if ($post_id === 0) {
     if (class_exists('WP_CLI')) {
