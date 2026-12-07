@@ -1,6 +1,15 @@
 <?php
 
+require_once dirname(__DIR__, 2) . '/inc/sentence-case-functions.php';
 require_once dirname(__DIR__, 2) . '/inc/mega-menu-render.php';
+
+test('mega menu labels use sentence case and keep service proper nouns', function () {
+    expect(matrix_format_nav_mega_menu_label('Inpatient Care'))->toBe('Inpatient care')
+        ->and(matrix_format_nav_mega_menu_label('Outpatient Care - Dean Clinics'))->toBe('Outpatient care - Dean Clinics')
+        ->and(matrix_format_nav_mega_menu_label("St Patrick's at Home"))->toBe("St Patrick's at Home")
+        ->and(matrix_format_nav_mega_menu_label('Day Programmes'))->toBe('Day programmes')
+        ->and(matrix_format_nav_mega_menu_label('Refer an Adult for Inpatient Care'))->toBe('Refer an adult for inpatient care');
+});
 
 test('mega menu shell sits below the site header so it does not cover the logo', function () {
     $classes = matrix_get_nav_mega_menu_shell_classes();

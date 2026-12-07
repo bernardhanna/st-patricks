@@ -1,5 +1,22 @@
 <?php
 
+if (! function_exists('matrix_format_nav_mega_menu_label')) {
+    /**
+     * Presentation-layer sentence case for mega-menu labels (keeps service proper nouns).
+     */
+    function matrix_format_nav_mega_menu_label(string $label): string
+    {
+        $label = trim($label);
+        if ($label === '') {
+            return '';
+        }
+
+        return function_exists('matrix_format_sentence_case')
+            ? matrix_format_sentence_case($label)
+            : $label;
+    }
+}
+
 if (! function_exists('matrix_get_nav_mega_menu_shell_classes')) {
     function matrix_get_nav_mega_menu_shell_classes(): string
     {
@@ -223,6 +240,7 @@ if (! function_exists('matrix_render_nav_mega_menu')) {
 
         $nav_settings = get_field('navigation_settings_start', 'option') ?: [];
         $portal_cta = $nav_settings['dropdown_cta_button'] ?? null;
+        $item_label = matrix_format_nav_mega_menu_label((string) $item->label);
         $section_id = sanitize_title((string) $item->label) . '-mega-menu-' . $index;
         $min_height = (string) ($config['min_height'] ?? 'min-h-[360px]');
         $show_portal_cta = (bool) ($config['show_portal_cta'] ?? false);
@@ -233,21 +251,21 @@ if (! function_exists('matrix_render_nav_mega_menu')) {
             style="top: var(--site-header-height, 8.5rem);"
             <?php matrix_render_nav_mega_menu_shell_attrs($index); ?>
             role="region"
-            aria-label="<?php echo esc_attr($item->label); ?> submenu"
+            aria-label="<?php echo esc_attr($item_label); ?> submenu"
         >
             <div class="relative w-full pointer-events-auto">
                 <div
                     id="<?php echo esc_attr($section_id); ?>"
                     class="relative w-full overflow-visible bg-[#F1F8F9] shadow-lg"
                     role="navigation"
-                    aria-label="<?php echo esc_attr($item->label); ?> menu"
+                    aria-label="<?php echo esc_attr($item_label); ?> menu"
                 >
                     <?php matrix_render_nav_mega_menu_decorative_symbol(); ?>
 
                     <div class="relative mx-auto flex w-full max-w-container items-start justify-start gap-16 px-6 py-16 max-xl:px-10 max-lg:px-8 lg:px-5 <?php echo esc_attr($min_height); ?>">
                         <?php
                         get_template_part('template-parts/header/navbar/mega-menu-header', null, [
-                            'title' => $item->label,
+                            'title' => $item_label,
                             'show_portal_cta' => $show_portal_cta,
                             'portal_cta' => $portal_cta,
                         ]);
@@ -261,13 +279,14 @@ if (! function_exists('matrix_render_nav_mega_menu')) {
                             <div class="relative z-[1] flex flex-1 items-start gap-16">
                                 <ul class="flex flex-col gap-4" role="list">
                                     <?php foreach ($column_one as $child) : ?>
+                                        <?php $child_label = matrix_format_nav_mega_menu_label((string) $child->label); ?>
                                         <li>
                                             <a
                                                 href="<?php echo esc_url($child->url); ?>"
                                                 class="<?php echo esc_attr(matrix_get_nav_mega_menu_link_class_names(! empty($child->active))); ?>"
                                                 <?php echo function_exists('matrix_html_target_attrs') ? matrix_html_target_attrs((string) ($child->target ?? '')) : ''; ?>
                                             >
-                                                <?php echo esc_html($child->label); ?>
+                                                <?php echo esc_html($child_label); ?>
                                                 <?php echo matrix_new_tab_announcement_html((string) ($child->target ?? '')); ?>
                                             </a>
                                         </li>
@@ -278,13 +297,14 @@ if (! function_exists('matrix_render_nav_mega_menu')) {
 
                                 <ul class="flex flex-col gap-4" role="list">
                                     <?php foreach ($column_two as $child) : ?>
+                                        <?php $child_label = matrix_format_nav_mega_menu_label((string) $child->label); ?>
                                         <li>
                                             <a
                                                 href="<?php echo esc_url($child->url); ?>"
                                                 class="<?php echo esc_attr(matrix_get_nav_mega_menu_link_class_names(! empty($child->active))); ?>"
                                                 <?php echo function_exists('matrix_html_target_attrs') ? matrix_html_target_attrs((string) ($child->target ?? '')) : ''; ?>
                                             >
-                                                <?php echo esc_html($child->label); ?>
+                                                <?php echo esc_html($child_label); ?>
                                                 <?php echo matrix_new_tab_announcement_html((string) ($child->target ?? '')); ?>
                                             </a>
                                         </li>
@@ -294,13 +314,14 @@ if (! function_exists('matrix_render_nav_mega_menu')) {
                         <?php else : ?>
                             <ul class="relative z-[1] flex flex-col gap-4" role="list">
                                 <?php foreach ($item_children as $child) : ?>
+                                    <?php $child_label = matrix_format_nav_mega_menu_label((string) $child->label); ?>
                                     <li>
                                         <a
                                             href="<?php echo esc_url($child->url); ?>"
                                             class="<?php echo esc_attr(matrix_get_nav_mega_menu_link_class_names(! empty($child->active))); ?>"
                                             <?php echo function_exists('matrix_html_target_attrs') ? matrix_html_target_attrs((string) ($child->target ?? '')) : ''; ?>
                                         >
-                                            <?php echo esc_html($child->label); ?>
+                                            <?php echo esc_html($child_label); ?>
                                             <?php echo matrix_new_tab_announcement_html((string) ($child->target ?? '')); ?>
                                         </a>
                                     </li>
