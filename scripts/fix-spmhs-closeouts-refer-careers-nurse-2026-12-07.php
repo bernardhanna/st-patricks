@@ -387,7 +387,7 @@ if (! $careers) {
                 }
             }
 
-            if ($layout === 'careers_archive' && ! $inserted_explore) {
+            if (in_array($layout, ['careers_archive', 'careers'], true) && ! $inserted_explore) {
                 $new[] = [
                     'acf_fc_layout' => 'content',
                     'heading' => 'Explore careers',
@@ -400,7 +400,7 @@ if (! $careers) {
                 $out[] = 'OK — inserted Explore careers section before vacancies';
             }
 
-            if ($layout === 'careers_archive') {
+            if (in_array($layout, ['careers_archive', 'careers'], true)) {
                 $row['heading'] = 'Current vacancies';
             }
 
