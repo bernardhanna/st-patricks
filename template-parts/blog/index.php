@@ -152,7 +152,7 @@ $blog_filter_archive = [
     ],
 ];
 ?>
-<main id="main-content" class="mt-[0rem] w-full site-main">
+<main id="main-content" class="spmhs-news-index mt-[0rem] w-full site-main">
 <div class="mt-[0rem] w-full">
     <section
         class="relative flex flex-col overflow-hidden"
@@ -168,7 +168,7 @@ $blog_filter_archive = [
             ?>
         <?php } ?>
 
-        <div class="mx-auto flex w-full max-w-[1280px] flex-col items-center">
+        <div class="mx-auto flex w-full max-w-[1203px] flex-col items-center">
             <div class="<?php echo esc_attr(matrix_get_hero_with_breadcrumbs_image_split_grid_class_names()); ?>">
                 <div class="<?php echo esc_attr(matrix_get_hero_with_breadcrumbs_image_split_image_column_class_names()); ?>" style="border-color: <?php echo esc_attr($section_background_color); ?>;">
                     <?php if ($hero_image_id > 0) { ?>

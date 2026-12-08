@@ -267,14 +267,14 @@ footer a:not(.btn):not(.w-8):focus-visible {
   }
 
   .is-not-woo .wp_editor .entry-content a {
-    @apply underline text-primary-dark hover:no-underline;
+    @apply underline text-primary-dark hover:text-[#2B7EAE];
   }
 
   .entry-content a:not(.btn),
   .editor-body-content a:not(.btn),
   .blog-single-content a:not(.btn),
   .wp_editor a:not(.btn) {
-    @apply underline text-primary-dark hover:no-underline;
+    @apply underline text-primary-dark hover:text-[#2B7EAE];
   }
 
   /* Blockquote */
@@ -1200,7 +1200,7 @@ footer a:not(.btn):not(.w-8):focus-visible {
 .is-not-woo .wp-singular .entry-content a:hover,
 .is-not-woo .wp-singular .editor-body-content a:hover,
 .is-not-woo .wp-singular .blog-single-content a:hover {
- @apply no-underline;
+ @apply text-[#2B7EAE];
 }
 
 .is-not-woo .wp_editor.editor-body-content :is(p, li),
@@ -1228,7 +1228,7 @@ footer a:not(.btn):not(.w-8):focus-visible {
 .is-not-woo .wp_editor.blog-single-content a,
 .editor-body-content a,
 .blog-single-content a {
-  @apply font-medium text-[18px] text-[#024B79] underline hover:no-underline;
+  @apply font-medium text-[18px] text-[#024B79] underline hover:text-[#2B7EAE];
 }
 
 .is-not-woo .wp_editor.editor-body-content :is(strong, b),
@@ -1253,7 +1253,7 @@ footer a:not(.btn):not(.w-8):focus-visible {
 [data-content-scheme="inverse"] .editor-body-content a:not(.btn),
 [data-content-scheme="inverse"] .wp_editor.editor-body-content a:not(.btn),
 [data-content-scheme="inverse"] .wp-singular .editor-body-content a:not(.btn) {
-  @apply text-white underline hover:no-underline;
+  @apply text-white underline hover:text-[#DCEFF4];
 }
 
 /* Image Styling */
@@ -1442,7 +1442,7 @@ blockquote.right {
 }
 
 [data-content-cta-scheme='inverse'] .wp_editor a {
-  @apply text-white underline hover:no-underline;
+  @apply text-white underline hover:text-[#DCEFF4];
 }
 
 /* Mobile homepage: section titles 24px, card titles 20px. Desktop (1100px) stays as designed. */
@@ -1681,6 +1681,18 @@ body.home .spmhs-newsletter-title {
   object-position: center 20%;
 }
 
+.spmhs-research-card-image {
+  object-position: center 20%;
+}
+
+.spmhs-recovery-intro p {
+  margin-bottom: 1rem;
+}
+
+.spmhs-recovery-intro p:last-child {
+  margin-bottom: 0;
+}
+
 @media (max-width: 767px) {
   .max-md\:order-4 {
     order: 4;
@@ -1728,6 +1740,7 @@ body.home .spmhs-newsletter-title {
   .max-w-container,
   .max-w-container_md,
   .max-w-\[1280px\],
+  .max-w-\[1203px\],
   .max-w-\[1018px\],
   .max-w-\[1300px\],
   .max-w-7xl,
@@ -1748,7 +1761,21 @@ body.home .spmhs-newsletter-title {
   .hero-with-breadcrumbs-copy,
   .hero-with-breadcrumbs-title,
   .register-intro-hero {
-    padding-left: 20px;
+    padding-left: 0;
+  }
+
+  nav.max-w-\[1203px\] {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .spmhs-news-index .hero-with-breadcrumbs-copy {
+    padding-left: 0;
+  }
+
+  .spmhs-main-nav {
+    padding-left: 0;
+    padding-right: 0;
   }
 }
 

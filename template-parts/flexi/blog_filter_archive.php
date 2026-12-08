@@ -3,7 +3,7 @@
 $defaults = matrix_get_blog_filter_archive_defaults();
 
 $section_id = 'blog-filter-archive-' . (function_exists('wp_generate_uuid4') ? wp_generate_uuid4() : uniqid());
-$heading = trim((string) get_sub_field('heading')) ?: $defaults['heading'];
+$heading = trim((string) get_sub_field('heading'));
 $heading_tag = (string) get_sub_field('heading_tag');
 $filter_label = trim((string) get_sub_field('filter_label')) ?: $defaults['filter_label'];
 $search_placeholder = trim((string) get_sub_field('search_placeholder')) ?: $defaults['search_placeholder'];
@@ -35,13 +35,16 @@ if ($posts_per_page < 1) {
 }
 
 $padding_settings = get_sub_field('padding_settings');
+$vertical_padding = get_sub_field('vertical_padding');
+$padding_is_default = ! is_string($vertical_padding) || trim($vertical_padding) === '' || trim($vertical_padding) === 'default';
+$default_padding_classes = ($heading === '' && $padding_is_default) ? 'pt-0 pb-5' : 'pt-5 pb-5';
 $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classes')
     ? matrix_flexi_resolve_vertical_padding_classes(
-        get_sub_field('vertical_padding'),
+        $vertical_padding,
         is_array($padding_settings) ? $padding_settings : [],
-        'pt-5 pb-5'
+        $default_padding_classes
     )
-    : 'pt-5 pb-5';
+    : $default_padding_classes;
 $wrapper_classes = array_merge(
     ['flex', 'w-full', 'max-w-[1018px]', 'flex-col', 'items-center', 'mx-auto', 'max-xl:px-5'],
     preg_split('/\s+/', $padding_classes, -1, PREG_SPLIT_NO_EMPTY) ?: []
@@ -89,6 +92,18 @@ if ($state['category'] !== 'all' && ! isset($slug_to_id_map[$state['category']])
     $state['category'] = 'all';
 }
 
+$requested_category = function_exists('matrix_blog_filter_archive_sanitize_slug')
+    ? matrix_blog_filter_archive_sanitize_slug((string) ($_GET['blog_category'] ?? ''))
+    : '';
+if (
+    $requested_category === ''
+    && function_exists('is_page')
+    && is_page('press-releases')
+    && isset($slug_to_id_map['press-releases'])
+) {
+    $state['category'] = 'press-releases';
+}
+
 $query = new WP_Query(matrix_build_blog_filter_archive_query_args($state, $slug_to_id_map));
 $current_page_id = get_queried_object_id();
 $base_url = $current_page_id ? get_permalink($current_page_id) : '';
@@ -102,6 +117,7 @@ $blog_filter_archive = [
     'data_block' => str_replace('_', '-', get_row_layout()) . '-' . get_row_index(),
     'heading_tag' => $heading_tag,
     'heading' => $heading,
+    'show_heading' => $heading !== '',
     'filter_label' => $filter_label,
     'search_placeholder' => $search_placeholder,
     'search_button_label' => $search_button_label,
@@ -130,6 +146,7 @@ $blog_filter_archive = [
         'card_meta' => $card_meta_color,
         'card_excerpt' => $card_excerpt_color,
     ],
+    'search_position' => (function_exists('is_page') && is_page('press-releases')) ? 'right' : '',
     'section_classes' => 'relative flex overflow-hidden',
     'section_style' => 'background-color: ' . $background_color . ';',
     'wrapper_classes' => implode(' ', array_unique($wrapper_classes)),

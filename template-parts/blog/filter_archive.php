@@ -37,6 +37,7 @@ if (! in_array($heading_tag, ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'span', 'p'], 
 $show_heading = array_key_exists('show_heading', $blog_filter_archive)
     ? (bool) $blog_filter_archive['show_heading']
     : true;
+$search_on_right = ($blog_filter_archive['search_position'] ?? '') === 'right';
 
 if ($heading === '' && $show_heading) {
     $heading = $default_heading;
@@ -230,7 +231,7 @@ $has_posts = $query instanceof WP_Query && $query->have_posts();
                 <div class="mt-6 h-[4px] w-10 bg-[#6FC9C0]" aria-hidden="true"></div>
             <?php } ?>
 
-            <div class="<?php echo esc_attr($show_heading && $heading !== '' ? 'mt-8 ' : ''); ?>flex flex-col gap-6">
+            <div class="<?php echo esc_attr($show_heading && $heading !== '' ? 'mt-8 ' : ''); ?>flex flex-col gap-6<?php echo $search_on_right ? ' lg:flex-row lg:items-center lg:justify-between' : ''; ?>">
                 <div class="flex min-w-0 flex-col gap-2 lg:flex-1 lg:flex-row lg:items-center lg:gap-6">
                     <p
                         class="shrink-0 font-primary text-[16px] font-medium leading-[28px]"
@@ -310,7 +311,7 @@ $has_posts = $query instanceof WP_Query && $query->have_posts();
                     x-ref="form"
                     method="get"
                     action="<?php echo esc_url($base_url); ?>"
-                    class="flex w-full max-w-[384px] max-lg:order-first max-lg:max-w-none items-center gap-2"
+                    class="flex w-full max-w-[384px] max-lg:order-first max-lg:max-w-none items-center gap-2<?php echo $search_on_right ? ' ml-auto shrink-0' : ''; ?>"
                     @submit="$refs.pageInput.value = 1"
                 >
                     <input type="hidden" name="blog_category" x-ref="categoryInput" :value="category" />

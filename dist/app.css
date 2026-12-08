@@ -986,7 +986,8 @@ input:where([type='file']):focus {
   text-decoration-line: underline;
 }
 .is-not-woo .wp_editor .entry-content a:hover {
-  text-decoration-line: none;
+  --tw-text-opacity: 1;
+  color: rgb(43 126 174 / var(--tw-text-opacity, 1));
 }
 .entry-content a:not(.btn),
   .editor-body-content a:not(.btn),
@@ -1000,7 +1001,8 @@ input:where([type='file']):focus {
   .editor-body-content a:not(.btn):hover,
   .blog-single-content a:not(.btn):hover,
   .wp_editor a:not(.btn):hover {
-  text-decoration-line: none;
+  --tw-text-opacity: 1;
+  color: rgb(43 126 174 / var(--tw-text-opacity, 1));
 }
 /* Blockquote */
 .is-not-woo .wp_editor .entry-content blockquote {
@@ -46867,7 +46869,8 @@ footer a:not(.btn):not(.checkbox-wrapper):focus-visible {
 .is-not-woo .wp-singular .entry-content a:hover,
 .is-not-woo .wp-singular .editor-body-content a:hover,
 .is-not-woo .wp-singular .blog-single-content a:hover {
-  text-decoration-line: none;
+  --tw-text-opacity: 1;
+  color: rgb(43 126 174 / var(--tw-text-opacity, 1));
 }
 .is-not-woo .wp_editor.editor-body-content :is(p, li),
 .is-not-woo .wp_editor.blog-single-content :is(p, li),
@@ -46902,7 +46905,8 @@ footer a:not(.btn):not(.checkbox-wrapper):focus-visible {
 .is-not-woo .wp_editor.blog-single-content a:hover,
 .editor-body-content a:hover,
 .blog-single-content a:hover {
-  text-decoration-line: none;
+  --tw-text-opacity: 1;
+  color: rgb(43 126 174 / var(--tw-text-opacity, 1));
 }
 .is-not-woo .wp_editor.editor-body-content :is(strong, b),
 .is-not-woo .wp_editor.blog-single-content :is(strong, b),
@@ -46935,7 +46939,8 @@ footer a:not(.btn):not(.checkbox-wrapper):focus-visible {
 [data-content-scheme="inverse"] .editor-body-content a:not(.btn):hover,
 [data-content-scheme="inverse"] .wp_editor.editor-body-content a:not(.btn):hover,
 [data-content-scheme="inverse"] .wp-singular .editor-body-content a:not(.btn):hover {
-  text-decoration-line: none;
+  --tw-text-opacity: 1;
+  color: rgb(220 239 244 / var(--tw-text-opacity, 1));
 }
 
 /* Image Styling */
@@ -47180,7 +47185,8 @@ blockquote.right {
   text-decoration-line: underline;
 }
 [data-content-cta-scheme='inverse'] .wp_editor a:hover {
-  text-decoration-line: none;
+  --tw-text-opacity: 1;
+  color: rgb(220 239 244 / var(--tw-text-opacity, 1));
 }
 
 .leading-\[1\.4\] {
@@ -47514,6 +47520,18 @@ body.home .spmhs-newsletter-title {
   object-position: center 20%;
 }
 
+.spmhs-research-card-image {
+  object-position: center 20%;
+}
+
+.spmhs-recovery-intro p {
+  margin-bottom: 1rem;
+}
+
+.spmhs-recovery-intro p:last-child {
+  margin-bottom: 0;
+}
+
 @media (max-width: 767px) {
   .max-md\:order-4 {
     order: 4;
@@ -47573,6 +47591,7 @@ body.home .spmhs-newsletter-title {
   .max-w-container,
   .max-w-container_md,
   .max-w-\[1280px\],
+  .max-w-\[1203px\],
   .max-w-\[1018px\],
   .max-w-\[1300px\],
   .max-w-7xl,
@@ -47593,7 +47612,21 @@ body.home .spmhs-newsletter-title {
   .hero-with-breadcrumbs-copy,
   .hero-with-breadcrumbs-title,
   .register-intro-hero {
-    padding-left: 20px;
+    padding-left: 0;
+  }
+
+  nav.max-w-\[1203px\] {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .spmhs-news-index .hero-with-breadcrumbs-copy {
+    padding-left: 0;
+  }
+
+  .spmhs-main-nav {
+    padding-left: 0;
+    padding-right: 0;
   }
 }
 
