@@ -187,7 +187,7 @@
         padding-right: max(0px, calc((100cqw - 1600px) / 2));
     }
     #<?php echo esc_attr($section_id); ?> .spmhs-hero__panel {
-        padding-left: 20px;
+        padding-left: 0;
     }
 }
 @media (max-width: 1100px) {

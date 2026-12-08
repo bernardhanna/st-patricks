@@ -89,7 +89,7 @@ $gradient_clear = $gradient_vars['gradient_clear'];
             ?>
         <?php } ?>
 
-        <div class="mx-auto flex w-full max-w-[1280px] flex-col items-center">
+        <div class="mx-auto flex w-full max-w-[1203px] flex-col items-center">
             <div class="<?php echo esc_attr(matrix_get_hero_with_breadcrumbs_image_split_grid_class_names()); ?>">
                 <div class="<?php echo esc_attr(matrix_get_hero_with_breadcrumbs_image_split_image_column_class_names()); ?>" style="border-color: <?php echo esc_attr($section_background_color); ?>;">
                     <?php if ($hero_image_id > 0) { ?>
@@ -113,7 +113,7 @@ $gradient_clear = $gradient_vars['gradient_clear'];
                     ?>
                 </div>
 
-                <div class="<?php echo esc_attr(matrix_get_hero_with_breadcrumbs_image_split_column_class_names()); ?>">
+                <div class="<?php echo esc_attr(matrix_get_hero_with_breadcrumbs_image_split_column_class_names() . ' lg:px-5'); ?>">
                     <div class="<?php echo esc_attr(matrix_get_hero_with_breadcrumbs_image_split_text_group_class_names()); ?>">
                         <<?php echo esc_attr($hero_tag); ?>
                             class="<?php echo esc_attr(matrix_get_hero_with_breadcrumbs_image_split_heading_class_names()); ?>"
