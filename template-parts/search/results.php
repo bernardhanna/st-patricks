@@ -43,7 +43,8 @@ $total_pages = max(1, (int) ($pagination['total'] ?? 1));
     <section class="overflow-x-clip bg-white">
         <div class="mx-auto flex w-full min-w-0 max-w-[1018px] flex-col gap-8 px-5 py-12 xl:px-0 xl:py-[100px]">
             <form
-                action="<?php echo esc_url($base_url); ?>"
+                id="search-results-filters"
+                action="<?php echo esc_url($base_url . '#search-results-filters'); ?>"
                 method="get"
                 class="flex w-full min-w-0 flex-col gap-8"
                 data-matrix-search-results-form
@@ -179,7 +180,7 @@ $total_pages = max(1, (int) ($pagination['total'] ?? 1));
                         'aria_label' => 'Search results pagination',
                         'variant' => 'pill',
                         'build_page_url' => static function (int $page) use ($base_url, $state): string {
-                            return matrix_build_search_results_page_url($base_url, $state, $page);
+                            return matrix_build_search_results_page_url($base_url, $state, $page) . '#search-results-filters';
                         },
                     ],
                 ]);
@@ -214,6 +215,19 @@ $total_pages = max(1, (int) ($pagination['total'] ?? 1));
             return;
         }
 
+        function goToSearchFilters() {
+            var action = form.getAttribute('action') || window.location.href;
+            var url = new URL(action, window.location.origin);
+            url.search = new URLSearchParams(new FormData(form)).toString();
+            url.hash = 'search-results-filters';
+            window.location.assign(url.toString());
+        }
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            goToSearchFilters();
+        });
+
         form.querySelectorAll('[data-matrix-search-results-filter]').forEach(function (control) {
             control.addEventListener('change', function () {
                 var paged = form.querySelector('[data-matrix-search-results-paged]');
@@ -222,7 +236,7 @@ $total_pages = max(1, (int) ($pagination['total'] ?? 1));
                     paged.value = '1';
                 }
 
-                HTMLFormElement.prototype.submit.call(form);
+                goToSearchFilters();
             });
         });
     })();

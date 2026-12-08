@@ -97,6 +97,17 @@ $chip_group_classes = matrix_get_blog_filter_archive_horizontal_scroll_inner_cla
 $grid_classes = matrix_get_filter_archive_card_grid_class_names() . ' max-lg:gap-4';
 $search_input_id = 'blog-filter-archive-search-' . wp_rand(1000, 999999);
 $has_posts = $query instanceof WP_Query && $query->have_posts();
+$filter_anchor = 'blog-archive-filters';
+$with_filter_anchor = static function ($url) use ($filter_anchor) {
+    $url = (string) $url;
+    $hash = '#' . $filter_anchor;
+
+    if (str_contains($url, $hash)) {
+        return $url;
+    }
+
+    return $url . $hash;
+};
 ?>
 
 <section
@@ -123,11 +134,19 @@ $has_posts = $query instanceof WP_Query && $query->have_posts();
                 moved: false,
                 canScrollLeft: false,
                 canScrollRight: false,
+                goToFilters() {
+                    const form = this.$refs.form;
+                    const action = form.getAttribute('action') || window.location.href;
+                    const url = new URL(action, window.location.origin);
+                    url.search = new URLSearchParams(new FormData(form)).toString();
+                    url.hash = 'blog-archive-filters';
+                    window.location.assign(url.toString());
+                },
                 submitCategory(slug) {
                     this.category = slug;
                     this.$refs.categoryInput.value = slug;
                     this.$refs.pageInput.value = 1;
-                    this.$refs.form.submit();
+                    this.goToFilters();
                 },
                 updateChipScrollEdges() {
                     const el = this.$refs.chipScroll;
@@ -218,6 +237,7 @@ $has_posts = $query instanceof WP_Query && $query->have_posts();
                     }
                 }
             })"
+            id="blog-archive-filters"
             class="w-full"
         >
             <?php if ($show_heading && $heading !== '') { ?>
@@ -310,9 +330,9 @@ $has_posts = $query instanceof WP_Query && $query->have_posts();
                 <form
                     x-ref="form"
                     method="get"
-                    action="<?php echo esc_url($base_url); ?>"
+                    action="<?php echo esc_url($with_filter_anchor($base_url)); ?>"
                     class="flex w-full max-w-[384px] max-lg:order-first max-lg:max-w-none items-center gap-2<?php echo $search_on_right ? ' ml-auto shrink-0' : ''; ?>"
-                    @submit="$refs.pageInput.value = 1"
+                    @submit.prevent="$refs.pageInput.value = 1; goToFilters()"
                 >
                     <input type="hidden" name="blog_category" x-ref="categoryInput" :value="category" />
                     <input type="hidden" name="blog_page" x-ref="pageInput" value="<?php echo esc_attr((string) $current_page); ?>" />
@@ -323,6 +343,7 @@ $has_posts = $query instanceof WP_Query && $query->have_posts();
                         </label>
                         <input
                             id="<?php echo esc_attr($search_input_id); ?>"
+                            x-ref="searchInput"
                             type="search"
                             name="blog_search"
                             value="<?php echo esc_attr((string) $state['search']); ?>"
@@ -346,137 +367,13 @@ $has_posts = $query instanceof WP_Query && $query->have_posts();
                 </form>
             </div>
 
-            <?php if ($has_posts) { ?>
-                <div class="<?php echo esc_attr($grid_classes); ?>">
-                    <?php while ($query->have_posts()) { ?>
-                        <?php
-                        $query->the_post();
-                        $post_id = get_the_ID();
-                        $title = get_the_title($post_id);
-                        $card_link = matrix_get_blog_post_link_target($post_id, 'archive');
-                        $thumbnail_id = get_post_thumbnail_id($post_id);
-                        $categories = get_the_category($post_id);
-                        $primary_category = ($categories && $categories[0] instanceof WP_Term) ? $categories[0] : null;
-                        $primary_category_name = $primary_category ? $primary_category->name : '';
-                        $excerpt = function_exists('matrix_get_clean_post_excerpt')
-                            ? matrix_get_clean_post_excerpt($post_id, 24)
-                            : wp_trim_words(wp_strip_all_tags((string) get_post_field('post_content', $post_id)), 24, '...');
-
-                        $thumbnail_alt = '';
-                        if ($thumbnail_id > 0) {
-                            $thumbnail_alt = trim((string) get_post_meta($thumbnail_id, '_wp_attachment_image_alt', true));
-                        }
-
-                        if ($thumbnail_alt === '' || (function_exists('matrix_alt_unless_same_as') && matrix_alt_unless_same_as($thumbnail_alt, $title) === '')) {
-                            $thumbnail_alt = '';
-                        }
-                        ?>
-                        <article
-                            class="group flex h-full flex-col overflow-hidden rounded-[8px] max-lg:rounded transition-[filter] duration-200 hover:brightness-[0.98]"
-                            style="background-color: <?php echo esc_attr($colors['card_background']); ?>;"
-                        >
-                            <a
-                                href="<?php echo esc_url($card_link['url']); ?>"
-                                <?php if ($card_link['target'] === '_blank') { ?>
-                                    target="_blank"
-                                    rel="<?php echo esc_attr($card_link['rel']); ?>"
-                                <?php } ?>
-                                class="block overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
-                                aria-label="<?php echo esc_attr($title . ($card_link['target'] === '_blank' ? ' (opens in a new tab)' : '')); ?>"
-                            >
-                                <?php if ($thumbnail_id > 0) { ?>
-                                    <?php
-                                    echo wp_get_attachment_image($thumbnail_id, 'large', false, [
-                                        'class' => 'h-[240px] w-full object-cover',
-                                        'alt' => '',
-                                    ]);
-                                    ?>
-                                <?php } else { ?>
-                                    <div class="flex h-[240px] w-full items-center justify-center bg-[#E7EEF0] px-6 text-center font-primary text-[14px] font-medium leading-[20px] text-[#08284B]">
-                                        <?php echo esc_html($title); ?>
-                                    </div>
-                                <?php } ?>
-                            </a>
-
-                            <div class="flex flex-col flex-1 max-md:gap-[10px] p-5 max-md:p-3 lg:p-6">
-                                <?php if ($primary_category_name !== '') { ?>
-                                    <?php
-                                    $category_badge_colors = matrix_get_blog_post_category_badge_colors(
-                                        $primary_category_name,
-                                        $primary_category ? $primary_category->slug : ''
-                                    );
-                                    ?>
-                                    <div class="mb-4 max-md:mb-0">
-                                        <span
-                                            class="inline-flex h-[30px] w-fit items-center justify-center rounded-full px-4 font-primary text-[14px] font-medium leading-[24px]"
-                                            style="background-color: <?php echo esc_attr($category_badge_colors['background']); ?>; color: <?php echo esc_attr($category_badge_colors['text']); ?>;"
-                                        >
-                                            <?php echo esc_html($primary_category_name); ?>
-                                        </span>
-                                    </div>
-                                <?php } ?>
-
-                                <h3 class="<?php echo esc_attr(matrix_get_filter_archive_card_title_class_names()); ?>">
-                                    <a
-                                        href="<?php echo esc_url($card_link['url']); ?>"
-                                        <?php if ($card_link['target'] === '_blank') { ?>
-                                            target="_blank"
-                                            rel="<?php echo esc_attr($card_link['rel']); ?>"
-                                        <?php } ?>
-                                        class="about-links-card-title transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
-                                        style="--about-links-card-title: <?php echo esc_attr($colors['card_title']); ?>;"
-                                    >
-                                        <?php echo esc_html($title); ?>
-                                        <?php if ($card_link['target'] === '_blank') { ?>
-                                            <span class="sr-only"> (opens in a new tab)</span>
-                                        <?php } ?>
-                                    </a>
-                                </h3>
-
-                                <p
-                                    class="<?php echo esc_attr(matrix_get_filter_archive_card_date_class_names() . ' max-md:mt-0'); ?>"
-                                    style="color: <?php echo esc_attr($colors['card_meta']); ?>;"
-                                >
-                                    <time datetime="<?php echo esc_attr(get_the_date('c', $post_id)); ?>">
-                                        <?php echo esc_html(matrix_format_blog_post_date($post_id)); ?>
-                                    </time>
-                                </p>
-
-                                <?php if ($excerpt !== '') { ?>
-                                    <p
-                                        class="<?php echo esc_attr(matrix_get_filter_archive_card_excerpt_class_names() . ' max-md:mt-0'); ?>"
-                                        style="color: <?php echo esc_attr($colors['card_excerpt']); ?>;"
-                                    >
-                                        <?php echo esc_html($excerpt); ?>
-                                    </p>
-                                <?php } ?>
-                            </div>
-                        </article>
-                    <?php } ?>
-                    <?php wp_reset_postdata(); ?>
-                </div>
-            <?php } else { ?>
-                <p
-                    class="mt-8 font-primary text-[16px] leading-[28px] lg:mt-10"
-                    style="color: <?php echo esc_attr($colors['card_excerpt']); ?>;"
-                >
-                    <?php echo esc_html($empty_state_message); ?>
-                </p>
-            <?php } ?>
-
-            <?php
-            get_template_part('template-parts/partials/archive-pagination', null, [
-                'archive_pagination' => [
-                    'current_page' => $current_page,
-                    'total_pages' => $total_pages,
-                    'aria_label' => 'Archive pagination',
-                    'colors' => $colors,
-                    'build_page_url' => static function (int $page) use ($base_url, $state): string {
-                        return matrix_build_blog_filter_archive_page_url($base_url, $state, $page);
-                    },
-                ],
-            ]);
-            ?>
+            <div x-ref="results" class="w-full">
+                <?php
+                get_template_part('template-parts/blog/filter-archive-results', null, [
+                    'blog_filter_archive' => $blog_filter_archive,
+                ]);
+                ?>
+            </div>
         </div>
     </div>
 </section>

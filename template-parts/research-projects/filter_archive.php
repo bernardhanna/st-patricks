@@ -87,6 +87,17 @@ $search_input_id = 'research-project-archive-search-' . wp_rand(1000, 999999);
 $researcher_select_id = 'research-project-archive-researcher-' . wp_rand(1000, 999999);
 $has_posts = $query instanceof WP_Query && $query->have_posts();
 $show_category_chips = ! $lock_category && count($chips) > 1;
+$filter_anchor = 'research-archive-filters';
+$with_filter_anchor = static function ($url) use ($filter_anchor) {
+    $url = (string) $url;
+    $hash = '#' . $filter_anchor;
+
+    if (str_contains($url, $hash)) {
+        return $url;
+    }
+
+    return $url . $hash;
+};
 $archive_root_url = untrailingslashit(matrix_resolve_research_project_archive_base_url());
 $uses_path_category_urls = matrix_is_research_project_main_archive_url($base_url);
 ?>
@@ -154,7 +165,9 @@ $uses_path_category_urls = matrix_is_research_project_main_archive_url($base_url
                     return query !== '' ? `${this.formAction}/?${query}` : `${this.formAction}/`;
                 },
                 redirectWithFilters(page = 1) {
-                    window.location.href = this.buildUrl(page);
+                    const url = this.buildUrl(page);
+                    const hash = '#research-archive-filters';
+                    window.location.href = url.includes(hash) ? url : url + hash;
                 },
                 submitCategory(slug) {
                     this.category = slug;
@@ -165,6 +178,7 @@ $uses_path_category_urls = matrix_is_research_project_main_archive_url($base_url
                     this.redirectWithFilters(1);
                 }
             }"
+            id="research-archive-filters"
             class="w-full"
         >
             <?php if ($show_heading && $heading !== '') { ?>
@@ -405,8 +419,8 @@ $uses_path_category_urls = matrix_is_research_project_main_archive_url($base_url
                     'total_pages' => $total_pages,
                     'aria_label' => 'Archive pagination',
                     'colors' => $colors,
-                    'build_page_url' => static function (int $page) use ($base_url, $state): string {
-                        return matrix_build_research_project_archive_page_url($base_url, $state, $page);
+                    'build_page_url' => static function (int $page) use ($base_url, $state, $with_filter_anchor): string {
+                        return $with_filter_anchor(matrix_build_research_project_archive_page_url($base_url, $state, $page));
                     },
                 ],
             ]);

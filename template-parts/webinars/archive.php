@@ -48,45 +48,16 @@ $search_button_classes = matrix_get_webinars_archive_search_button_class_names()
 $chip_scroll_classes = matrix_get_blog_filter_archive_horizontal_scroll_class_names();
 $chip_group_classes = matrix_get_blog_filter_archive_horizontal_scroll_inner_class_names();
 $chip_button_classes = matrix_get_blog_filter_archive_chip_button_class_names();
+$filter_anchor = 'webinars-archive-filters';
+$with_filter_anchor = static function ($url) use ($filter_anchor) {
+    $url = (string) $url;
+    $hash = '#' . $filter_anchor;
 
-$format_date_label = static function ($raw_date) {
-    $raw_date = trim((string) $raw_date);
-
-    if ($raw_date === '') {
-        return '';
+    if (str_contains($url, $hash)) {
+        return $url;
     }
 
-    if (preg_match('/^\d{8}$/', $raw_date) === 1) {
-        $date = DateTime::createFromFormat('Ymd', $raw_date);
-
-        if ($date instanceof DateTime) {
-            return $date->format('d/m/y');
-        }
-    }
-
-    $timestamp = strtotime($raw_date);
-
-    if ($timestamp !== false) {
-        return date_i18n('d/m/y', $timestamp);
-    }
-
-    return '';
-};
-
-$format_time_label = static function ($raw_time) {
-    $raw_time = trim((string) $raw_time);
-
-    if ($raw_time === '') {
-        return '';
-    }
-
-    $timestamp = strtotime($raw_time);
-
-    if ($timestamp !== false) {
-        return strtolower(date_i18n('ga', $timestamp));
-    }
-
-    return '';
+    return $url . $hash;
 };
 ?>
 
@@ -106,81 +77,67 @@ $format_time_label = static function ($raw_time) {
         <div
             x-data="{
                 type: '<?php echo esc_js((string) $state['type']); ?>',
-                isDragging: false,
+                pointerDown: false,
+                dragging: false,
+                dragThreshold: 10,
                 startX: 0,
                 scrollStart: 0,
                 moved: false,
-                submitType(slug) {
-                    this.type = slug;
-                    this.$refs.typeInput.value = slug;
-                    this.$refs.pageInput.value = 1;
-
-                    // Prefer location.assign so filter chips still navigate even if
-                    // native form.submit() is interfered with by pointer/drag handlers.
-                    const url = new URL(this.$refs.form.getAttribute('action') || window.location.href);
-                    url.searchParams.set('webinar_type', slug);
-                    url.searchParams.set('webinar_page', '1');
-                    const searchInput = this.$refs.form.querySelector('[name=\"webinar_search\"]');
-                    const search = searchInput ? String(searchInput.value || '').trim() : '';
-                    if (search !== '') {
-                        url.searchParams.set('webinar_search', search);
-                    } else {
-                        url.searchParams.delete('webinar_search');
-                    }
-                    window.location.assign(url.toString());
-                },
                 onChipScrollPointerDown(event) {
                     if (event.pointerType === 'mouse' && event.button !== 0) {
                         return;
                     }
 
-                    this.isDragging = true;
+                    this.pointerDown = true;
+                    this.dragging = false;
                     this.moved = false;
                     this.startX = event.clientX;
                     this.scrollStart = this.$refs.chipScroll.scrollLeft;
-                    this.$refs.chipScroll.setPointerCapture?.(event.pointerId);
                 },
                 onChipScrollPointerMove(event) {
-                    if (! this.isDragging) {
+                    if (! this.pointerDown) {
                         return;
                     }
 
                     const distance = event.clientX - this.startX;
 
-                    // Ignore tiny mouse jitter so chip clicks still submit filters.
-                    if (Math.abs(distance) > 12) {
+                    if (! this.dragging && Math.abs(distance) > this.dragThreshold) {
+                        this.dragging = true;
                         this.moved = true;
+                        this.$refs.chipScroll.setPointerCapture?.(event.pointerId);
                     }
 
-                    if (this.moved) {
+                    if (this.dragging) {
                         this.$refs.chipScroll.scrollLeft = this.scrollStart - distance;
                     }
                 },
                 onChipScrollPointerUp(event) {
-                    if (! this.isDragging) {
+                    if (! this.pointerDown) {
                         return;
                     }
 
-                    this.isDragging = false;
-                    this.$refs.chipScroll.releasePointerCapture?.(event.pointerId);
+                    this.pointerDown = false;
+
+                    if (this.dragging) {
+                        this.dragging = false;
+                        this.$refs.chipScroll.releasePointerCapture?.(event.pointerId);
+                    }
                 },
-                onChipClick(event, slug) {
+                onChipClick(event) {
                     if (this.moved) {
                         event.preventDefault();
                         event.stopPropagation();
                         this.moved = false;
-                        return;
                     }
-
-                    this.submitType(slug);
                 }
             }"
+            id="<?php echo esc_attr($filter_anchor); ?>"
             class="w-full"
         >
             <form
                 x-ref="form"
                 method="get"
-                action="<?php echo esc_url($base_url); ?>"
+                action="<?php echo esc_url($with_filter_anchor($base_url)); ?>"
                 class="flex flex-col gap-6"
                 @submit="$refs.pageInput.value = 1"
             >
@@ -195,6 +152,7 @@ $format_time_label = static function ($raw_time) {
                             </label>
                             <input
                                 id="<?php echo esc_attr($search_input_id); ?>"
+                                x-ref="searchInput"
                                 type="search"
                                 name="webinar_search"
                                 value="<?php echo esc_attr((string) $state['search']); ?>"
@@ -235,20 +193,23 @@ $format_time_label = static function ($raw_time) {
                                         <?php
                                         $chip_slug = matrix_webinars_archive_sanitize_slug((string) ($chip['slug'] ?? ''));
                                         $chip_label = trim((string) ($chip['label'] ?? ''));
+                                        $chip_state = $state;
+                                        $chip_state['type'] = $chip_slug;
+                                        $chip_url = $with_filter_anchor(matrix_build_webinars_archive_page_url($base_url, $chip_state, 1));
 
                                         if ($chip_slug === '' || $chip_label === '') {
                                             continue;
                                         }
                                         ?>
-                                        <button
-                                            type="button"
+                                        <a
+                                            href="<?php echo esc_url($chip_url); ?>"
                                             class="<?php echo esc_attr($chip_button_classes); ?>"
                                             :aria-pressed="type === '<?php echo esc_js($chip_slug); ?>' ? 'true' : 'false'"
                                             :style="type === '<?php echo esc_js($chip_slug); ?>' ? 'border-color: #80CCD9; background-color: #80CCD9; color: #08284B;' : 'border-color: #08284B; background-color: #FFFFFF; color: #08284B;'"
-                                            @click="onChipClick($event, '<?php echo esc_js($chip_slug); ?>')"
+                                            @click="onChipClick($event)"
                                         >
                                             <?php echo esc_html($chip_label); ?>
-                                        </button>
+                                        </a>
                                     <?php } ?>
                                 </div>
                             </div>
@@ -257,99 +218,13 @@ $format_time_label = static function ($raw_time) {
                 </div>
             </form>
 
-            <?php if ($has_posts) { ?>
-                <div class="<?php echo esc_attr($grid_classes); ?>">
-                    <?php while ($query->have_posts()) { ?>
-                        <?php
-                        $query->the_post();
-                        $post_id = get_the_ID();
-                        $title = get_the_title($post_id);
-                        $card_link = matrix_get_blog_post_link_target($post_id, 'archive');
-                        $terms = get_the_terms($post_id, 'webinar_type');
-                        $display_term = (is_array($terms) && count($terms) === 1 && $terms[0] instanceof WP_Term) ? $terms[0] : null;
-                        $type_slug = $display_term instanceof WP_Term ? $display_term->slug : 'all';
-                        $theme = matrix_get_webinars_archive_card_theme($type_slug);
-                        $summary = function_exists('get_field') ? trim(wp_strip_all_tags((string) get_field('webinar_summary', $post_id))) : '';
-                        $date_label = $format_date_label(function_exists('get_field') ? get_field('webinar_date', $post_id) : '');
-                        $time_label = $format_time_label(function_exists('get_field') ? get_field('webinar_time', $post_id) : '');
-
-                        if ($summary === '') {
-                            $summary = trim((string) get_the_excerpt($post_id));
-                        }
-
-                        if ($summary === '') {
-                            $summary = wp_trim_words(wp_strip_all_tags((string) get_post_field('post_content', $post_id)), 28, '...');
-                        }
-                        ?>
-                        <article class="h-full">
-                            <a
-                                href="<?php echo esc_url($card_link['url']); ?>"
-                                <?php if ($card_link['target'] === '_blank') { ?>
-                                    target="_blank"
-                                    rel="<?php echo esc_attr($card_link['rel']); ?>"
-                                <?php } ?>
-                                class="group flex h-full flex-col gap-4 rounded-[8px] p-6 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
-                                style="background-color: <?php echo esc_attr($theme['card_background']); ?>;"
-                            >
-                                <?php if ($display_term instanceof WP_Term) { ?>
-                                    <span
-                                        class="inline-flex h-[30px] w-fit items-center justify-center rounded-full px-4 text-[14px] font-medium leading-[24px] text-[#08284B]"
-                                        style="background-color: <?php echo esc_attr($theme['badge_background']); ?>;"
-                                    >
-                                        <?php echo esc_html($display_term->name); ?>
-                                    </span>
-                                <?php } ?>
-
-                                <h3 class="font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] text-[#1E244B] transition-colors duration-200 group-hover:text-[#024B79]">
-                                    <?php echo esc_html($title); ?>
-                                    <span class="ml-1 inline-flex whitespace-nowrap align-middle transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                            <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                        </svg>
-                                    </span>
-                                </h3>
-
-                                <?php if ($date_label !== '' || $time_label !== '') { ?>
-                                    <div class="grid gap-1 text-[15px] font-semibold leading-[16px] tracking-[-0.09px] text-[#1E244B]">
-                                        <?php if ($date_label !== '') { ?>
-                                            <p>Date: <?php echo esc_html($date_label); ?></p>
-                                        <?php } ?>
-
-                                        <?php if ($time_label !== '') { ?>
-                                            <p>Time: <?php echo esc_html($time_label); ?></p>
-                                        <?php } ?>
-                                    </div>
-                                <?php } ?>
-
-                                <?php if ($summary !== '') { ?>
-                                    <p class="text-[14px] leading-[24px] text-[#1E244B]">
-                                        <?php echo esc_html($summary); ?>
-                                    </p>
-                                <?php } ?>
-                            </a>
-                        </article>
-                    <?php } ?>
-                    <?php wp_reset_postdata(); ?>
-                </div>
-            <?php } else { ?>
-                <p class="mt-8 text-[14px] leading-[24px] text-[#1E244B] lg:mt-10">
-                    <?php echo esc_html($empty_state_message); ?>
-                </p>
-            <?php } ?>
-
-            <?php
-            get_template_part('template-parts/partials/archive-pagination', null, [
-                'archive_pagination' => [
-                    'current_page' => $current_page,
-                    'total_pages' => $total_pages,
-                    'aria_label' => 'Webinars archive pagination',
-                    'variant' => 'pill',
-                    'build_page_url' => static function (int $page) use ($base_url, $state): string {
-                        return matrix_build_webinars_archive_page_url($base_url, $state, $page);
-                    },
-                ],
-            ]);
-            ?>
+            <div x-ref="results" class="w-full">
+                <?php
+                get_template_part('template-parts/webinars/archive-results', null, [
+                    'webinars_archive' => $webinars_archive,
+                ]);
+                ?>
+            </div>
         </div>
     </div>
 </section>

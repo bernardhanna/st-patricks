@@ -146,7 +146,11 @@ footer a:not(.btn):not(.w-8):focus-visible {
 }
 
 :focus-visible,
-#current-vacancies {
+#current-vacancies,
+#webinars-archive-filters,
+#blog-archive-filters,
+#research-archive-filters,
+#search-results-filters {
   scroll-margin-top: calc(var(--site-header-height, 6rem) + 1rem);
 }
 
@@ -267,14 +271,14 @@ footer a:not(.btn):not(.w-8):focus-visible {
   }
 
   .is-not-woo .wp_editor .entry-content a {
-    @apply underline text-primary-dark hover:text-[#2B7EAE];
+    @apply underline text-primary-dark hover:text-[#156594];
   }
 
   .entry-content a:not(.btn),
   .editor-body-content a:not(.btn),
   .blog-single-content a:not(.btn),
   .wp_editor a:not(.btn) {
-    @apply underline text-primary-dark hover:text-[#2B7EAE];
+    @apply underline text-primary-dark hover:text-[#156594];
   }
 
   /* Blockquote */
@@ -1200,7 +1204,7 @@ footer a:not(.btn):not(.w-8):focus-visible {
 .is-not-woo .wp-singular .entry-content a:hover,
 .is-not-woo .wp-singular .editor-body-content a:hover,
 .is-not-woo .wp-singular .blog-single-content a:hover {
- @apply text-[#2B7EAE];
+ @apply text-[#156594];
 }
 
 .is-not-woo .wp_editor.editor-body-content :is(p, li),
@@ -1228,7 +1232,7 @@ footer a:not(.btn):not(.w-8):focus-visible {
 .is-not-woo .wp_editor.blog-single-content a,
 .editor-body-content a,
 .blog-single-content a {
-  @apply font-medium text-[18px] text-[#024B79] underline hover:text-[#2B7EAE];
+  @apply font-medium text-[18px] text-[#024B79] underline hover:text-[#156594];
 }
 
 .is-not-woo .wp_editor.editor-body-content :is(strong, b),
