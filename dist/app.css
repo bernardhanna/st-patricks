@@ -987,7 +987,7 @@ input:where([type='file']):focus {
 }
 .is-not-woo .wp_editor .entry-content a:hover {
   --tw-text-opacity: 1;
-  color: rgb(43 126 174 / var(--tw-text-opacity, 1));
+  color: rgb(21 101 148 / var(--tw-text-opacity, 1));
 }
 .entry-content a:not(.btn),
   .editor-body-content a:not(.btn),
@@ -1002,7 +1002,7 @@ input:where([type='file']):focus {
   .blog-single-content a:not(.btn):hover,
   .wp_editor a:not(.btn):hover {
   --tw-text-opacity: 1;
-  color: rgb(43 126 174 / var(--tw-text-opacity, 1));
+  color: rgb(21 101 148 / var(--tw-text-opacity, 1));
 }
 /* Blockquote */
 .is-not-woo .wp_editor .entry-content blockquote {
@@ -45683,7 +45683,11 @@ footer a:not(.btn):not(.w-8):focus-visible {
   text-underline-offset: 2px;
 }
 :focus-visible,
-#current-vacancies {
+#current-vacancies,
+#webinars-archive-filters,
+#blog-archive-filters,
+#research-archive-filters,
+#search-results-filters {
   scroll-margin-top: calc(var(--site-header-height,6rem) + 1rem);
 }
 .test-convert {
@@ -46870,7 +46874,7 @@ footer a:not(.btn):not(.checkbox-wrapper):focus-visible {
 .is-not-woo .wp-singular .editor-body-content a:hover,
 .is-not-woo .wp-singular .blog-single-content a:hover {
   --tw-text-opacity: 1;
-  color: rgb(43 126 174 / var(--tw-text-opacity, 1));
+  color: rgb(21 101 148 / var(--tw-text-opacity, 1));
 }
 .is-not-woo .wp_editor.editor-body-content :is(p, li),
 .is-not-woo .wp_editor.blog-single-content :is(p, li),
@@ -46906,7 +46910,7 @@ footer a:not(.btn):not(.checkbox-wrapper):focus-visible {
 .editor-body-content a:hover,
 .blog-single-content a:hover {
   --tw-text-opacity: 1;
-  color: rgb(43 126 174 / var(--tw-text-opacity, 1));
+  color: rgb(21 101 148 / var(--tw-text-opacity, 1));
 }
 .is-not-woo .wp_editor.editor-body-content :is(strong, b),
 .is-not-woo .wp_editor.blog-single-content :is(strong, b),
