@@ -372,15 +372,23 @@ $has_posts = $query instanceof WP_Query && $query->have_posts();
                         }
                         ?>
                         <article
-                            class="flex h-full flex-col overflow-hidden rounded-[8px] max-lg:rounded"
+                            class="group flex h-full flex-col overflow-hidden rounded-[8px] max-lg:rounded transition-[filter] duration-200 hover:brightness-[0.98]"
                             style="background-color: <?php echo esc_attr($colors['card_background']); ?>;"
                         >
-                            <div class="block overflow-hidden">
+                            <a
+                                href="<?php echo esc_url($card_link['url']); ?>"
+                                <?php if ($card_link['target'] === '_blank') { ?>
+                                    target="_blank"
+                                    rel="<?php echo esc_attr($card_link['rel']); ?>"
+                                <?php } ?>
+                                class="block overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
+                                aria-label="<?php echo esc_attr($title . ($card_link['target'] === '_blank' ? ' (opens in a new tab)' : '')); ?>"
+                            >
                                 <?php if ($thumbnail_id > 0) { ?>
                                     <?php
                                     echo wp_get_attachment_image($thumbnail_id, 'large', false, [
                                         'class' => 'h-[240px] w-full object-cover',
-                                        'alt' => $thumbnail_alt,
+                                        'alt' => '',
                                     ]);
                                     ?>
                                 <?php } else { ?>
@@ -388,7 +396,7 @@ $has_posts = $query instanceof WP_Query && $query->have_posts();
                                         <?php echo esc_html($title); ?>
                                     </div>
                                 <?php } ?>
-                            </div>
+                            </a>
 
                             <div class="flex flex-col flex-1 max-md:gap-[10px] p-5 max-md:p-3 lg:p-6">
                                 <?php if ($primary_category_name !== '') { ?>
@@ -415,8 +423,8 @@ $has_posts = $query instanceof WP_Query && $query->have_posts();
                                             target="_blank"
                                             rel="<?php echo esc_attr($card_link['rel']); ?>"
                                         <?php } ?>
-                                        class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
-                                        style="color: <?php echo esc_attr($colors['card_title']); ?>;"
+                                        class="about-links-card-title transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]"
+                                        style="--about-links-card-title: <?php echo esc_attr($colors['card_title']); ?>;"
                                     >
                                         <?php echo esc_html($title); ?>
                                         <?php if ($card_link['target'] === '_blank') { ?>

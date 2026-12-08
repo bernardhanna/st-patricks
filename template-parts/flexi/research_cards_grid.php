@@ -43,7 +43,7 @@ $wrapper_classes = ['flex', 'w-full', 'max-w-[1018px]', 'flex-col', 'items-cente
 
 
 $grid_classes = 'mt-8 grid grid-cols-1 xs:grid-cols-2 gap-4 gap-y-12 sm:gap-8 xl:mt-12 xl:grid-cols-4';
-$card_base_classes = 'group flex h-full flex-col gap-4 text-left';
+$card_base_classes = 'group flex h-full min-w-0 flex-col gap-4 text-left';
 $linked_card_classes = $card_base_classes . ' focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]';
 
 $padding_settings = get_sub_field('padding_settings');
@@ -120,7 +120,7 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
                                 <?php
                                 if ($image_id > 0) {
                                     echo wp_get_attachment_image($image_id, 'medium_large', false, [
-                                        'class' => 'h-full w-full object-cover',
+                                        'class' => 'spmhs-research-card-image h-full w-full object-cover',
                                         'alt' => $image_alt,
                                     ]);
                                 } else {
@@ -128,7 +128,7 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
                                     <img
                                         src="<?php echo esc_url($image_url); ?>"
                                         alt="<?php echo esc_attr($image_alt); ?>"
-                                        class="object-cover w-full h-full"
+                                        class="spmhs-research-card-image h-full w-full object-cover"
                                     />
                                     <?php
                                 }
@@ -138,7 +138,7 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
 
                         <div class="flex flex-col flex-1">
                             <<?php echo esc_attr($card_title_tag); ?>
-                                class="about-links-card-title font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] transition-colors"
+                                class="about-links-card-title min-w-0 break-words font-primary text-[20px] font-semibold leading-[24px] tracking-[-0.12px] transition-colors"
                                 style="--about-links-card-title: <?php echo esc_attr($card_title_color); ?>;"
                             >
                                 <?php echo esc_html($card['title']); ?>
