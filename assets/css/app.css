@@ -1288,9 +1288,19 @@ footer a:not(.btn):not(.w-8):focus-visible {
 .is-not-woo .wp_editor.blog-single-content .matrix-embed--absolute,
 .editor-body-content .matrix-embed--absolute,
 .blog-single-content .matrix-embed--absolute {
-  /* Issuu-style absolute iframes need an intrinsic box; 16:10 keeps publications readable. */
-  padding-top: max(62.5%, 360px);
-  height: 0;
+  /* Fixed box so a flex column cannot stretch the embed into a tall empty gap. */
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 840px;
+  height: 480px;
+  min-height: 0;
+  max-height: 480px;
+  margin-right: auto;
+  margin-left: auto;
+  aspect-ratio: auto;
+  padding: 0;
+  flex: none;
 }
 
 .is-not-woo .wp_editor iframe.matrix-embed__frame,
@@ -1303,7 +1313,12 @@ footer a:not(.btn):not(.w-8):focus-visible {
 .is-not-woo .wp_editor.blog-single-content .matrix-embed iframe,
 .editor-body-content .matrix-embed iframe,
 .blog-single-content .matrix-embed iframe {
-  max-width: 100%;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  border: 0;
 }
 
 .is-not-woo .wp_editor iframe:not(.matrix-embed__frame),

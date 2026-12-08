@@ -144,7 +144,7 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
             <?php endif; ?>
 
             <?php if (!empty($intro_text)): ?>
-              <div class="text-[16px] text-[#08284B] font-medium not-italic leading-[28px] wp_editor">
+              <div class="spmhs-recovery-intro text-[16px] text-[#08284B] font-medium not-italic leading-[28px] wp_editor">
                 <?php echo matrix_kses_rich_text($intro_text); ?>
               </div>
             <?php endif; ?>
