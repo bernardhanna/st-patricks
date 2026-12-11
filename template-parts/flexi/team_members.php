@@ -157,17 +157,13 @@ if ($layout_style === 'spokespeople_grid') {
                 $is_linked = $team_item['permalink'] !== '';
                 $card_tag = $is_linked ? 'a' : 'article';
                 $has_image = is_array($team_item['image']) && ! empty($team_item['image']['url']);
-                $center_card = $layout_style === 'standard_grid' && ! $has_image;
+                $is_placeholder_image = ! empty($team_item['is_placeholder_image']) || ! empty($team_item['image']['is_placeholder']);
                 $card_classes = $layout_style === 'spokespeople_grid'
                     ? 'group flex h-full flex-col overflow-hidden rounded-[8px] border border-transparent bg-[var(--team-card-bg)] shadow-[0px_1px_1px_rgba(0,0,0,0.05)] transition-colors duration-200'
                     : 'group flex h-full flex-col overflow-hidden rounded-[8px] border border-transparent bg-[var(--team-card-bg)] shadow-[0px_1px_1px_rgba(0,0,0,0.05)] transition-colors duration-200';
 
                 if ($is_linked) {
                     $card_classes .= ' hover:border-[#D9E4EE] focus-visible:border-[#D9E4EE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]';
-                }
-
-                if ($center_card) {
-                    $card_classes .= ' relative';
                 }
                 ?>
 
@@ -180,23 +176,25 @@ if ($layout_style === 'spokespeople_grid') {
                     <?php } ?>
                 >
                     <?php if ($has_image) { ?>
-                        <div class="h-[240px] w-full overflow-hidden">
+                        <div class="h-[240px] w-full overflow-hidden<?php echo $is_placeholder_image ? ' bg-[#CAD4DB]' : ''; ?>">
                             <img
                                 src="<?php echo esc_url($team_item['image']['url']); ?>"
-                                alt="<?php echo esc_attr(function_exists('matrix_alt_unless_same_as') ? matrix_alt_unless_same_as((string) ($team_item['image']['alt'] ?? ''), (string) $team_item['name']) : ''); ?>"
+                                alt="<?php echo esc_attr(
+                                    $is_placeholder_image
+                                        ? ''
+                                        : (function_exists('matrix_alt_unless_same_as')
+                                            ? matrix_alt_unless_same_as((string) ($team_item['image']['alt'] ?? ''), (string) $team_item['name'])
+                                            : (string) ($team_item['image']['alt'] ?? ''))
+                                ); ?>"
                                 class="object-cover w-full h-full"
+                                <?php if ($is_placeholder_image) { ?>
+                                    aria-hidden="true"
+                                <?php } ?>
                             />
-                        </div>
-                    <?php } elseif ($center_card) { ?>
-                        <div class="invisible" aria-hidden="true">
-                            <div class="h-[240px] w-full"></div>
-                            <div class="p-3 mob:p-4 lg:p-6">
-                                <h3 class="font-primary text-[16px] font-semibold leading-[20px] mob:text-[20px] mob:leading-[24px]">&nbsp;</h3>
-                            </div>
                         </div>
                     <?php } ?>
 
-                    <div class="<?php echo esc_attr($card_content_classes . ($center_card ? ' absolute inset-0' : '')); ?>">
+                    <div class="<?php echo esc_attr($card_content_classes); ?>">
                         <div class="min-w-0">
                             <h3 class="font-primary text-[16px] font-semibold leading-[20px] tracking-[-0.1px] text-[#1E244B] mob:text-[20px] mob:leading-[24px] mob:tracking-[-0.12px]">
                                 <?php echo esc_html($team_item['name']); ?>

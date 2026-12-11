@@ -1,5 +1,13 @@
 <?php
 
+/**
+ * Generic placeholder used when a team member has no headshot.
+ */
+function matrix_get_team_member_silhouette_url(): string
+{
+    return trailingslashit(get_template_directory_uri()) . 'assets/images/placeholder.png';
+}
+
 function matrix_normalize_team_member_item($item, $layout_style = 'standard_grid')
 {
     if (! is_array($item)) {
@@ -17,6 +25,16 @@ function matrix_normalize_team_member_item($item, $layout_style = 'standard_grid
     }
 
     $normalized_layout_style = $layout_style === 'spokespeople_grid' ? 'spokespeople_grid' : 'standard_grid';
+    $has_photo = is_array($image) && ! empty($image['url']);
+
+    if (! $has_photo) {
+        $image = [
+            'ID' => 0,
+            'url' => matrix_get_team_member_silhouette_url(),
+            'alt' => '',
+            'is_placeholder' => true,
+        ];
+    }
 
     return [
         'name' => $name,
@@ -26,6 +44,7 @@ function matrix_normalize_team_member_item($item, $layout_style = 'standard_grid
         'image' => $image,
         'layout_style' => $normalized_layout_style,
         'show_arrow' => $normalized_layout_style === 'standard_grid' && $permalink !== '',
+        'is_placeholder_image' => ! $has_photo,
     ];
 }
 
