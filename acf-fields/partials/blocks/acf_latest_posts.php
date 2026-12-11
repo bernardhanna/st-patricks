@@ -34,6 +34,13 @@ $latest_posts
             'allow_null' => 1,
             'multiple' => 1,
         ])
+        ->addNumber('posts_per_page', [
+            'label' => 'Posts Per Page',
+            'default_value' => 6,
+            'min' => 1,
+            'max' => 24,
+            'step' => 1,
+        ])
         ->addLink('header_button_link', [
             'label' => 'Header Button Link',
             'return_format' => 'array',

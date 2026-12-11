@@ -36,7 +36,12 @@ if ($empty_state_message === '') {
 
 
 
-$query_args = matrix_build_latest_posts_query_args($selected_categories, 6);
+$posts_per_page = (int) get_sub_field('posts_per_page');
+if ($posts_per_page < 1) {
+    $posts_per_page = 6;
+}
+
+$query_args = matrix_build_latest_posts_query_args($selected_categories, $posts_per_page);
 $latest_posts_query = new WP_Query($query_args);
 $latest_post_cards = [];
 
