@@ -24,14 +24,16 @@ $compact_bottom = [
     ['screen_size' => 'lg', 'padding_top' => '5', 'padding_bottom' => '3'],
 ];
 
+// Gap above the services heading = beds bottom + video top. Keep beds top,
+// cut the junction (beds bottom + video top) so the change is visible.
 $beds_compact = [
-    ['screen_size' => 'mob', 'padding_top' => '3', 'padding_bottom' => '3'],
-    ['screen_size' => 'lg', 'padding_top' => '4', 'padding_bottom' => '4'],
+    ['screen_size' => 'mob', 'padding_top' => '3', 'padding_bottom' => '1'],
+    ['screen_size' => 'lg', 'padding_top' => '4', 'padding_bottom' => '1'],
 ];
 
 $video_compact_top = [
-    ['screen_size' => 'mob', 'padding_top' => '3', 'padding_bottom' => '3'],
-    ['screen_size' => 'lg', 'padding_top' => '3', 'padding_bottom' => '6'],
+    ['screen_size' => 'mob', 'padding_top' => '2', 'padding_bottom' => '3'],
+    ['screen_size' => 'lg', 'padding_top' => '2', 'padding_bottom' => '6'],
 ];
 
 $targets = [

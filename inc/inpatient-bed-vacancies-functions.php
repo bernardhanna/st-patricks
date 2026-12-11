@@ -130,11 +130,12 @@ function matrix_inpatient_bed_vacancies_from_beds_html_example(): array
         'count_color' => '#1E244B',
         'beds_label_color' => '#1E244B',
         'underline_color' => '#6FC9C0',
-        // Integer rem only (Tailwind safelist); softer than the default 100px stack.
+        // Integer rem only (Tailwind safelist). Small bottom so the next section
+        // (Our inpatient/adolescent services) does not sit under a double stack.
         'vertical_padding' => 'custom',
         'padding_settings' => [
-            ['screen_size' => 'mob', 'padding_top' => '3', 'padding_bottom' => '3'],
-            ['screen_size' => 'lg', 'padding_top' => '4', 'padding_bottom' => '4'],
+            ['screen_size' => 'mob', 'padding_top' => '3', 'padding_bottom' => '1'],
+            ['screen_size' => 'lg', 'padding_top' => '4', 'padding_bottom' => '1'],
         ],
     ];
 }
