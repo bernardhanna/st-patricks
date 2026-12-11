@@ -176,7 +176,7 @@ if ($layout_style === 'spokespeople_grid') {
                     <?php } ?>
                 >
                     <?php if ($has_image) { ?>
-                        <div class="h-[240px] w-full overflow-hidden<?php echo $is_placeholder_image ? ' bg-[#CAD4DB]' : ''; ?>">
+                        <div class="h-[240px] w-full overflow-hidden<?php echo $is_placeholder_image ? ' flex items-center justify-center bg-[#E8EEF2]' : ''; ?>">
                             <img
                                 src="<?php echo esc_url($team_item['image']['url']); ?>"
                                 alt="<?php echo esc_attr(
@@ -186,7 +186,7 @@ if ($layout_style === 'spokespeople_grid') {
                                             ? matrix_alt_unless_same_as((string) ($team_item['image']['alt'] ?? ''), (string) $team_item['name'])
                                             : (string) ($team_item['image']['alt'] ?? ''))
                                 ); ?>"
-                                class="object-cover w-full h-full"
+                                class="<?php echo $is_placeholder_image ? 'h-[140px] w-[140px] object-contain' : 'h-full w-full object-cover'; ?>"
                                 <?php if ($is_placeholder_image) { ?>
                                     aria-hidden="true"
                                 <?php } ?>

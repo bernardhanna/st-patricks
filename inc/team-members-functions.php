@@ -5,7 +5,7 @@
  */
 function matrix_get_team_member_silhouette_url(): string
 {
-    return trailingslashit(get_template_directory_uri()) . 'assets/images/placeholder.png';
+    return trailingslashit(get_template_directory_uri()) . 'assets/images/team-member-silhouette.png';
 }
 
 function matrix_normalize_team_member_item($item, $layout_style = 'standard_grid')
