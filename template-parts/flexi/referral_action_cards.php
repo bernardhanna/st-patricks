@@ -37,7 +37,7 @@ if (! $has_visible_content) {
     return;
 }
 
-$wrapper_classes = ['mx-auto', 'grid', 'w-full', 'max-w-[1018px]', 'grid-cols-1', 'gap-4', 'pt-5', 'pb-5', 'max-xl:px-5', 'lg:grid-cols-2'];
+$wrapper_classes = ['mx-auto', 'grid', 'w-full', 'max-w-[1018px]', 'grid-cols-1', 'gap-4', 'max-xl:px-5', 'lg:grid-cols-2'];
 
 
 $padding_settings = get_sub_field('padding_settings');
@@ -45,9 +45,9 @@ $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classe
     ? matrix_flexi_resolve_vertical_padding_classes(
         get_sub_field('vertical_padding'),
         is_array($padding_settings) ? $padding_settings : [],
-        'py-12 lg:py-[100px]'
+        'pt-5 pb-5 lg:py-[100px]'
     )
-    : 'py-12 lg:py-[100px]';
+    : 'pt-5 pb-5 lg:py-[100px]';
 
 ?>
 

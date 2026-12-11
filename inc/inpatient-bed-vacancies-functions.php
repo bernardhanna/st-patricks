@@ -130,6 +130,12 @@ function matrix_inpatient_bed_vacancies_from_beds_html_example(): array
         'count_color' => '#1E244B',
         'beds_label_color' => '#1E244B',
         'underline_color' => '#6FC9C0',
+        // Sit tighter between referral cards and the services video block.
+        'vertical_padding' => 'custom',
+        'padding_settings' => [
+            ['screen_size' => 'mob', 'padding_top' => '1.5', 'padding_bottom' => '1.5'],
+            ['screen_size' => 'lg', 'padding_top' => '2.5', 'padding_bottom' => '2.5'],
+        ],
     ];
 }
 
