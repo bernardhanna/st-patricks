@@ -30,8 +30,8 @@ $beds_compact = [
 ];
 
 $video_compact_top = [
-    ['screen_size' => 'mob', 'padding_top' => '3', 'padding_bottom' => '3'],
-    ['screen_size' => 'lg', 'padding_top' => '4', 'padding_bottom' => '6'],
+    ['screen_size' => 'mob', 'padding_top' => '5', 'padding_bottom' => '3'],
+    ['screen_size' => 'lg', 'padding_top' => '6', 'padding_bottom' => '6'],
 ];
 
 $targets = [
