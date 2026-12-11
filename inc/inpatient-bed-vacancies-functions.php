@@ -130,11 +130,11 @@ function matrix_inpatient_bed_vacancies_from_beds_html_example(): array
         'count_color' => '#1E244B',
         'beds_label_color' => '#1E244B',
         'underline_color' => '#6FC9C0',
-        // Sit between referral cards and the services video without a 100px stack.
+        // Integer rem only (Tailwind safelist); softer than the default 100px stack.
         'vertical_padding' => 'custom',
         'padding_settings' => [
-            ['screen_size' => 'mob', 'padding_top' => '2.5', 'padding_bottom' => '2.5'],
-            ['screen_size' => 'lg', 'padding_top' => '3.75', 'padding_bottom' => '3.75'],
+            ['screen_size' => 'mob', 'padding_top' => '3', 'padding_bottom' => '3'],
+            ['screen_size' => 'lg', 'padding_top' => '4', 'padding_bottom' => '4'],
         ],
     ];
 }

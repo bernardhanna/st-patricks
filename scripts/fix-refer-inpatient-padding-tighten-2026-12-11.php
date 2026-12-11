@@ -17,20 +17,21 @@ if (! defined('ABSPATH')) {
     header('Content-Type: text/plain; charset=utf-8');
 }
 
-// Middle ground: cut the stacked 100px gaps without collapsing the rhythm.
+// Integer rem only — Tailwind safelist does not include decimal rem utilities,
+// so values like 2.5 / 3.75 compile to no CSS and sections look flush.
 $compact_bottom = [
     ['screen_size' => 'mob', 'padding_top' => '3', 'padding_bottom' => '2'],
     ['screen_size' => 'lg', 'padding_top' => '5', 'padding_bottom' => '3'],
 ];
 
 $beds_compact = [
-    ['screen_size' => 'mob', 'padding_top' => '2.5', 'padding_bottom' => '2.5'],
-    ['screen_size' => 'lg', 'padding_top' => '3.75', 'padding_bottom' => '3.75'],
+    ['screen_size' => 'mob', 'padding_top' => '3', 'padding_bottom' => '3'],
+    ['screen_size' => 'lg', 'padding_top' => '4', 'padding_bottom' => '4'],
 ];
 
 $video_compact_top = [
-    ['screen_size' => 'mob', 'padding_top' => '2.5', 'padding_bottom' => '3'],
-    ['screen_size' => 'lg', 'padding_top' => '3.75', 'padding_bottom' => '6.25'],
+    ['screen_size' => 'mob', 'padding_top' => '3', 'padding_bottom' => '3'],
+    ['screen_size' => 'lg', 'padding_top' => '4', 'padding_bottom' => '6'],
 ];
 
 $targets = [
