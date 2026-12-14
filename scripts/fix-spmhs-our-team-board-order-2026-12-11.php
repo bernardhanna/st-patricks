@@ -1,7 +1,10 @@
 <?php
 /**
- * Our team board: Danny Kitchen first as chairman, then alphabetical by surname/display name.
+ * Our team board: Danny Kitchen first as chairman, then alphabetical by surname/display name,
+ * with the two reverends (Jackson, Morton) pinned to the end.
  * Ensures the three name-only governors stay published without requiring bio pages.
+ *
+ * Prefer: scripts/fix-spmhs-our-team-board-reverends-end-2026-12-14.php?key=board-reverends-end
  *
  * Browser: ?key=spmhs-our-team-board-order-2026-12-11
  */
@@ -56,7 +59,12 @@ $sort_key = static function (WP_Post $post): string {
     return mb_strtolower($surname . ' ' . $title);
 };
 
+$is_reverend = static function (WP_Post $post): bool {
+    return (bool) preg_match('/\bReverend\b/i', $post->post_title);
+};
+
 $chairman = null;
+$reverends = [];
 $rest = [];
 foreach ($members as $member) {
     if (! $member instanceof WP_Post) {
@@ -66,10 +74,18 @@ foreach ($members as $member) {
         $chairman = $member;
         continue;
     }
+    if ($is_reverend($member)) {
+        $reverends[] = $member;
+        continue;
+    }
     $rest[] = $member;
 }
 
 usort($rest, static function (WP_Post $a, WP_Post $b) use ($sort_key): int {
+    return $sort_key($a) <=> $sort_key($b);
+});
+
+usort($reverends, static function (WP_Post $a, WP_Post $b) use ($sort_key): int {
     return $sort_key($a) <=> $sort_key($b);
 });
 
@@ -78,6 +94,9 @@ if ($chairman instanceof WP_Post) {
     $ordered[] = $chairman;
 }
 foreach ($rest as $member) {
+    $ordered[] = $member;
+}
+foreach ($reverends as $member) {
     $ordered[] = $member;
 }
 
