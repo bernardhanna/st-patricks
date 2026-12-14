@@ -240,7 +240,8 @@ if (! $press_page) {
         [
             'acf_fc_layout' => 'blog_filter_archive',
             'heading_tag' => 'h2',
-            'heading' => 'Press releases',
+            // Hero already shows “Press releases” — keep filter block heading empty.
+            'heading' => '',
             'filter_label' => 'Filter by:',
             'search_placeholder' => 'Search press releases',
             'search_button_label' => 'Search',
