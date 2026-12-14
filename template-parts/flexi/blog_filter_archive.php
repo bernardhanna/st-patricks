@@ -37,7 +37,8 @@ if ($posts_per_page < 1) {
 $padding_settings = get_sub_field('padding_settings');
 $vertical_padding = get_sub_field('vertical_padding');
 $padding_is_default = ! is_string($vertical_padding) || trim($vertical_padding) === '' || trim($vertical_padding) === 'default';
-$default_padding_classes = ($heading === '' && $padding_is_default) ? 'pt-0 pb-5' : 'pt-5 pb-5';
+// Empty heading still needs a little top space under a page hero (e.g. Press releases).
+$default_padding_classes = ($heading === '' && $padding_is_default) ? 'pt-8 pb-5' : 'pt-5 pb-5';
 $padding_classes = function_exists('matrix_flexi_resolve_vertical_padding_classes')
     ? matrix_flexi_resolve_vertical_padding_classes(
         $vertical_padding,
