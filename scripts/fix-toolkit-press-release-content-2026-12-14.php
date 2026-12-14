@@ -1,8 +1,11 @@
 <?php
 /**
- * Fix Toolkit press release: no duplicate featured image in body, restore
- * hyperlinks from the Word doc, dedupe “available here” lines.
+ * Fix Toolkit press release: prefer Google Doc rich HTML (bold + links),
+ * else restore from Word doc. No duplicate featured image in body.
  * Also strip leading/duplicate content images from related go-live posts.
+ *
+ * Source Doc: https://docs.google.com/document/d/1Ljkjf2yR4XshWx7EGosLEWV4lurflrm2aTe5FXLDJw4/
+ * Local HTML: scripts/data/press-release-go-live-2026-12-14/toolkit-press-rich.html
  *
  * HTTP: .../scripts/fix-toolkit-press-release-content-2026-12-14.php?key=fix-toolkit-press
  * CLI:  wp eval-file wp-content/themes/matrix-starter/scripts/fix-toolkit-press-release-content-2026-12-14.php
@@ -19,12 +22,41 @@ if (! defined('ABSPATH')) {
 }
 
 $data_dir = trailingslashit(get_template_directory()) . 'scripts/data/press-release-go-live-2026-12-14/';
+$rich_html_path = $data_dir . 'toolkit-press-rich.html';
 $docx = $data_dir . 'Press-release-Toolkit-launch.docx';
 
 /**
- * Extract paragraphs with hyperlinks preserved as <a href>.
+ * Load pre-exported Google Doc HTML (bold + links preserved).
  *
- * @return array{title:string,date:string,html:string}|null
+ * @return array{title:string,date:string,html:string,source:string}|null
+ */
+function matrix_fix_toolkit_load_rich_html(string $path): ?array
+{
+    if (! is_readable($path)) {
+        return null;
+    }
+
+    $html = trim((string) file_get_contents($path));
+    if ($html === '' || ! str_contains($html, '<p>')) {
+        return null;
+    }
+
+    // Title/date live as post fields; body HTML starts at first content paragraph.
+    $title = 'Safe Ireland and St Patrick’s Mental Health Services launch Ireland’s first cross-sector toolkit to support the identification of, and responses to, domestic violence, and mental health difficulties within services';
+    $date = 'Dublin, 24 November 2026';
+
+    return [
+        'title' => $title,
+        'date' => $date,
+        'html' => $html,
+        'source' => 'google-doc-html',
+    ];
+}
+
+/**
+ * Extract paragraphs with hyperlinks and bold preserved.
+ *
+ * @return array{title:string,date:string,html:string,source:string}|null
  */
 function matrix_fix_toolkit_extract_docx_with_links(string $path): ?array
 {
@@ -61,28 +93,46 @@ function matrix_fix_toolkit_extract_docx_with_links(string $path): ?array
 
     $xml = preg_replace('/<w:tab\b[^>]*\/>/', ' ', $xml) ?? $xml;
 
+    $run_text = static function (string $run_xml): string {
+        $texts = [];
+        if (preg_match_all('/<w:t[^>]*>(.*?)<\/w:t>/', $run_xml, $t_m)) {
+            foreach ($t_m[1] as $chunk) {
+                $texts[] = html_entity_decode($chunk, ENT_QUOTES | ENT_XML1, 'UTF-8');
+            }
+        }
+
+        return implode('', $texts);
+    };
+
+    $is_bold_run = static function (string $run_xml): bool {
+        if (! preg_match('/<w:rPr\b[\s\S]*?<\/w:rPr>/', $run_xml, $pr)) {
+            return false;
+        }
+        $pr_xml = $pr[0];
+        // Bold when <w:b/> / <w:b w:val="1|true"/> present and not explicitly off.
+        if (preg_match('/<w:b\b[^>]*w:val="(?:0|false)"/i', $pr_xml)) {
+            return false;
+        }
+
+        return (bool) preg_match('/<w:b\b/', $pr_xml);
+    };
+
     // Turn hyperlink runs into markers before stripping tags.
     $xml = preg_replace_callback(
         '/<w:hyperlink([^>]*)>([\s\S]*?)<\/w:hyperlink>/',
-        static function ($match) use ($rid_to_url) {
+        static function ($match) use ($rid_to_url, $run_text) {
             $attrs = $match[1];
             $inner = $match[2];
             $url = '';
             if (preg_match('/r:id="([^"]+)"/', $attrs, $rid_m)) {
                 $url = $rid_to_url[$rid_m[1]] ?? '';
             }
-            $texts = [];
-            if (preg_match_all('/<w:t[^>]*>(.*?)<\/w:t>/', $inner, $t_m)) {
-                foreach ($t_m[1] as $chunk) {
-                    $texts[] = html_entity_decode($chunk, ENT_QUOTES | ENT_XML1, 'UTF-8');
-                }
-            }
-            $label = trim(preg_replace('/\s+/u', ' ', implode('', $texts)) ?? '');
+            $label = trim(preg_replace('/\s+/u', ' ', $run_text($inner)) ?? '');
             if ($label === '') {
                 return '';
             }
             if ($url === '' || str_starts_with($url, 'fontTable') || str_starts_with($url, '../')) {
-                return esc_html($label);
+                return '[[TEXT|' . rawurlencode($label) . '|0]]';
             }
 
             return '[[LINK|' . rawurlencode($url) . '|' . rawurlencode($label) . ']]';
@@ -94,24 +144,26 @@ function matrix_fix_toolkit_extract_docx_with_links(string $path): ?array
     if (preg_match_all('/<w:p[\s>][\s\S]*?<\/w:p>/', $xml, $p_matches)) {
         foreach ($p_matches[0] as $p_xml) {
             $parts = [];
-            // Preserve link markers; collect plain w:t otherwise.
-            if (preg_match_all('/\[\[LINK\|[^\]]+\]\]|<w:t[^>]*>(.*?)<\/w:t>/', $p_xml, $chunks, PREG_SET_ORDER)) {
+            // Preserve link markers; collect runs with bold otherwise.
+            if (preg_match_all('/\[\[LINK\|[^\]]+\]\]|\[\[TEXT\|[^\]]+\]\]|<w:r\b[\s\S]*?<\/w:r>/', $p_xml, $chunks, PREG_SET_ORDER)) {
                 foreach ($chunks as $chunk) {
-                    if (str_starts_with($chunk[0], '[[LINK|')) {
-                        $parts[] = $chunk[0];
-                    } else {
-                        $parts[] = html_entity_decode($chunk[1], ENT_QUOTES | ENT_XML1, 'UTF-8');
+                    $token = $chunk[0];
+                    if (str_starts_with($token, '[[LINK|') || str_starts_with($token, '[[TEXT|')) {
+                        $parts[] = $token;
+                        continue;
                     }
+                    $text = $run_text($token);
+                    if ($text === '') {
+                        continue;
+                    }
+                    $bold = $is_bold_run($token) ? '1' : '0';
+                    $parts[] = '[[TEXT|' . rawurlencode($text) . '|' . $bold . ']]';
                 }
             }
-            $line = trim(preg_replace('/\s+/u', ' ', implode('', $parts)) ?? '');
-            // Keep a single space before link markers when glued to a word,
-            // but do not force a space after the marker (avoids "here .").
-            $line = preg_replace('/(\S)(\[\[LINK\|)/', '$1 $2', $line) ?? $line;
-            // Only insert a space after a link when the next char is a word char
-            // (not punctuation like "." or ",").
-            $line = preg_replace('/(\]\])([A-Za-z0-9])/', '$1 $2', $line) ?? $line;
-            $line = trim($line);
+            $line = implode('', $parts);
+            $line = preg_replace('/(\S)(\[\[(?:LINK|TEXT)\|)/', '$1 $2', $line) ?? $line;
+            $line = preg_replace('/(\]\])([A-Za-z0-9\[])/', '$1 $2', $line) ?? $line;
+            $line = trim(preg_replace('/\s+/u', ' ', $line) ?? $line);
             if ($line !== '') {
                 $paragraphs[] = $line;
             }
@@ -122,53 +174,51 @@ function matrix_fix_toolkit_extract_docx_with_links(string $path): ?array
         return null;
     }
 
-    $title = preg_replace('/\[\[LINK\|[^\]]+\]\]/', '', $paragraphs[0]) ?? $paragraphs[0];
-    $title = trim(preg_replace('/\s+/u', ' ', $title) ?? $title);
-    $date = '';
-    $body_start = 1;
-    if (isset($paragraphs[1]) && preg_match('/\b(20\d{2})\b/', $paragraphs[1])) {
-        $date = preg_replace('/\[\[LINK\|[^\]]+\]\]/', '', $paragraphs[1]) ?? $paragraphs[1];
-        $date = trim($date);
-        $body_start = 2;
-    }
-
-    $render_line = static function (string $line): string {
+    $plain_from_markers = static function (string $line): string {
         $line = preg_replace_callback(
-            '/\[\[LINK\|([^|]+)\|([^\]]+)\]\]/',
-            static function ($m) {
-                $url = rawurldecode($m[1]);
-                $label = rawurldecode($m[2]);
-                $safe_url = esc_url($url);
-                if ($safe_url === '') {
-                    return esc_html($label);
-                }
-                $target = str_starts_with($url, 'mailto:') ? '' : ' target="_blank" rel="noopener noreferrer"';
-
-                return '<a href="' . $safe_url . '"' . $target . '>' . esc_html($label) . '</a>';
-            },
+            '/\[\[LINK\|[^|]+\|([^\]]+)\]\]/',
+            static fn ($m) => rawurldecode($m[1]),
+            $line
+        ) ?? $line;
+        $line = preg_replace_callback(
+            '/\[\[TEXT\|([^|]+)\|[01]\]\]/',
+            static fn ($m) => rawurldecode($m[1]),
             $line
         ) ?? $line;
 
-        // Remaining text outside links still needs escaping — split by anchors.
-        if (! str_contains($line, '<a ')) {
-            return esc_html($line);
-        }
+        return trim(preg_replace('/\s+/u', ' ', $line) ?? $line);
+    };
 
+    $title = $plain_from_markers($paragraphs[0]);
+    $date = '';
+    $body_start = 1;
+    if (isset($paragraphs[1]) && preg_match('/\b(20\d{2})\b/', $plain_from_markers($paragraphs[1]))) {
+        $date = $plain_from_markers($paragraphs[1]);
+        $body_start = 2;
+    }
+
+    $render_line = static function (string $line) use ($plain_from_markers): string {
         $out = '';
-        $offset = 0;
-        if (preg_match_all('/<a\b[^>]*>.*?<\/a>/', $line, $anchors, PREG_OFFSET_CAPTURE)) {
-            foreach ($anchors[0] as $anchor) {
-                $start = (int) $anchor[1];
-                $html = $anchor[0];
-                if ($start > $offset) {
-                    $out .= esc_html(substr($line, $offset, $start - $offset));
-                }
-                $out .= $html;
-                $offset = $start + strlen($html);
-            }
+        if (! preg_match_all('/\[\[LINK\|([^|]+)\|([^\]]+)\]\]|\[\[TEXT\|([^|]+)\|([01])\]\]/', $line, $chunks, PREG_SET_ORDER)) {
+            return esc_html($plain_from_markers($line));
         }
-        if ($offset < strlen($line)) {
-            $out .= esc_html(substr($line, $offset));
+        foreach ($chunks as $chunk) {
+            if (str_starts_with($chunk[0], '[[LINK|')) {
+                $url = rawurldecode($chunk[1]);
+                $label = rawurldecode($chunk[2]);
+                $safe_url = esc_url($url);
+                if ($safe_url === '') {
+                    $out .= esc_html($label);
+                    continue;
+                }
+                $target = str_starts_with($url, 'mailto:') ? '' : ' target="_blank" rel="noopener noreferrer"';
+                $out .= '<a href="' . $safe_url . '"' . $target . '>' . esc_html($label) . '</a>';
+                continue;
+            }
+            $text = rawurldecode($chunk[3]);
+            $bold = ($chunk[4] ?? '0') === '1';
+            $escaped = esc_html($text);
+            $out .= $bold ? '<strong>' . $escaped . '</strong>' : $escaped;
         }
 
         return $out;
@@ -177,8 +227,7 @@ function matrix_fix_toolkit_extract_docx_with_links(string $path): ?array
     $html_parts = [];
     $seen = [];
     foreach (array_slice($paragraphs, $body_start) as $line) {
-        $plain = trim(preg_replace('/\[\[LINK\|[^\]]+\]\]/', '', $line) ?? $line);
-        $plain = trim(preg_replace('/\s+/u', ' ', $plain) ?? $plain);
+        $plain = $plain_from_markers($line);
         $dedupe_key = mb_strtolower($plain);
         if ($dedupe_key !== '' && isset($seen[$dedupe_key])) {
             continue;
@@ -204,6 +253,7 @@ function matrix_fix_toolkit_extract_docx_with_links(string $path): ?array
         'title' => $title,
         'date' => $date,
         'html' => $html,
+        'source' => 'docx',
     ];
 }
 
@@ -220,9 +270,12 @@ function matrix_fix_strip_content_images(string $content): string
     return trim($content);
 }
 
-$extracted = matrix_fix_toolkit_extract_docx_with_links($docx);
+$extracted = matrix_fix_toolkit_load_rich_html($rich_html_path);
+if (! is_array($extracted)) {
+    $extracted = matrix_fix_toolkit_extract_docx_with_links($docx);
+}
 if (! is_array($extracted) || $extracted['html'] === '') {
-    echo "FAIL extract docx\n";
+    echo "FAIL extract rich html / docx\n";
     exit(1);
 }
 
@@ -260,11 +313,13 @@ wp_update_post([
 
 $thumb = (int) get_post_thumbnail_id($toolkit_id);
 $link_count = substr_count($extracted['html'], '<a ');
+$bold_count = substr_count($extracted['html'], '<strong>');
 $available_count = substr_count(strtolower(wp_strip_all_tags($extracted['html'])), 'available here');
 $img_count = substr_count(get_post_field('post_content', $toolkit_id), '<img');
+$source = $extracted['source'] ?? 'unknown';
 
-echo "OK toolkit #{$toolkit_id}\n";
-echo "thumb={$thumb} content_imgs={$img_count} links={$link_count} available_here={$available_count}\n";
+echo "OK toolkit #{$toolkit_id} source={$source}\n";
+echo "thumb={$thumb} content_imgs={$img_count} links={$link_count} bold={$bold_count} available_here={$available_count}\n";
 echo get_permalink($toolkit_id) . "\n";
 
 // Strip content images from the other go-live posts we previously polluted.
