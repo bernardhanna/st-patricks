@@ -83,16 +83,17 @@ if (matrix_is_willow_grove_branded_page()) {
             </div>
         <?php } ?>
 
-        <div class="grid grid-cols-1 gap-4 mt-10 lg:mt-12 lg:grid-cols-2">
+        <div class="grid grid-cols-1 items-stretch gap-4 mt-10 lg:mt-12 lg:grid-cols-2">
             <?php foreach ($cards as $card) { ?>
                 <?php
                 $card_background = $tone_backgrounds[$card['card_tone']] ?? $tone_backgrounds['teal'];
-                $card_classes = 'group flex min-h-[240px] flex-col justify-between border border-transparent bg-[var(--card-bg)] p-4 shadow-[0px_1px_1px_rgba(0,0,0,0.05)] lg:p-8';
+                // h-full so every card matches the tallest in the CSS grid row.
+                $card_classes = 'group flex h-full min-h-[240px] w-full flex-col justify-between border border-transparent bg-[var(--card-bg)] p-4 shadow-[0px_1px_1px_rgba(0,0,0,0.05)] lg:p-8';
                 $linked_card_classes = $card_classes . ' transition-colors duration-200 hover:border-[#E2E8F0] hover:bg-white focus-visible:border-[#E2E8F0] focus-visible:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#024B79]';
                 ?>
 
                 <?php if ($card['is_linked']) { ?>
-                    <div class="h-full min-w-0 overflow-visible p-2">
+                    <div class="flex h-full min-w-0 overflow-visible p-2">
                     <a
                         href="<?php echo esc_url($card['link']['url']); ?>"
                         target="<?php echo esc_attr($card['link']['target']); ?>"
@@ -102,7 +103,7 @@ if (matrix_is_willow_grove_branded_page()) {
                             rel="noopener noreferrer"
                         <?php } ?>
                     >
-                        <div>
+                        <div class="min-w-0 flex-1">
                             <h3 class="font-primary text-[24px] font-semibold leading-[32px] tracking-[-0.18px] text-[#08284B]">
                                 <?php echo esc_html($card['title']); ?>
                             </h3>
@@ -123,10 +124,10 @@ if (matrix_is_willow_grove_branded_page()) {
                     </div>
                 <?php } else { ?>
                     <article
-                        class="<?php echo esc_attr($card_classes); ?>"
+                        class="rounded-lg <?php echo esc_attr($card_classes); ?>"
                         style="--card-bg: <?php echo esc_attr($card_background); ?>;"
                     >
-                        <div>
+                        <div class="min-w-0 flex-1">
                             <h3 class="font-primary text-[24px] font-semibold leading-[32px] tracking-[-0.18px] text-[#08284B]">
                                 <?php echo esc_html($card['title']); ?>
                             </h3>
