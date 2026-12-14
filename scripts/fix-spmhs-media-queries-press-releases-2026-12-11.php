@@ -226,16 +226,10 @@ if (! $press_page) {
     $out[] = 'FAIL press-releases page missing';
 } else {
     $press_page_id = (int) $press_page->ID;
-    $hero = get_field('hero_content_blocks', $press_page_id);
-    if (! is_array($hero) || $hero === []) {
-        $hero = [[
-            'acf_fc_layout' => 'subpage_hero',
-            'heading_tag' => 'h1',
-            'heading_text' => 'Press releases',
-            'intro_text' => '',
-        ]];
-    }
 
+    // Page chrome lives in flexible_content_blocks only. Never seed a second
+    // hero_content_blocks subpage_hero — that stacks a white Latin-filler banner
+    // above the blue Press releases hero.
     $flexi = [
         [
             'acf_fc_layout' => 'hero_with_breadcrumbs',
@@ -271,7 +265,7 @@ if (! $press_page) {
         ],
     ];
 
-    update_field('hero_content_blocks', $hero, $press_page_id);
+    update_field('hero_content_blocks', [], $press_page_id);
     update_field('flexible_content_blocks', $flexi, $press_page_id);
     update_post_meta($press_page_id, '_matrix_seed_key', 'press-releases-archive-2026-12-11');
     $out[] = "OK rebuilt press-releases page #{$press_page_id}";
