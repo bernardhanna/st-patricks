@@ -41,6 +41,10 @@ function matrix_fix_toolkit_load_rich_html(string $path): ?array
         return null;
     }
 
+    // Drop the wire-copy “End” marker — not for the published page.
+    $html = preg_replace('/\s*<p>(?:<strong>)?\s*End\s*(?:<\/strong>)?<\/p>\s*/i', "\n", $html) ?? $html;
+    $html = trim($html);
+
     // Title/date live as post fields; body HTML starts at first content paragraph.
     $title = 'Safe Ireland and St Patrick’s Mental Health Services launch Ireland’s first cross-sector toolkit to support the identification of, and responses to, domestic violence, and mental health difficulties within services';
     $date = 'Dublin, 24 November 2026';
@@ -234,6 +238,11 @@ function matrix_fix_toolkit_extract_docx_with_links(string $path): ?array
         }
         if ($dedupe_key !== '') {
             $seen[$dedupe_key] = true;
+        }
+
+        // Drop the wire-copy “End” marker — not for the published page.
+        if (preg_match('/^end$/i', $plain)) {
+            continue;
         }
 
         $rendered = $render_line($line);
