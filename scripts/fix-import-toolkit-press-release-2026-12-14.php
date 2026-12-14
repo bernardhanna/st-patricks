@@ -247,15 +247,10 @@ $toolkit_img = matrix_import_press_image(
     'Connecting mental health and domestic violence toolkit launch'
 );
 if ($toolkit_img > 0) {
+    // Featured image only — single.php already renders the thumbnail.
+    // Do not also inject the same image into post_content.
     set_post_thumbnail($toolkit_id, $toolkit_img);
-    $img_html = wp_get_attachment_image($toolkit_img, 'large', false, ['class' => 'alignnone size-large']);
-    if ($img_html && ! str_contains(get_post_field('post_content', $toolkit_id), 'wp-image-' . $toolkit_img)) {
-        wp_update_post([
-            'ID' => $toolkit_id,
-            'post_content' => $img_html . "\n\n" . get_post_field('post_content', $toolkit_id),
-        ]);
-    }
-    $out[] = "OK toolkit image #{$toolkit_img}";
+    $out[] = "OK toolkit image #{$toolkit_img} (featured only)";
 } else {
     $out[] = 'FAIL toolkit image';
 }
@@ -294,20 +289,10 @@ foreach ($image_map as $item) {
         continue;
     }
 
-    if (! has_post_thumbnail($post->ID)) {
-        set_post_thumbnail($post->ID, $img_id);
-    }
+    // Featured image only (avoid duplicate with single.php thumbnail).
+    set_post_thumbnail($post->ID, $img_id);
 
-    $img_html = wp_get_attachment_image($img_id, 'large', false, ['class' => 'alignnone size-large']);
-    $body = (string) get_post_field('post_content', $post->ID);
-    if ($img_html && ! str_contains($body, 'wp-image-' . $img_id)) {
-        wp_update_post([
-            'ID' => $post->ID,
-            'post_content' => $img_html . "\n\n" . $body,
-        ]);
-    }
-
-    $out[] = "OK image {$item['file']} -> #{$post->ID} {$post->post_title} (att #{$img_id})";
+    $out[] = "OK image {$item['file']} -> #{$post->ID} {$post->post_title} (att #{$img_id}, featured only)";
 }
 
 echo implode("\n", $out) . "\n";
