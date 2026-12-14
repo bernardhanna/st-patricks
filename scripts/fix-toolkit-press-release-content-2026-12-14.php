@@ -108,7 +108,9 @@ function matrix_fix_toolkit_extract_docx_with_links(string $path): ?array
             // Keep a single space before link markers when glued to a word,
             // but do not force a space after the marker (avoids "here .").
             $line = preg_replace('/(\S)(\[\[LINK\|)/', '$1 $2', $line) ?? $line;
-            $line = preg_replace('/(\]\])(\S)/', '$1 $2', $line) ?? $line;
+            // Only insert a space after a link when the next char is a word char
+            // (not punctuation like "." or ",").
+            $line = preg_replace('/(\]\])([A-Za-z0-9])/', '$1 $2', $line) ?? $line;
             $line = trim($line);
             if ($line !== '') {
                 $paragraphs[] = $line;
